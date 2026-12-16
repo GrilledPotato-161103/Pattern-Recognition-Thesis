@@ -1,0 +1,136 @@
+citekey,source_table,report_label,setting,method,metric,better,value
+fel2023holistic,Table 1,tab:extraction_benchmark,EfficientNetV2 / ImageNet 10 classes / penultimate layer,PCA,relative_l2,lower,0.60
+fel2023holistic,Table 1,tab:extraction_benchmark,EfficientNetV2 / ImageNet 10 classes / penultimate layer,PCA,sparsity,higher,0.00
+fel2023holistic,Table 1,tab:extraction_benchmark,EfficientNetV2 / ImageNet 10 classes / penultimate layer,PCA,stability_distance,lower,0.41
+fel2023holistic,Table 1,tab:extraction_benchmark,EfficientNetV2 / ImageNet 10 classes / penultimate layer,PCA,fid_w1,lower,0.47
+fel2023holistic,Table 1,tab:extraction_benchmark,EfficientNetV2 / ImageNet 10 classes / penultimate layer,PCA,ood,lower,2.44
+fel2023holistic,Table 1,tab:extraction_benchmark,EfficientNetV2 / ImageNet 10 classes / penultimate layer,K-Means,relative_l2,lower,0.72
+fel2023holistic,Table 1,tab:extraction_benchmark,EfficientNetV2 / ImageNet 10 classes / penultimate layer,K-Means,sparsity,higher,0.95
+fel2023holistic,Table 1,tab:extraction_benchmark,EfficientNetV2 / ImageNet 10 classes / penultimate layer,K-Means,stability_distance,lower,0.07
+fel2023holistic,Table 1,tab:extraction_benchmark,EfficientNetV2 / ImageNet 10 classes / penultimate layer,K-Means,fid_w1,lower,0.46
+fel2023holistic,Table 1,tab:extraction_benchmark,EfficientNetV2 / ImageNet 10 classes / penultimate layer,K-Means,ood,lower,1.76
+fel2023holistic,Table 1,tab:extraction_benchmark,EfficientNetV2 / ImageNet 10 classes / penultimate layer,NMF,relative_l2,lower,0.63
+fel2023holistic,Table 1,tab:extraction_benchmark,EfficientNetV2 / ImageNet 10 classes / penultimate layer,NMF,sparsity,higher,0.68
+fel2023holistic,Table 1,tab:extraction_benchmark,EfficientNetV2 / ImageNet 10 classes / penultimate layer,NMF,stability_distance,lower,0.17
+fel2023holistic,Table 1,tab:extraction_benchmark,EfficientNetV2 / ImageNet 10 classes / penultimate layer,NMF,fid_w1,lower,0.38
+fel2023holistic,Table 1,tab:extraction_benchmark,EfficientNetV2 / ImageNet 10 classes / penultimate layer,NMF,ood,lower,1.98
+fel2023holistic,Table 1,tab:extraction_benchmark,ResNet50 / ImageNet 10 classes / penultimate layer,PCA,relative_l2,lower,0.54
+fel2023holistic,Table 1,tab:extraction_benchmark,ResNet50 / ImageNet 10 classes / penultimate layer,PCA,sparsity,higher,0.00
+fel2023holistic,Table 1,tab:extraction_benchmark,ResNet50 / ImageNet 10 classes / penultimate layer,PCA,stability_distance,lower,0.38
+fel2023holistic,Table 1,tab:extraction_benchmark,ResNet50 / ImageNet 10 classes / penultimate layer,PCA,fid_w1,lower,0.17
+fel2023holistic,Table 1,tab:extraction_benchmark,ResNet50 / ImageNet 10 classes / penultimate layer,PCA,ood,lower,0.36
+fel2023holistic,Table 1,tab:extraction_benchmark,ResNet50 / ImageNet 10 classes / penultimate layer,K-Means,relative_l2,lower,0.66
+fel2023holistic,Table 1,tab:extraction_benchmark,ResNet50 / ImageNet 10 classes / penultimate layer,K-Means,sparsity,higher,0.95
+fel2023holistic,Table 1,tab:extraction_benchmark,ResNet50 / ImageNet 10 classes / penultimate layer,K-Means,stability_distance,lower,0.08
+fel2023holistic,Table 1,tab:extraction_benchmark,ResNet50 / ImageNet 10 classes / penultimate layer,K-Means,fid_w1,lower,0.21
+fel2023holistic,Table 1,tab:extraction_benchmark,ResNet50 / ImageNet 10 classes / penultimate layer,K-Means,ood,lower,0.29
+fel2023holistic,Table 1,tab:extraction_benchmark,ResNet50 / ImageNet 10 classes / penultimate layer,NMF,relative_l2,lower,0.57
+fel2023holistic,Table 1,tab:extraction_benchmark,ResNet50 / ImageNet 10 classes / penultimate layer,NMF,sparsity,higher,0.44
+fel2023holistic,Table 1,tab:extraction_benchmark,ResNet50 / ImageNet 10 classes / penultimate layer,NMF,stability_distance,lower,0.14
+fel2023holistic,Table 1,tab:extraction_benchmark,ResNet50 / ImageNet 10 classes / penultimate layer,NMF,fid_w1,lower,0.21
+fel2023holistic,Table 1,tab:extraction_benchmark,ResNet50 / ImageNet 10 classes / penultimate layer,NMF,ood,lower,0.29
+fel2023holistic,Table 1,tab:extraction_benchmark,MobileNetV2 / ImageNet 10 classes / penultimate layer,PCA,relative_l2,lower,0.73
+fel2023holistic,Table 1,tab:extraction_benchmark,MobileNetV2 / ImageNet 10 classes / penultimate layer,PCA,sparsity,higher,0.00
+fel2023holistic,Table 1,tab:extraction_benchmark,MobileNetV2 / ImageNet 10 classes / penultimate layer,PCA,stability_distance,lower,0.43
+fel2023holistic,Table 1,tab:extraction_benchmark,MobileNetV2 / ImageNet 10 classes / penultimate layer,PCA,fid_w1,lower,0.24
+fel2023holistic,Table 1,tab:extraction_benchmark,MobileNetV2 / ImageNet 10 classes / penultimate layer,PCA,ood,lower,0.16
+fel2023holistic,Table 1,tab:extraction_benchmark,MobileNetV2 / ImageNet 10 classes / penultimate layer,K-Means,relative_l2,lower,0.84
+fel2023holistic,Table 1,tab:extraction_benchmark,MobileNetV2 / ImageNet 10 classes / penultimate layer,K-Means,sparsity,higher,0.95
+fel2023holistic,Table 1,tab:extraction_benchmark,MobileNetV2 / ImageNet 10 classes / penultimate layer,K-Means,stability_distance,lower,0.04
+fel2023holistic,Table 1,tab:extraction_benchmark,MobileNetV2 / ImageNet 10 classes / penultimate layer,K-Means,fid_w1,lower,0.33
+fel2023holistic,Table 1,tab:extraction_benchmark,MobileNetV2 / ImageNet 10 classes / penultimate layer,K-Means,ood,lower,0.15
+fel2023holistic,Table 1,tab:extraction_benchmark,MobileNetV2 / ImageNet 10 classes / penultimate layer,NMF,relative_l2,lower,0.75
+fel2023holistic,Table 1,tab:extraction_benchmark,MobileNetV2 / ImageNet 10 classes / penultimate layer,NMF,sparsity,higher,0.64
+fel2023holistic,Table 1,tab:extraction_benchmark,MobileNetV2 / ImageNet 10 classes / penultimate layer,NMF,stability_distance,lower,0.16
+fel2023holistic,Table 1,tab:extraction_benchmark,MobileNetV2 / ImageNet 10 classes / penultimate layer,NMF,fid_w1,lower,0.24
+fel2023holistic,Table 1,tab:extraction_benchmark,MobileNetV2 / ImageNet 10 classes / penultimate layer,NMF,ood,lower,0.15
+fel2025archetypal,Table 1,tab:sae_tradeoff,DINOv2 / 2000 concepts / 90% sparse,Vanilla SAE,r2_percent,higher,83.94
+fel2025archetypal,Table 1,tab:sae_tradeoff,DINOv2 / 2000 concepts / 90% sparse,Vanilla SAE,stability_cosine,higher,0.710
+fel2025archetypal,Table 1,tab:sae_tradeoff,DINOv2 / 2000 concepts / 90% sparse,Vanilla SAE,ood,lower,0.451
+fel2025archetypal,Table 1,tab:sae_tradeoff,DINOv2 / 2000 concepts / 90% sparse,TopK SAE,r2_percent,higher,89.52
+fel2025archetypal,Table 1,tab:sae_tradeoff,DINOv2 / 2000 concepts / 90% sparse,TopK SAE,stability_cosine,higher,0.542
+fel2025archetypal,Table 1,tab:sae_tradeoff,DINOv2 / 2000 concepts / 90% sparse,TopK SAE,ood,lower,0.551
+fel2025archetypal,Table 1,tab:sae_tradeoff,DINOv2 / 2000 concepts / 90% sparse,JumpReLU SAE,r2_percent,higher,89.92
+fel2025archetypal,Table 1,tab:sae_tradeoff,DINOv2 / 2000 concepts / 90% sparse,JumpReLU SAE,stability_cosine,higher,0.539
+fel2025archetypal,Table 1,tab:sae_tradeoff,DINOv2 / 2000 concepts / 90% sparse,JumpReLU SAE,ood,lower,0.551
+fel2025archetypal,Table 1,tab:sae_tradeoff,DINOv2 / 2000 concepts / 90% sparse,Semi-NMF,r2_percent,higher,67.43
+fel2025archetypal,Table 1,tab:sae_tradeoff,DINOv2 / 2000 concepts / 90% sparse,Semi-NMF,stability_cosine,higher,0.925
+fel2025archetypal,Table 1,tab:sae_tradeoff,DINOv2 / 2000 concepts / 90% sparse,Semi-NMF,ood,lower,0.430
+fel2025archetypal,Table 1,tab:sae_tradeoff,DINOv2 / 2000 concepts / 90% sparse,Convex-NMF,r2_percent,higher,55.48
+fel2025archetypal,Table 1,tab:sae_tradeoff,DINOv2 / 2000 concepts / 90% sparse,Convex-NMF,stability_cosine,higher,0.933
+fel2025archetypal,Table 1,tab:sae_tradeoff,DINOv2 / 2000 concepts / 90% sparse,Convex-NMF,ood,lower,0.087
+fel2025archetypal,Table 1,tab:sae_tradeoff,DINOv2 / 2000 concepts / 90% sparse,RA-SAE,r2_percent,higher,89.34
+fel2025archetypal,Table 1,tab:sae_tradeoff,DINOv2 / 2000 concepts / 90% sparse,RA-SAE,stability_cosine,higher,0.927
+fel2025archetypal,Table 1,tab:sae_tradeoff,DINOv2 / 2000 concepts / 90% sparse,RA-SAE,ood,lower,0.060
+beattie2025openended,Table 1,tab:concept_rediscovery,DINOv3 ViT-L/16 / ImageNet-1K to ADE20K,K-Means,nmse,lower,0.508
+beattie2025openended,Table 1,tab:concept_rediscovery,DINOv3 ViT-L/16 / ImageNet-1K to ADE20K,K-Means,l0,none,1
+beattie2025openended,Table 1,tab:concept_rediscovery,DINOv3 ViT-L/16 / ImageNet-1K to ADE20K,K-Means,map,higher,0.031
+beattie2025openended,Table 1,tab:concept_rediscovery,DINOv3 ViT-L/16 / ImageNet-1K to ADE20K,K-Means,purity_at_16,higher,0.795
+beattie2025openended,Table 1,tab:concept_rediscovery,DINOv3 ViT-L/16 / ImageNet-1K to ADE20K,K-Means,coverage_at_0.3,higher,0.026
+beattie2025openended,Table 1,tab:concept_rediscovery,DINOv3 ViT-L/16 / ImageNet-1K to ADE20K,PCA,nmse,lower,0.288
+beattie2025openended,Table 1,tab:concept_rediscovery,DINOv3 ViT-L/16 / ImageNet-1K to ADE20K,PCA,l0,none,256
+beattie2025openended,Table 1,tab:concept_rediscovery,DINOv3 ViT-L/16 / ImageNet-1K to ADE20K,PCA,map,higher,0.093
+beattie2025openended,Table 1,tab:concept_rediscovery,DINOv3 ViT-L/16 / ImageNet-1K to ADE20K,PCA,purity_at_16,higher,0.612
+beattie2025openended,Table 1,tab:concept_rediscovery,DINOv3 ViT-L/16 / ImageNet-1K to ADE20K,PCA,coverage_at_0.3,higher,0.079
+beattie2025openended,Table 1,tab:concept_rediscovery,DINOv3 ViT-L/16 / ImageNet-1K to ADE20K,Semi-NMF,nmse,lower,0.298
+beattie2025openended,Table 1,tab:concept_rediscovery,DINOv3 ViT-L/16 / ImageNet-1K to ADE20K,Semi-NMF,l0,none,256
+beattie2025openended,Table 1,tab:concept_rediscovery,DINOv3 ViT-L/16 / ImageNet-1K to ADE20K,Semi-NMF,map,higher,0.088
+beattie2025openended,Table 1,tab:concept_rediscovery,DINOv3 ViT-L/16 / ImageNet-1K to ADE20K,Semi-NMF,purity_at_16,higher,0.696
+beattie2025openended,Table 1,tab:concept_rediscovery,DINOv3 ViT-L/16 / ImageNet-1K to ADE20K,Semi-NMF,coverage_at_0.3,higher,0.079
+beattie2025openended,Table 1,tab:concept_rediscovery,DINOv3 ViT-L/16 / ImageNet-1K to ADE20K,SAE (ReLU),nmse,lower,0.166
+beattie2025openended,Table 1,tab:concept_rediscovery,DINOv3 ViT-L/16 / ImageNet-1K to ADE20K,SAE (ReLU),l0,none,379.2
+beattie2025openended,Table 1,tab:concept_rediscovery,DINOv3 ViT-L/16 / ImageNet-1K to ADE20K,SAE (ReLU),map,higher,0.224
+beattie2025openended,Table 1,tab:concept_rediscovery,DINOv3 ViT-L/16 / ImageNet-1K to ADE20K,SAE (ReLU),purity_at_16,higher,0.748
+beattie2025openended,Table 1,tab:concept_rediscovery,DINOv3 ViT-L/16 / ImageNet-1K to ADE20K,SAE (ReLU),coverage_at_0.3,higher,0.264
+kumar2026measuring,Table 4a,tab:importance_benchmark,ResNet-50 / Caltech-101,CDISCO,surf_mae,lower,3.40
+kumar2026measuring,Table 4a,tab:importance_benchmark,ResNet-50 / Caltech-101,CDISCO,surf_emd,lower,0.932
+kumar2026measuring,Table 4a,tab:importance_benchmark,ResNet-50 / Caltech-101,CDISCO,top1_percent,higher,0.2
+kumar2026measuring,Table 4a,tab:importance_benchmark,ResNet-50 / Caltech-101,CDISCO,rank_corr,higher,0.002
+kumar2026measuring,Table 4a,tab:importance_benchmark,ResNet-50 / Caltech-101,ICE,surf_mae,lower,3.33
+kumar2026measuring,Table 4a,tab:importance_benchmark,ResNet-50 / Caltech-101,ICE,surf_emd,lower,0.628
+kumar2026measuring,Table 4a,tab:importance_benchmark,ResNet-50 / Caltech-101,ICE,top1_percent,higher,98.9
+kumar2026measuring,Table 4a,tab:importance_benchmark,ResNet-50 / Caltech-101,ICE,rank_corr,higher,0.093
+kumar2026measuring,Table 4a,tab:importance_benchmark,ResNet-50 / Caltech-101,CRAFT,surf_mae,lower,3.19
+kumar2026measuring,Table 4a,tab:importance_benchmark,ResNet-50 / Caltech-101,CRAFT,surf_emd,lower,0.878
+kumar2026measuring,Table 4a,tab:importance_benchmark,ResNet-50 / Caltech-101,CRAFT,top1_percent,higher,90.6
+kumar2026measuring,Table 4a,tab:importance_benchmark,ResNet-50 / Caltech-101,CRAFT,rank_corr,higher,0.068
+kumar2026measuring,Table 4a,tab:importance_benchmark,ResNet-50 / Caltech-101,ConceptSHAP,surf_mae,lower,3.28
+kumar2026measuring,Table 4a,tab:importance_benchmark,ResNet-50 / Caltech-101,ConceptSHAP,surf_emd,lower,0.882
+kumar2026measuring,Table 4a,tab:importance_benchmark,ResNet-50 / Caltech-101,ConceptSHAP,top1_percent,higher,6.3
+kumar2026measuring,Table 4a,tab:importance_benchmark,ResNet-50 / Caltech-101,ConceptSHAP,rank_corr,higher,0.005
+kumar2026measuring,Table 4a,tab:importance_benchmark,ResNet-50 / Caltech-101,MCD,surf_mae,lower,2.60
+kumar2026measuring,Table 4a,tab:importance_benchmark,ResNet-50 / Caltech-101,MCD,surf_emd,lower,0.426
+kumar2026measuring,Table 4a,tab:importance_benchmark,ResNet-50 / Caltech-101,MCD,top1_percent,higher,99.4
+kumar2026measuring,Table 4a,tab:importance_benchmark,ResNet-50 / Caltech-101,MCD,rank_corr,higher,0.145
+kumar2026measuring,Table 4a,tab:importance_benchmark,ResNet-50 / Caltech-101,HU-MCD,surf_mae,lower,1.97
+kumar2026measuring,Table 4a,tab:importance_benchmark,ResNet-50 / Caltech-101,HU-MCD,surf_emd,lower,0.384
+kumar2026measuring,Table 4a,tab:importance_benchmark,ResNet-50 / Caltech-101,HU-MCD,top1_percent,higher,99.7
+kumar2026measuring,Table 4a,tab:importance_benchmark,ResNet-50 / Caltech-101,HU-MCD,rank_corr,higher,0.149
+kumar2026measuring,Table 4a,tab:importance_benchmark,ResNet-50 / Caltech-101,TopK SAE,surf_mae,lower,1.04
+kumar2026measuring,Table 4a,tab:importance_benchmark,ResNet-50 / Caltech-101,TopK SAE,surf_emd,lower,0.195
+kumar2026measuring,Table 4a,tab:importance_benchmark,ResNet-50 / Caltech-101,TopK SAE,top1_percent,higher,99.2
+kumar2026measuring,Table 4a,tab:importance_benchmark,ResNet-50 / Caltech-101,TopK SAE,rank_corr,higher,0.366
+dreyer2024understanding,Table 1,tab:strategy_space_comparison,VGG-16 / ImageNet 20 classes / averaged over layers,LRP-epsilon relevance,coverage,higher,56.4
+dreyer2024understanding,Table 1,tab:strategy_space_comparison,VGG-16 / ImageNet 20 classes / averaged over layers,LRP-epsilon relevance,outlier_auc,higher,70.9
+dreyer2024understanding,Table 1,tab:strategy_space_comparison,VGG-16 / ImageNet 20 classes / averaged over layers,LRP-epsilon relevance,faithfulness,higher,12.2
+dreyer2024understanding,Table 1,tab:strategy_space_comparison,VGG-16 / ImageNet 20 classes / averaged over layers,LRP-epsilon relevance,stability,higher,91.7
+dreyer2024understanding,Table 1,tab:strategy_space_comparison,VGG-16 / ImageNet 20 classes / averaged over layers,Mean activation,coverage,higher,24.8
+dreyer2024understanding,Table 1,tab:strategy_space_comparison,VGG-16 / ImageNet 20 classes / averaged over layers,Mean activation,outlier_auc,higher,55.8
+dreyer2024understanding,Table 1,tab:strategy_space_comparison,VGG-16 / ImageNet 20 classes / averaged over layers,Mean activation,faithfulness,higher,11.1
+dreyer2024understanding,Table 1,tab:strategy_space_comparison,VGG-16 / ImageNet 20 classes / averaged over layers,Mean activation,stability,higher,98.7
+dreyer2024understanding,Table 1,tab:strategy_space_comparison,ResNet-18 / ImageNet 20 classes / averaged over layers,LRP-epsilon relevance,coverage,higher,66.5
+dreyer2024understanding,Table 1,tab:strategy_space_comparison,ResNet-18 / ImageNet 20 classes / averaged over layers,LRP-epsilon relevance,outlier_auc,higher,78.8
+dreyer2024understanding,Table 1,tab:strategy_space_comparison,ResNet-18 / ImageNet 20 classes / averaged over layers,LRP-epsilon relevance,faithfulness,higher,14.2
+dreyer2024understanding,Table 1,tab:strategy_space_comparison,ResNet-18 / ImageNet 20 classes / averaged over layers,LRP-epsilon relevance,stability,higher,90.6
+dreyer2024understanding,Table 1,tab:strategy_space_comparison,ResNet-18 / ImageNet 20 classes / averaged over layers,Mean activation,coverage,higher,41.6
+dreyer2024understanding,Table 1,tab:strategy_space_comparison,ResNet-18 / ImageNet 20 classes / averaged over layers,Mean activation,outlier_auc,higher,60.8
+dreyer2024understanding,Table 1,tab:strategy_space_comparison,ResNet-18 / ImageNet 20 classes / averaged over layers,Mean activation,faithfulness,higher,13.1
+dreyer2024understanding,Table 1,tab:strategy_space_comparison,ResNet-18 / ImageNet 20 classes / averaged over layers,Mean activation,stability,higher,98.8
+dreyer2024understanding,Table 1,tab:strategy_space_comparison,EfficientNet-B0 / ImageNet 20 classes / averaged over layers,LRP-epsilon relevance,coverage,higher,71.3
+dreyer2024understanding,Table 1,tab:strategy_space_comparison,EfficientNet-B0 / ImageNet 20 classes / averaged over layers,LRP-epsilon relevance,outlier_auc,higher,82.8
+dreyer2024understanding,Table 1,tab:strategy_space_comparison,EfficientNet-B0 / ImageNet 20 classes / averaged over layers,LRP-epsilon relevance,faithfulness,higher,7.4
+dreyer2024understanding,Table 1,tab:strategy_space_comparison,EfficientNet-B0 / ImageNet 20 classes / averaged over layers,LRP-epsilon relevance,stability,higher,96.1
+dreyer2024understanding,Table 1,tab:strategy_space_comparison,EfficientNet-B0 / ImageNet 20 classes / averaged over layers,Mean activation,coverage,higher,36.1
+dreyer2024understanding,Table 1,tab:strategy_space_comparison,EfficientNet-B0 / ImageNet 20 classes / averaged over layers,Mean activation,outlier_auc,higher,60.2
+dreyer2024understanding,Table 1,tab:strategy_space_comparison,EfficientNet-B0 / ImageNet 20 classes / averaged over layers,Mean activation,faithfulness,higher,5.9
+dreyer2024understanding,Table 1,tab:strategy_space_comparison,EfficientNet-B0 / ImageNet 20 classes / averaged over layers,Mean activation,stability,higher,92.8

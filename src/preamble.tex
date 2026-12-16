@@ -54,7 +54,9 @@
 \sisetup{
   detect-all,
   per-mode=symbol,
-  group-separator={,},
+  group-separator={.},
+  group-digits=integer,
+  uncertainty-mode=separate,
   group-minimum-digits=4,
   table-number-alignment=center
 }
@@ -110,7 +112,6 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\color{MutedGray}\nouppercase{\leftmark}}
-\fancyhead[R]{\small\color{MutedGray}\ReportVersion}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{BorderGray}\leaders\hrule height \headrulewidth\hfill}}
@@ -150,6 +151,9 @@
 ]{biblatex}
 \DeclareLanguageMapping{vietnamese}{english}
 \addbibresource{src/bibliography/references.bib}
+\AtBeginBibliography{\emergencystretch=3em}
+% Vietnamese conjunction between two author names inside running text
+\DeclareDelimFormat[textcite]{finalnamedelim}{\addspace và\space}
 
 % Hyperlinks & smart cross-references (hyperref then cleveref)
 \usepackage[
@@ -163,6 +167,8 @@
 \usepackage[capitalise,noabbrev]{cleveref}
 
 % Vietnamese cleveref localization
+\newcommand{\crefpairconjunction}{ và~}
+\newcommand{\creflastconjunction}{ và~}
 \crefname{chapter}{Chương}{Các chương}
 \Crefname{chapter}{Chương}{Các chương}
 \crefname{section}{Mục}{Các mục}

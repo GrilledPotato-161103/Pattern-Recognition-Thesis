@@ -24,16 +24,17 @@ Use lowercase `kebab-case` with descriptive names:
 - **Axis labels & units**: Every plot axis must have a descriptive label and physical unit (e.g., `Latency (ms)`).
 - **Captions**:
   - Placed **below** figures.
-  - Self-contained: state *what* is shown, key experimental conditions (dataset, sample size $n$, error bar meaning), and the primary takeaway.
+  - Short: one phrase naming *what* the figure shows, with no closing full stop.
+  - Put experimental conditions, data source, symbol/column explanations, and the takeaway in the body text next to the `\cref{...}`, not in the caption.
 - **Reference every figure** in the body text via `\cref{fig:...}` before or near where it appears.
 
 ## 3. Tables (`booktabs` Standard)
 
 - **No vertical rules** (`|`) and **no double horizontal rules** (`\hline\hline`).
 - Use strictly `\toprule`, `\midrule`, and `\bottomrule` from `booktabs` (plus `\cmidrule(lr){...}` for grouped headers).
-- **Captions**: Placed **above** tables.
+- **Captions**: Placed **above** tables; same short-caption rule as figures.
 - **Numeric alignment**: Use `siunitx` `S` columns (or right-aligned monospace numbers) so decimal points align cleanly.
-- **Best results**: Bold the best score (`\bfseries`) and underline the second-best (`\underline{...}`) if comparing multiple baselines; explain the convention in the table caption.
+- **Best results**: Bold the best score (`\bfseries`) and underline the second-best (`\underline{...}`) if comparing multiple baselines; explain the convention in the body text.
 - **Direction arrows**: Indicate whether higher ($\uparrow$) or lower ($\downarrow$) values are better in column headers.
 
 ## 4. Reproducibility
