@@ -13,12 +13,14 @@
   $\mat{A} = h(\mat{X}) \in \R^{n \times p}$ & Ma trận kích hoạt trung gian chiều $p$ của tập mẫu \\
   $\mat{V} \in \R^{p \times k}$ & Ma trận từ điển gồm $k$ vector khái niệm cơ sở \\
   $\mat{U} \in \R^{n \times k}$ & Ma trận hệ số biểu diễn trong không gian khái niệm \\
+  $\set{K}, \mat{U}_{:m}, \mat{V}_{:m}$ & Tập kích thước của các từ điển lồng nhau và các ma trận gồm $m$ cột đầu của $\mat{U}$, $\mat{V}$ \\
   $\vect{u} \in \R^{k}$ & Vector hệ số khái niệm của một mẫu đơn lẻ \\
   $\vect{\varphi}(\vect{u}) \in \R^{k}$ & Vector điểm độ quan trọng khái niệm cục bộ \\
   $\set{D}_c, \set{D}_{c,j}$ & Tập mẫu của lớp $c$ và tập con gồm các mẫu có khái niệm $j$ chi phối mạnh nhất \\
   $P_c(j), R_c(j)$ & Độ phổ biến và độ tin cậy của khái niệm $j$ đối với lớp $c$ \\
   $\mat{W}, b$ & Ma trận trọng số và độ lệch ở tầng phân lớp tuyến tính cuối \\
   $\set{W}_1(\mu_a, \mu_u)$ & Khoảng cách 1-Wasserstein giữa phân phối kích hoạt gốc và phân phối tái tạo \\
+  $L_g$ & Hằng số Lipschitz của phần dự đoán $g$ \\
   $\norm[F]{\cdot}, \norm[2]{\cdot}, \norm[0]{\cdot}$ & Chuẩn Frobenius, chuẩn Euclid ($\ell_2$) và số phần tử khác không ($\ell_0$) \\
   \bottomrule
 \end{tabularx}\par
@@ -32,11 +34,13 @@
   ANN & Mạng nơ-ron nhân tạo (\emph{Artificial Neural Network}) \\
   AUC & Diện tích dưới đường cong (\emph{Area Under the Curve}) \\
   CAV & Vector kích hoạt khái niệm (\emph{Concept Activation Vector}) \\
+  CLIP & Tiền huấn luyện tương phản ảnh--văn bản (\emph{Contrastive Language--Image Pre-training}) \\
   CNN & Mạng nơ-ron tích chập (\emph{Convolutional Neural Network}) \\
   FID & Khoảng cách phân phối đặc trưng (\emph{Fréchet / Distributional Distance}) \\
   LLM & Mô hình ngôn ngữ lớn (\emph{Large Language Model}) \\
   LRP & Lan truyền độ liên quan theo tầng (\emph{Layer-wise Relevance Propagation}) \\
   mAP & Trung bình độ chính xác trung bình (\emph{mean Average Precision}) \\
+  mIoU & Trung bình tỷ lệ giao trên hợp (\emph{mean Intersection over Union}) \\
   ML & Học máy (\emph{Machine Learning}) \\
   NMF & Phân tích ma trận không âm (\emph{Non-negative Matrix Factorization}) \\
   NMSE & Sai số bình phương trung bình chuẩn hóa (\emph{Normalized Mean Squared Error}) \\
@@ -48,7 +52,10 @@
   SpRAy & Phân tích độ liên quan theo phổ (\emph{Spectral Relevance Analysis}) \\
   SURF & Thước đo độ trung thực thay thế (\emph{Surrogate Faithfulness}) \\
   SVD & Phân tích giá trị suy biến (\emph{Singular Value Decomposition}) \\
+  TCAV & Kiểm định bằng vector kích hoạt khái niệm (\emph{Testing with Concept Activation Vectors}) \\
   UMAP & Xấp xỉ và chiếu đa tạp đồng nhất (\emph{Uniform Manifold Approximation and Projection}) \\
+  USAE & Bộ tự mã hóa thưa phổ quát (\emph{Universal Sparse Autoencoder}) \\
+  VCC & Đồ thị kết nối khái niệm thị giác (\emph{Visual Concept Connectome}) \\
   ViT & Mô hình Transformer thị giác (\emph{Vision Transformer}) \\
   XAI & Trí tuệ nhân tạo có thể giải thích được (\emph{eXplainable Artificial Intelligence}) \\
   \bottomrule

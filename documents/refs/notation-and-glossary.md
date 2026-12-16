@@ -30,12 +30,14 @@ This file is the **single source of truth** for mathematical symbols, macros (`s
 | $\mat{A} = h(\mat{X}) \in \R^{n \times p}$ | `\mat{A}` | Ma trận kích hoạt trung gian chiều $p$ | Intermediate activation matrix |
 | $\mat{V} \in \R^{p \times k}$ | `\mat{V}` | Từ điển gồm $k$ vector khái niệm cơ sở | Concept dictionary / concept basis |
 | $\mat{U} \in \R^{n \times k}$ | `\mat{U}` | Ma trận hệ số biểu diễn (tọa độ) trong không gian khái niệm | Concept coefficient / loading matrix |
+| $\set{K}, \mat{U}_{:m}, \mat{V}_{:m}$ | `\set{K}, \mat{U}_{:m}, \mat{V}_{:m}` | Tập kích thước của các từ điển lồng nhau và các ma trận gồm $m$ cột đầu của $\mat{U}$, $\mat{V}$ | Nested dictionary sizes and first-$m$-column submatrices (Matryoshka SAE) |
 | $\vect{u} \in \R^{k}$ | `\vect{u}` | Vector hệ số khái niệm của một mẫu đơn lẻ | Per-sample concept representation |
 | $\vect{\varphi}(\vect{u}) \in \R^{k}$ | `\vect{\varphi}(\vect{u})` | Vector điểm độ quan trọng khái niệm cục bộ | Local concept importance / attribution vector |
 | $\set{D}_c, \set{D}_{c,j}$ | `\set{D}_c, \set{D}_{c,j}` | Tập mẫu của lớp $c$ và tập con có khái niệm $j$ chi phối mạnh nhất | Class sample set and its subset dominated by concept $j$ |
 | $P_c(j), R_c(j)$ | `P_c(j), R_c(j)` | Độ phổ biến và độ tin cậy của khái niệm $j$ đối với lớp $c$ | Concept prevalence and reliability |
 | $\mat{W}, b$ | `\mat{W}, b` | Ma trận trọng số và độ lệch ở tầng tuyến tính cuối | Linear classifier head weight and bias |
 | $\mathcal{W}_1(\mu_a, \mu_u)$ | `\set{W}_1(\mu_a, \mu_u)` | Khoảng cách 1-Wasserstein giữa phân phối gốc và phân phối tái tạo | 1-Wasserstein distributional distance |
+| $L_g$ | `L_g` | Hằng số Lipschitz của phần dự đoán $g$ | Lipschitz constant of the prediction head |
 | $\lambda \ge 0$ | `\lambda` | Hệ số điều chuẩn | Regularization weight |
 
 ## 3. Acronyms & Bilingual Terminology Registry
@@ -45,11 +47,13 @@ This file is the **single source of truth** for mathematical symbols, macros (`s
 | ANN | Mạng nơ-ron nhân tạo | Artificial Neural Network |
 | AUC | Diện tích dưới đường cong | Area Under the Curve |
 | CAV | Vector kích hoạt khái niệm | Concept Activation Vector |
+| CLIP | Tiền huấn luyện tương phản ảnh–văn bản | Contrastive Language–Image Pre-training |
 | CNN | Mạng nơ-ron tích chập | Convolutional Neural Network |
 | FID | Khoảng cách phân phối đặc trưng (Fréchet / Wasserstein) | Fréchet Inception / Distributional Distance |
 | LLM | Mô hình ngôn ngữ lớn | Large Language Model |
 | LRP | Lan truyền độ liên quan theo tầng | Layer-wise Relevance Propagation |
 | mAP | Trung bình độ chính xác trung bình | mean Average Precision |
+| mIoU | Trung bình tỷ lệ giao trên hợp | mean Intersection over Union |
 | ML | Học máy | Machine Learning |
 | NMF | Phân tích ma trận không âm | Non-negative Matrix Factorization |
 | NMSE | Sai số bình phương trung bình chuẩn hóa | Normalized Mean Squared Error |
@@ -61,6 +65,9 @@ This file is the **single source of truth** for mathematical symbols, macros (`s
 | SpRAy | Phân tích độ liên quan theo phổ | Spectral Relevance Analysis |
 | SURF | Thước đo độ trung thực thay thế | Surrogate Faithfulness |
 | SVD | Phân tích giá trị suy biến | Singular Value Decomposition |
+| TCAV | Kiểm định bằng vector kích hoạt khái niệm | Testing with Concept Activation Vectors |
 | UMAP | Xấp xỉ và chiếu đa tạp đồng nhất | Uniform Manifold Approximation and Projection |
+| USAE | Bộ tự mã hóa thưa phổ quát | Universal Sparse Autoencoder |
+| VCC | Đồ thị kết nối khái niệm thị giác | Visual Concept Connectome |
 | ViT | Mô hình Transformer thị giác | Vision Transformer |
 | XAI | Trí tuệ nhân tạo có thể giải thích được | eXplainable Artificial Intelligence |
