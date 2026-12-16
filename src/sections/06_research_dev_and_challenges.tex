@@ -10,6 +10,8 @@ Chương này gồm hai phần chính: \cref{sec:post2023_developments} hệ th�
 \Cref{fig:publication_trend} cho thấy số công trình liên quan tăng ở cả hai chủ đề, nhưng với tốc độ khác nhau.
 Số công trình về giải thích dựa trên khái niệm và trích xuất khái niệm tăng từ \num{46} năm 2023 lên \num{63} năm 2025.
 Trong cùng giai đoạn, số công trình nghiên cứu khả năng diễn giải của bộ tự mã hóa thưa (SAE) tăng từ \num{10} lên \num{260}, gấp \num{26} lần sau hai năm.
+Số liệu được thống kê theo từ khóa trên tiêu đề và tóm tắt trong cơ sở dữ liệu OpenAlex, truy vấn ngày 16/12/2026, nên năm 2026 (đánh dấu *) chưa đầy đủ.
+Thống kê gồm cả mô hình ngôn ngữ lẫn thị giác máy tính, do đó chỉ phản ánh tốc độ phát triển tương đối giữa hai nhánh nghiên cứu.
 
 \begin{figure}[htbp]
   \centering
@@ -44,7 +46,7 @@ Trong cùng giai đoạn, số công trình nghiên cứu khả năng diễn gi�
       \node[font=\footnotesize, anchor=north] at (axis cs:2026,62) {73};
     \end{semilogyaxis}
   \end{tikzpicture}
-  \caption{Xu hướng số lượng công bố theo năm trên cơ sở dữ liệu OpenAlex, thống kê theo từ khóa trên tiêu đề và tóm tắt (truy vấn ngày 16/12/2026; dấu * chỉ số liệu năm 2026 chưa đầy đủ). Thống kê bao quát cả mô hình ngôn ngữ lẫn thị giác máy tính nhằm phản ánh tốc độ phát triển tương đối giữa hai nhánh nghiên cứu.}
+  \caption{Số công trình công bố theo năm trên OpenAlex}
   \label{fig:publication_trend}
 \end{figure}
 
@@ -54,7 +56,7 @@ Do nhiều kết quả về SAE hiện mới được kiểm chứng trên mô h
 \begin{table}[htbp]
   \centering
   \small
-  \caption{Phân loại các công trình tiêu biểu từ năm 2023 theo mục tiêu nghiên cứu. Dấu $\dagger$ ký hiệu các công trình chủ yếu đánh giá trên mô hình ngôn ngữ.}
+  \caption{Các công trình tiêu biểu từ năm 2023 theo mục tiêu nghiên cứu}
   \label{tab:post2023_taxonomy}
   \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
     \toprule
@@ -157,12 +159,14 @@ LEACE cung cấp phép biến đổi dạng đóng làm cho mọi bộ phân l�
 Đảm bảo này không bao gồm các bộ phân lớp phi tuyến.
 
 Điều hướng khái niệm (\emph{concept steering}) đặt ra yêu cầu cao hơn, vì đặc trưng phải vừa phát hiện được khái niệm vừa thay đổi được đầu ra.
-\Cref{tab:steering_benchmark} trình bày kết quả của AxBench, trong đó hai khả năng này tách rời nhau.
+\Cref{tab:steering_benchmark} trình bày kết quả của AxBench trên mô hình ngôn ngữ Gemma-2, lấy trung bình trên bốn cấu hình mô hình--tầng, trong đó hai khả năng này tách rời nhau~\cite{wu2025axbench}.
+Khả năng phát hiện đo bằng AUC, còn khả năng điều hướng đo bằng điểm tổng hợp từ \num{0} đến \num{2} do mô hình ngôn ngữ chấm.
+SAE-A là SAE có chọn đặc trưng theo nhãn, và chữ đậm biểu thị giá trị tốt nhất.
 
 \begin{table}[htbp]
   \centering
   \small
-  \caption{Khả năng phát hiện và điều hướng khái niệm trên mô hình ngôn ngữ Gemma-2, trung bình trên bốn cấu hình mô hình--tầng. Phát hiện đo bằng AUC\@; điều hướng đo bằng điểm tổng hợp từ \num{0} đến \num{2} do mô hình ngôn ngữ chấm. SAE-A là SAE có chọn đặc trưng theo nhãn. Chữ đậm biểu thị giá trị tốt nhất. Số liệu từ \textcite{wu2025axbench}.}
+  \caption{Khả năng phát hiện và điều hướng khái niệm trên Gemma-2}
   \label{tab:steering_benchmark}
   \begin{tabular}{@{}l l S[table-format=1.3] S[table-format=1.3]@{}}
     \toprule
@@ -211,6 +215,7 @@ Tuy nhiên, một nghiên cứu tiếp theo chỉ ra giới hạn của cách ti
 
 Các công trình trên đồng thời làm lộ rõ bốn nhóm thách thức.
 Mỗi mục dưới đây trình bày một nhóm kèm bằng chứng phản biện, sau đó \cref{tab:open_challenges_matrix} tổng hợp nguyên nhân và hướng nghiên cứu tương ứng.
+Trong bảng, dấu $\dagger$ ký hiệu bằng chứng trên mô hình ngôn ngữ, còn dấu $\ddagger$ ký hiệu bằng chứng trên giải thích hình ảnh không dựa trên khái niệm trích xuất tự động.
 
 \subsection{Khoảng cách giữa độ trung thực toán học và khả năng hiểu của con người}
 \label{sec:faithfulness_human_gap}
@@ -294,7 +299,7 @@ Trên dữ liệu ảnh, mỗi nghiên cứu vẫn dùng mô hình nền, kích 
 \begin{table}[htbp]
   \centering
   \small
-  \caption{Tổng hợp bốn nhóm thách thức mở của bài toán trích xuất và ước lượng độ quan trọng khái niệm. Dấu $\dagger$ ký hiệu bằng chứng trên mô hình ngôn ngữ; dấu $\ddagger$ ký hiệu bằng chứng trên giải thích hình ảnh không dựa trên khái niệm trích xuất tự động.}
+  \caption{Tổng hợp bốn nhóm thách thức mở}
   \label{tab:open_challenges_matrix}
   \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.9cm}@{}}
     \toprule

@@ -3,6 +3,7 @@
 
 Chương này xây dựng quy trình đánh giá chuẩn cho cả hai giai đoạn trích xuất và ước lượng độ quan trọng khái niệm, đồng thời mở rộng phân tích từ điểm quan trọng toàn cục sang chiến lược quyết định cục bộ nhằm kiểm định sai sót của mô hình.
 Các kết quả định lượng trong chương được tổng hợp từ những công trình tiêu biểu và được đối chiếu trong phạm vi từng thiết lập thực nghiệm tương ứng, do định nghĩa của một số thước đo trùng tên có thể khác nhau giữa các nghiên cứu.
+Trong các bảng số liệu, mũi tên chỉ chiều tốt hơn của thước đo và chữ đậm biểu thị giá trị tốt nhất.
 
 \section{Quy trình đánh giá chuẩn đa kiến trúc và đa tầng}
 \label{sec:benchmark_protocol}
@@ -15,12 +16,12 @@ Các giá trị được lấy trung bình trên \num{10} lớp của ImageNet, 
 Thiết lập này bao phủ năm tiêu chí trích xuất ở \cref{sec:extraction_metrics} và ba thước đo độ trung thực ở \cref{sec:concept_faithfulness}, nhưng mới giới hạn trên mạng nơ-ron tích chập (\emph{Convolutional Neural Network}, CNN) mà chưa mở rộng sang mô hình Transformer thị giác (\emph{Vision Transformer}, ViT), chưa khảo sát bộ tự mã hóa thưa (\emph{Sparse Autoencoder}, SAE) và chưa báo cáo độ lệch chuẩn (\emph{Standard Deviation}, SD).
 Theo một hướng khác, FunnyBirds~\cite{hesse2023funnybirds} cung cấp dữ liệu ảnh tổng hợp cho phép loại bỏ từng bộ phận của đối tượng, nhờ đó ước lượng được độ quan trọng tham chiếu ở mức bộ phận và đối chiếu \num{24} tổ hợp mô hình--phương pháp giải thích.
 
-\Cref{tab:protocol_requirements} tổng hợp năm yêu cầu mà báo cáo đề xuất cho quy trình đánh giá chuẩn.
+\Cref{tab:protocol_requirements} tổng hợp năm yêu cầu mà báo cáo đề xuất, kèm bằng chứng thực nghiệm cho từng yêu cầu.
 
 \begin{table}[htbp]
   \centering
   \small
-  \caption{Năm yêu cầu cốt lõi của quy trình đánh giá chuẩn và bằng chứng thực nghiệm tương ứng.}
+  \caption{Năm yêu cầu của quy trình đánh giá chuẩn}
   \label{tab:protocol_requirements}
   \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
     \toprule
@@ -47,6 +48,7 @@ Do đó, đánh giá chất lượng từ điển chỉ đáng tin cậy khi k�
 
 Lựa chọn tầng phân rã cũng chi phối kết quả.
 Trên ResNet-50, \textcite{fel2023holistic} ghi nhận xu hướng có lợi cho khối tầng cuối ở cả hai giai đoạn trích xuất và ước lượng độ quan trọng.
+Xu hướng này không đúng với mọi thước đo: như đã nêu ở \cref{sec:layer_geometry_prelims}, sai số tái tạo và độ ổn định ở khối cuối kém hơn ở khối đầu.
 Kết quả của \textcite{rocchi2025geometric} trên cùng kiến trúc phù hợp với xu hướng này: độ phủ của TopK SAE trên ImageNet là \num{0.713} ở khối cuối, so với \num{0.023} đến \num{0.041} ở ba khối trước.
 Tuy nhiên, kích thước từ điển trong thí nghiệm thứ hai tăng theo số chiều của tầng, nên ảnh hưởng của độ sâu chưa được tách khỏi ảnh hưởng của dung lượng từ điển.
 
@@ -59,12 +61,14 @@ Phần đầu xét chất lượng trích xuất trên mạng tích chập và t
 \subsection{Chất lượng trích xuất trên mạng tích chập}
 \label{sec:extraction_cnn}
 
-\Cref{tab:extraction_benchmark} cho thấy mỗi họ ràng buộc trong \cref{eq:dict_learning} đạt ưu thế ở một nhóm tiêu chí riêng.
+\Cref{tab:extraction_benchmark} trình bày số liệu của \textcite{fel2023holistic} tại tầng kề cuối, lấy trung bình trên \num{10} lớp ImageNet; chữ đậm được xét riêng trong từng mạng.
+Độ ổn định trong thiết lập này được đo bằng độ lệch giữa các từ điển, nên càng thấp càng tốt.
+Kết quả cho thấy mỗi họ ràng buộc trong \cref{eq:dict_learning} đạt ưu thế ở một nhóm tiêu chí riêng.
 
 \begin{table}[htbp]
   \centering
   \small
-  \caption{Chất lượng trích xuất khái niệm tại tầng kề cuối của ba mạng tích chập, trung bình trên \num{10} lớp ImageNet. Chữ đậm biểu thị giá trị tốt nhất trong từng mạng. Trong thiết lập này, độ ổn định được đo bằng độ lệch giữa các từ điển nên càng thấp càng tốt. Số liệu từ \textcite{fel2023holistic}.}
+  \caption{Chất lượng trích xuất khái niệm trên ba mạng tích chập}
   \label{tab:extraction_benchmark}
   \begin{tabular}{@{}l l S[table-format=1.2] S[table-format=1.2] S[table-format=1.2] S[table-format=1.2] S[table-format=1.2]@{}}
     \toprule
@@ -95,11 +99,13 @@ Sự cân bằng này là cơ sở để \textcite{fel2023holistic} chọn NMF c
 
 Việc mở rộng so sánh sang SAE làm lộ rõ sự đánh đổi giữa tái tạo và ổn định.
 \Cref{tab:sae_tradeoff} và \cref{fig:r2_stability_tradeoff} trình bày kết quả trên mô hình DINOv2 với từ điển \num{2000} khái niệm và độ thưa \qty{90}{\percent}~\cite{fel2025archetypal}.
+Khác với \cref{tab:extraction_benchmark}, độ ổn định ở đây là độ tương đồng cô-sin sau ghép cặp Hungary nên càng cao càng tốt.
+Vùng mong muốn trên hình vì thế là góc trên bên phải.
 
 \begin{table}[htbp]
   \centering
   \small
-  \caption{So sánh các phương pháp học từ điển trên DINOv2 với \num{2000} khái niệm và độ thưa \qty{90}{\percent}. Khác với \cref{tab:extraction_benchmark}, độ ổn định ở đây là độ tương đồng cô-sin sau ghép cặp Hungary nên càng cao càng tốt. Chữ đậm biểu thị giá trị tốt nhất. Số liệu từ \textcite{fel2025archetypal}.}
+  \caption{So sánh các phương pháp học từ điển trên DINOv2}
   \label{tab:sae_tradeoff}
   \begin{tabular}{@{}l S[table-format=2.2] S[table-format=1.3] S[table-format=1.3]@{}}
     \toprule
@@ -150,7 +156,7 @@ Việc mở rộng so sánh sang SAE làm lộ rõ sự đánh đổi giữa tá
       \node[font=\footnotesize, anchor=south] at (axis cs:89.34,0.943) {RA-SAE};
     \end{axis}
   \end{tikzpicture}
-  \caption{Đánh đổi giữa chất lượng tái tạo và độ ổn định trên DINOv2, vẽ từ \cref{tab:sae_tradeoff}. Góc trên bên phải là vùng mong muốn. Các SAE thông thường tái tạo tốt nhưng kém ổn định, còn hai biến thể NMF thì ngược lại. Số liệu từ \textcite{fel2025archetypal}.}
+  \caption{Đánh đổi giữa chất lượng tái tạo và độ ổn định trên DINOv2}
   \label{fig:r2_stability_tradeoff}
 \end{figure}
 
@@ -161,12 +167,14 @@ Kết quả về độ ổn định này vẫn đang được tranh luận.
 Khi thay bằng khởi tạo ngẫu nhiên, nhóm tác giả không còn quan sát thấy lợi thế ổn định; thí nghiệm của họ chủ yếu thực hiện trên mô hình ngôn ngữ, nên cần được kiểm chứng thêm trên dữ liệu ảnh.
 
 Chất lượng tái tạo cũng chưa phản ánh khả năng khám phá khái niệm có ý nghĩa.
-\Cref{tab:concept_rediscovery} đánh giá trực tiếp khả năng này bằng cách đối chiếu các đặc trưng học từ ImageNet với nhãn phân vùng ngữ nghĩa của ADE20K.
+\Cref{tab:concept_rediscovery} đánh giá trực tiếp khả năng này bằng cách đối chiếu các đặc trưng học từ kích hoạt của DINOv3 ViT-L/16 trên ImageNet-1K với nhãn phân vùng ngữ nghĩa của ADE20K~\cite{beattie2025openended}.
+Sai số bình phương trung bình chuẩn hóa (\emph{Normalized Mean Squared Error}, NMSE) và số hệ số khác không trung bình ($\ell_0$) được đo trên ImageNet-1K\@.
+Khả năng tìm lại khái niệm được đo bằng trung bình độ chính xác trung bình (\emph{mean Average Precision}, mAP) và bằng độ phủ, tức tỷ lệ lớp có đặc trưng khớp nhất đạt độ chính xác trung bình từ \num{0.3} trở lên.
 
 \begin{table}[htbp]
   \centering
   \small
-  \caption{Khả năng tìm lại các lớp ngữ nghĩa của ADE20K từ kích hoạt của DINOv3 ViT-L/16. Sai số bình phương trung bình chuẩn hóa (\emph{Normalized Mean Squared Error}, NMSE) và số hệ số khác không trung bình ($\ell_0$) được đo trên ImageNet-1K\@; mAP là trung bình độ chính xác trung bình (\emph{mean Average Precision}); độ phủ là tỷ lệ lớp có đặc trưng khớp nhất đạt độ chính xác trung bình từ \num{0.3} trở lên. Chữ đậm biểu thị giá trị tốt nhất. Số liệu từ \textcite{beattie2025openended}.}
+  \caption{Khả năng tìm lại các lớp ngữ nghĩa của ADE20K}
   \label{tab:concept_rediscovery}
   \begin{tabular}{@{}l S[table-format=1.3] S[table-format=3.1] S[table-format=1.3] S[table-format=1.3] S[table-format=1.3]@{}}
     \toprule
@@ -198,10 +206,14 @@ Bản thân các thước đo này cũng cần được kiểm định.
 Thay vào đó, nhóm tác giả đề xuất thước đo độ trung thực thay thế (\emph{Surrogate Faithfulness}, SURF), trong đó đầu ra được tái tạo bằng tổ hợp tuyến tính của các khái niệm theo điểm quan trọng và sai số được tính trên mọi lớp.
 Phép thử với điểm quan trọng ngẫu nhiên minh họa lý do không nên chỉ dùng độ chính xác Top-1: chỉ số này vẫn đạt \qty{97.5}{\percent}, trong khi tương quan thứ hạng giảm từ \num{1.00} xuống \num{0.13}.
 
+\Cref{tab:importance_benchmark} trình bày kết quả của bảy phương pháp không giám sát trên ResNet-50 tinh chỉnh với Caltech-101~\cite{kumar2026measuring}.
+SURF\textsubscript{MAE} là sai số tuyệt đối trung bình trên logit, còn SURF\textsubscript{EMD} là khoảng cách vận chuyển (\emph{Earth Mover's Distance}) trên xác suất.
+Các phương pháp dùng \num{5} khái niệm cho mỗi lớp, riêng SAE học chung \num{505} khái niệm cho \num{101} lớp.
+
 \begin{table}[htbp]
   \centering
   \small
-  \caption{Độ trung thực của bảy phương pháp giải thích không giám sát trên ResNet-50 tinh chỉnh với Caltech-101, theo thước đo SURF\@. SURF\textsubscript{MAE} là sai số tuyệt đối trung bình trên logit; SURF\textsubscript{EMD} là khoảng cách vận chuyển (\emph{Earth Mover's Distance}) trên xác suất. Các phương pháp dùng \num{5} khái niệm cho mỗi lớp, riêng SAE học chung \num{505} khái niệm cho \num{101} lớp. Chữ đậm biểu thị giá trị tốt nhất. Số liệu từ \textcite{kumar2026measuring}.}
+  \caption{Độ trung thực của bảy phương pháp theo thước đo SURF}
   \label{tab:importance_benchmark}
   \begin{tabular}{@{}l S[table-format=1.2] S[table-format=1.3] S[table-format=2.1] S[table-format=1.3]@{}}
     \toprule
@@ -218,7 +230,7 @@ Phép thử với điểm quan trọng ngẫu nhiên minh họa lý do không n�
   \end{tabular}
 \end{table}
 
-Theo \cref{tab:importance_benchmark}, SAE có sai số thấp nhất trên cả logit và xác suất, tiếp theo là HU-MCD và MCD\@.
+SAE có sai số thấp nhất trên cả logit và xác suất, tiếp theo là HU-MCD và MCD\@.
 ICE và CRAFT bảo toàn được lớp dự đoán hàng đầu trên hơn \qty{90}{\percent} số mẫu nhưng có tương quan thứ hạng dưới \num{0.1}, nghĩa là chúng tái hiện được lớp thắng cuộc mà không bảo toàn được trật tự giữa các lớp còn lại.
 Nhóm tác giả kết luận rằng chưa phương pháp nào trong số này đạt độ trung thực đầy đủ.
 Khi diễn giải kết quả cần lưu ý hai điểm: SAE dùng chung từ điển cho mọi lớp nên không hoàn toàn đồng nhất điều kiện với các phương pháp còn lại, và bản thân SURF là thước đo mới đề xuất cần thêm kiểm chứng độc lập.
@@ -274,11 +286,14 @@ Cách biểu diễn này cũng hỗ trợ truy vết các dự đoán dương t�
 Các minh họa trên mang tính định tính.
 Bằng chứng định lượng gần nhất đến từ \textcite{dreyer2024understanding}, với khái niệm là các nơ-ron riêng lẻ thay vì nguyên tử của từ điển học được.
 Nhóm tác giả mô hình hóa mỗi chiến lược bằng một thành phần của mô hình hỗn hợp Gauss, rồi kiểm tra khả năng gán mẫu về đúng chiến lược con đã biết.
+\Cref{tab:strategy_space_comparison} so sánh hai không gian để mô hình hóa chiến lược: độ liên quan của khái niệm, tính bằng lan truyền độ liên quan theo tầng (\emph{Layer-wise Relevance Propagation}, LRP-$\varepsilon$), và kích hoạt trung bình.
+Số liệu được đo trên \num{20} lớp ImageNet và lấy trung bình qua các tầng; chữ đậm được xét riêng trong từng mạng.
+Cột ngoại lai là diện tích dưới đường cong (\emph{Area Under the Curve}, AUC) khi phát hiện mẫu ngoại lai.
 
 \begin{table}[htbp]
   \centering
   \small
-  \caption{So sánh việc mô hình hóa chiến lược từ độ liên quan của khái niệm bằng lan truyền độ liên quan theo tầng (\emph{Layer-wise Relevance Propagation}, LRP-$\varepsilon$) và từ kích hoạt trung bình, trên \num{20} lớp ImageNet và lấy trung bình qua các tầng. Cột ngoại lai là diện tích dưới đường cong (\emph{Area Under the Curve}, AUC) khi phát hiện mẫu ngoại lai. Mọi cột đều theo chiều càng cao càng tốt. Chữ đậm biểu thị giá trị tốt hơn trong từng mạng. Số liệu từ \textcite{dreyer2024understanding}.}
+  \caption{So sánh hai không gian biểu diễn chiến lược dự đoán}
   \label{tab:strategy_space_comparison}
   \begin{tabular}{@{}l l S[table-format=2.1] S[table-format=2.1] S[table-format=2.1] S[table-format=2.1]@{}}
     \toprule
@@ -296,7 +311,7 @@ Nhóm tác giả mô hình hóa mỗi chiến lược bằng một thành phần
   \end{tabular}
 \end{table}
 
-\Cref{tab:strategy_space_comparison} cho thấy không gian độ liên quan đạt độ phủ chiến lược cao hơn từ \num{24.9} đến \num{35.2} điểm phần trăm và phát hiện mẫu ngoại lai tốt hơn trên cả ba mạng.
+Không gian độ liên quan đạt độ phủ chiến lược cao hơn từ \num{24.9} đến \num{35.2} điểm phần trăm và phát hiện mẫu ngoại lai tốt hơn trên cả ba mạng.
 Lợi thế về độ trung thực nhỏ hơn nhiều, còn không gian kích hoạt ổn định hơn trên VGG-16 và ResNet-18.
 Các \enquote{chiến lược con} trong phép thử này thực chất là những lớp động vật có quan hệ gần, nên kết quả ủng hộ nhưng chưa trực tiếp kiểm chứng đồ thị chiến lược của \textcite{fel2023holistic}.
 
