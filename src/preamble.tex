@@ -1,0 +1,200 @@
+% ==============================================================================
+% Preamble: Engine-Aware Vietnamese Typography, Scientific Packages & Layout
+% ==============================================================================
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T5]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+  \setmainfont{NewCM10-Regular.otf}[
+    BoldFont = NewCM10-Bold.otf,
+    ItalicFont = NewCM10-Italic.otf,
+    BoldItalicFont = NewCM10-BoldItalic.otf
+  ]
+\fi
+
+\usepackage[english,vietnamese]{babel}
+\usepackage[autostyle=false,style=english]{csquotes}
+\ifPDFTeX\else
+  \usepackage{microtype}
+\fi
+
+% Page geometry & spacing
+\usepackage[
+  a4paper,
+  top=25mm,
+  bottom=25mm,
+  left=26mm,
+  right=24mm,
+  headheight=23pt
+]{geometry}
+\usepackage{setspace}
+\setstretch{1.2}
+
+% Sober scientific color palette
+\usepackage[dvipsnames,table]{xcolor}
+\definecolor{PrimaryNavy}{HTML}{1B365D}
+\definecolor{AccentSlate}{HTML}{2F6690}
+\definecolor{MutedGray}{HTML}{5C6B73}
+\definecolor{LightSurface}{HTML}{F4F6F8}
+\definecolor{BorderGray}{HTML}{D0D7DE}
+\definecolor{DraftAmber}{HTML}{B45309}
+\definecolor{DraftAmberBg}{HTML}{FEF3C7}
+\definecolor{NoteBlue}{HTML}{1D4ED8}
+\definecolor{NoteBlueBg}{HTML}{DBEAFE}
+
+% Mathematics & theorems
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+
+% Units & numerical formatting
+\usepackage{siunitx}
+\sisetup{
+  detect-all,
+  per-mode=symbol,
+  group-separator={,},
+  group-minimum-digits=4,
+  table-number-alignment=center
+}
+
+% Tables
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+
+% Figures, diagrams, and plots
+\usepackage{graphicx}
+\graphicspath{{assets/figures/}{assets/diagrams/}{assets/logos/}}
+\usepackage[font=small,labelfont={bf,color=PrimaryNavy},justification=justified]{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% Algorithms & code listings (localized to Vietnamese)
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\floatname{algorithm}{Thuật toán}
+\renewcommand{\algorithmicrequire}{\textbf{Đầu vào:}}
+\renewcommand{\algorithmicensure}{\textbf{Đầu ra:}}
+\renewcommand{\algorithmicreturn}{\textbf{trả về}}
+\renewcommand{\algorithmicfor}{\textbf{với mọi}}
+\renewcommand{\algorithmicdo}{\textbf{thực hiện}}
+\renewcommand{\algorithmicend}{\textbf{kết thúc}}
+
+\usepackage{listings}
+\renewcommand{\lstlistingname}{Đoạn mã}
+\lstset{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{LightSurface},
+  frame=single,
+  rulecolor=\color{BorderGray},
+  keywordstyle=\color{PrimaryNavy}\bfseries,
+  commentstyle=\color{MutedGray}\itshape,
+  stringstyle=\color{AccentSlate},
+  numbers=left,
+  numberstyle=\tiny\color{MutedGray},
+  numbersep=8pt,
+  breaklines=true,
+  tabsize=2,
+  captionpos=t
+}
+
+% Headers, footers, and section styling
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedGray}\nouppercase{\leftmark}}
+\fancyhead[R]{\small\color{MutedGray}\ReportVersion}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{BorderGray}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\small\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\color{PrimaryNavy}}
+  {\large\color{AccentSlate}\MakeUppercase{\chaptertitlename}~\thechapter}
+  {4pt}
+  {\LARGE}
+  [\vspace{2pt}{\color{PrimaryNavy}\titlerule[1pt]}]
+\titlespacing*{\chapter}{0pt}{-10pt}{18pt}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{PrimaryNavy}}
+  {\thesection}{0.75em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{AccentSlate}}
+  {\thesubsection}{0.75em}{}
+
+% Bibliography (BibLaTeX + Biber; English citation formatting for international references)
+\usepackage[
+  backend=biber,
+  style=ieee,
+  sorting=nyt,
+  language=english,
+  autolang=none,
+  maxbibnames=6,
+  doi=true,
+  url=true,
+  isbn=false
+]{biblatex}
+\DeclareLanguageMapping{vietnamese}{english}
+\addbibresource{src/bibliography/references.bib}
+
+% Hyperlinks & smart cross-references (hyperref then cleveref)
+\usepackage[
+  colorlinks=true,
+  linkcolor=PrimaryNavy,
+  citecolor=AccentSlate,
+  urlcolor=AccentSlate,
+  bookmarksnumbered=true,
+  unicode=true
+]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+% Vietnamese cleveref localization
+\crefname{chapter}{Chương}{Các chương}
+\Crefname{chapter}{Chương}{Các chương}
+\crefname{section}{Mục}{Các mục}
+\Crefname{section}{Mục}{Các mục}
+\crefname{subsection}{Mục}{Các mục}
+\Crefname{subsection}{Mục}{Các mục}
+\crefname{figure}{Hình}{Các hình}
+\Crefname{figure}{Hình}{Các hình}
+\crefname{table}{Bảng}{Các bảng}
+\Crefname{table}{Bảng}{Các bảng}
+\crefname{equation}{Phương trình}{Các phương trình}
+\Crefname{equation}{Phương trình}{Các phương trình}
+\crefname{algorithm}{Thuật toán}{Các thuật toán}
+\Crefname{algorithm}{Thuật toán}{Các thuật toán}
+\crefname{appendix}{Phụ lục}{Các phụ lục}
+\Crefname{appendix}{Phụ lục}{Các phụ lục}
+\crefname{theorem}{Định lý}{Các định lý}
+\Crefname{theorem}{Định lý}{Các định lý}
+\crefname{lemma}{Bổ đề}{Các bổ đề}
+\Crefname{lemma}{Bổ đề}{Các bổ đề}
+\crefname{proposition}{Mệnh đề}{Các mệnh đề}
+\Crefname{proposition}{Mệnh đề}{Các mệnh đề}
+\crefname{definition}{Định nghĩa}{Các định nghĩa}
+\Crefname{definition}{Định nghĩa}{Các định nghĩa}
+\crefname{remark}{Nhận xét}{Các nhận xét}
+\Crefname{remark}{Nhận xét}{Các nhận xét}
+
+% Theorem-like environments (localized to Vietnamese, declared after cleveref)
+\newtheorem{theorem}{Định lý}[chapter]
+\newtheorem{lemma}{Bổ đề}[chapter]
+\newtheorem{proposition}{Mệnh đề}[chapter]
+\theoremstyle{definition}
+\newtheorem{definition}{Định nghĩa}[chapter]
+\theoremstyle{remark}
+\newtheorem{remark}{Nhận xét}[chapter]

@@ -1,0 +1,44 @@
+# LaTeX build artifacts in temp/
+temp/*
+!temp/.gitkeep
+
+# Compiled PDF outputs (uncomment next line to track release PDFs if desired)
+pdf/*.pdf
+pdf/*.synctex.gz
+pdf/*.synctex(busy)
+!pdf/.gitkeep
+
+# Safety net: stray LaTeX build files anywhere in the repo
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.dvi
+*.fdb_latexmk
+*.fls
+*.glo
+*.gls
+*.idx
+*.ilg
+*.ind
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+*.xdv
+*-blx.bib
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+.idea/

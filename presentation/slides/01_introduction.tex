@@ -1,0 +1,73 @@
+% ==============================================================================
+% Phần 1: Giới thiệu (~4 phút | 3 slides)
+% ==============================================================================
+
+\section{Giới thiệu và đặt vấn đề}
+
+\begin{frame}{Hạn chế của gán đóng góp mức đầu vào: \emph{Where} vs.\ \emph{What}\timebadge{~1.5 phút}}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Gán đóng góp mức đầu vào (\emph{Saliency})}
+        \begin{itemize}
+          \item Chỉ ra \textbf{vị trí} (\emph{where}) các điểm ảnh hoặc đặc trưng tác động đến dự đoán.
+          \item Nhạy cảm với nhiễu, nhiều phương pháp không vượt qua kiểm định hợp lệ (\emph{sanity checks}).
+          \item Khó giúp chuyên gia dự đoán hành vi hoặc lý giải sai sót của mô hình.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Giải thích mức khái niệm (\emph{Concept XAI})}
+        \begin{itemize}
+          \item Chỉ ra \textbf{nội dung ngữ nghĩa} (\emph{what}) mà mạng nơ-ron học được trong không gian ẩn~\cite{bishop2006pattern,lecun2015deep}.
+          \item Biểu diễn bằng các khái niệm bậc cao gần gũi tư duy con người.
+          \item Hỗ trợ kiểm toán thiên lệch, đường tắt và ca dự đoán sai.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \takeaway{Giải thích hữu ích cho con người cần kết hợp cả vị trí không gian lẫn nội dung ngữ nghĩa ở mức khái niệm.}
+\end{frame}
+
+\begin{frame}{Bài toán hai giai đoạn cốt lõi của giải thích mức khái niệm\timebadge{~1.5 phút}}
+  \centering
+  \begin{tikzpicture}[
+    node distance=9mm,
+    box/.style={
+      rectangle, rounded corners=4pt, draw=PrimaryNavy, fill=LightSurface,
+      thick, minimum width=4.8cm, minimum height=2.2cm, align=left,
+      inner sep=8pt, font=\small
+    },
+    arrow/.style={-{Latex[length=3mm]}, very thick, draw=AccentSlate}
+  ]
+    \node[box] (s1) {
+      \textbf{\color{PrimaryNavy}Giai đoạn 1: Trích xuất khái niệm}\\
+      \footnotesize
+      -- Khám phá từ điển khái niệm $\mat{V}$\\
+      -- Biểu diễn tọa độ khái niệm $\mat{U}$\\
+      -- Yêu cầu: tái tạo, thưa, ổn định
+    };
+    \node[box, right=14mm of s1] (s2) {
+      \textbf{\color{PrimaryNavy}Giai đoạn 2: Ước lượng quan trọng}\\
+      \footnotesize
+      -- Chấm điểm đóng góp $\vect{\varphi}(\vect{u})$\\
+      -- Toàn cục (lớp) \& cục bộ (mẫu)\\
+      -- Yêu cầu: trung thực, có đảm bảo
+    };
+    \draw[arrow] (s1) -- node[above,font=\scriptsize\color{MutedGray}]{$\mat{A} \approx \mat{U}\mat{V}\T$} (s2);
+  \end{tikzpicture}
+
+  \vspace{1em}
+  \begin{alertblock}{Khoảng trống trước giai đoạn chuẩn hóa}
+    Các công trình trước đây chủ yếu phát triển dựa trên trực giác riêng lẻ: thiếu khung toán học chung, thiếu thước đo so sánh khách quan giữa các bộ trích xuất và thiếu chứng minh tính tối ưu cho điểm độ quan trọng.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Mục tiêu báo cáo và bước ngoặt nghiên cứu từ năm 2023\timebadge{~1 phút}}
+  \begin{itemize}
+    \item \textbf{Chuẩn hóa bài toán:} Đặt trích xuất khái niệm vào khung \emph{học từ điển} (\emph{dictionary learning}) và ước lượng độ quan trọng vào khung \emph{gán đóng góp trong không gian khái niệm}.
+    \item \textbf{Thiết lập tiêu chuẩn đánh giá:} Hệ thống hóa 5 tiêu chí chất lượng trích xuất và 3 thước đo độ trung thực (\emph{faithfulness}) cùng điều kiện tối ưu lý thuyết.
+    \item \textbf{Khảo sát làn sóng 2023--nay:} Tổng hợp cách cộng đồng mở rộng bài toán sang từ điển quá hoàn chỉnh (SAE), ViT, mô hình đa phương thức và can thiệp nhân quả.
+    \item \textbf{Định vị thách thức mở:} Làm rõ các bài toán chưa có lời giải triệt để làm nền tảng cho hướng nghiên cứu tiếp theo.
+  \end{itemize}
+  \takeaway{Báo cáo đóng vai trò bản đồ lý thuyết, chuẩn thực nghiệm và định hướng khảo sát chung cho toàn nhóm.}
+\end{frame}

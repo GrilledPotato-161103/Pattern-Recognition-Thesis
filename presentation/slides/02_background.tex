@@ -1,0 +1,60 @@
+% ==============================================================================
+% Phần 2: Tổng quan tài liệu và phân loại (~4 phút | 3 slides)
+% ==============================================================================
+
+\section{Tổng quan tài liệu và phân loại}
+
+\begin{frame}{Tiến trình hình thành các phương pháp khám phá khái niệm\timebadge{~1.5 phút}}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{1. Khám phá có giám sát}
+        \begin{itemize}
+          \item Người dùng chọn tập ảnh minh họa khái niệm và tập đối chứng.
+          \item Huấn luyện bộ phân lớp tuyến tính để trích vector pháp tuyến (CAV).
+          \item \textbf{Hạn chế:} Tốn công gán nhãn; bỏ sót khái niệm ẩn ngoài trực giác người dùng.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{2. Trích xuất tự động không giám sát}
+        \begin{itemize}
+          \item Phân cụm kích hoạt từ các phân đoạn ảnh đa tỷ lệ.
+          \item Phân tích ma trận (NMF, SVD) trên bản đồ đặc trưng hoặc sau tầng gộp.
+          \item \textbf{Hạn chế:} Thiên lệch phân đoạn/nền; thiếu tiêu chuẩn thống nhất để chọn tầng và số khái niệm $k$.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \takeaway{Chuyển dịch từ giám sát thủ công sang khám phá tự động giảm chi phí con người nhưng đòi hỏi tiêu chí đánh giá chặt chẽ hơn.}
+\end{frame}
+
+\begin{frame}{Đối chiếu giải thích hậu kiểm (\emph{Post-hoc}) và nội tại (\emph{Ante-hoc})\timebadge{~1 phút}}
+  \small
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Tiêu chí} & \textbf{Kiến trúc diễn giải nội tại (\emph{Ante-hoc})} & \textbf{Trích xuất khái niệm hậu kiểm (\emph{Post-hoc})} \\
+    \midrule
+    Cơ chế tích hợp & Ép buộc tầng cổ chai khái niệm hoặc nguyên mẫu khi huấn luyện & Tách khái niệm từ mô hình đã huấn luyện sẵn \\
+    Ảnh hưởng hiệu năng & Có thể đánh đổi độ chính xác và cần huấn luyện lại & Bảo toàn hoàn toàn độ chính xác mô hình gốc \\
+    Yêu cầu nhãn & Thường đòi hỏi nhãn khái niệm ở mức mẫu & Có thể hoạt động hoàn toàn không giám sát \\
+    Rủi ro chính & Rò rỉ thông tin khái niệm (\emph{concept leakage}) & Khoảng cách độ trung thực và tính không duy nhất \\
+    \bottomrule
+  \end{tabularx}
+  \takeaway{Trọng tâm của báo cáo là nhánh hậu kiểm không giám sát nhằm kiểm toán các mô hình nhận dạng mẫu quy mô lớn đã triển khai.}
+\end{frame}
+
+\begin{frame}{Phân loại các hướng tiếp cận giai đoạn trước năm 2023\timebadge{~1.5 phút}}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Nhánh phương pháp} & \textbf{Giám sát} & \textbf{Cơ chế trích xuất} & \textbf{Ước lượng quan trọng} & \textbf{Hạn chế tiêu biểu} \\
+    \midrule
+    Kiểm định tuyến tính & Có giám sát & Siêu phẳng tuyến tính & Đạo hàm theo hướng & Chi phí thu thập dữ liệu khái niệm cao \\
+    Phân cụm vùng ảnh & Không giám sát & Tâm cụm kích hoạt & Đạo hàm theo hướng & Thiên lệch phân đoạn; không tổ hợp khái niệm \\
+    Phân tích trực giao & Không giám sát & Phân tích phổ / SVD & Đạo hàm / chiếu tuyến tính & Dễ tạo giá trị âm ngoài miền phân phối \\
+    Phân tích không âm & Không giám sát & Ma trận NMF & Đạo hàm / chỉ số phương sai & Phụ thuộc kích hoạt không âm (ReLU) \\
+    \bottomrule
+  \end{tabularx}
+  \vspace{0.6em}
+  \todo{Bổ sung số lượng công trình khảo sát theo từng nhánh từ \texttt{assets/data/survey\_matrix.csv}.}
+\end{frame}

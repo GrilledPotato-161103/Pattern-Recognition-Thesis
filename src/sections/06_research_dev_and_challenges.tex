@@ -1,0 +1,84 @@
+\chapter{Phát triển nghiên cứu và các thách thức mở}
+\label{sec:research_dev_and_challenges}
+
+Giai đoạn từ năm 2023 đánh dấu bước ngoặt khi cộng đồng nghiên cứu tiếp nhận rộng rãi bài toán thống nhất trích xuất khái niệm và ước lượng độ quan trọng khái niệm, mở rộng sang các kiến trúc quy mô lớn và đa phương thức.
+Chương này được chia thành hai phần: phần đầu khảo sát các hướng phát triển nghiên cứu nổi bật từ năm 2023 đến nay, phần sau tổng hợp và phân tích phê phán các thách thức mở cốt lõi chưa được giải quyết triệt để.
+
+\section{Các phát triển nghiên cứu từ năm 2023 đến nay}
+\label{sec:post2023_developments}
+
+\subsection{Học từ điển thưa quá hoàn chỉnh ở quy mô lớn}
+\label{sec:overcomplete_sae}
+
+Từ năm 2023, các bộ tự mã hóa thưa (\emph{Sparse Autoencoders}, SAE) và nhiều biến thể ràng buộc thưa cải tiến (như chọn Top-$K$, cổng kích hoạt thích nghi, từ điển phân cấp đa tỷ lệ và phân tích bán không âm) đã trở thành hướng chủ đạo nhằm giải quyết hiện tượng chồng chất đặc trưng và nơ-ron đa ngữ nghĩa.
+Cách tiếp cận này vượt qua giới hạn số lượng khái niệm nhỏ của các phương pháp phân tích ma trận truyền thống, cho phép xây dựng từ điển quá hoàn chỉnh ($k \gg p$) có tính đơn ngữ nghĩa cao hơn.
+\todo{Khảo sát có hệ thống và trích dẫn các công trình giai đoạn 2023--nay về SAE, học từ điển quá hoàn chỉnh và so sánh với NMF/phân cụm.}
+
+\subsection{Mở rộng sang kiến trúc phi tích chập và mô hình đa phương thức}
+\label{sec:multimodal_vit}
+
+Các nghiên cứu gần đây đã dịch chuyển mạnh mẽ ra khỏi giới hạn của mạng tích chập sử dụng hàm kích hoạt ReLU sang mô hình Transformer thị giác (\emph{Vision Transformers}, ViT), mô hình thị giác--ngôn ngữ (\emph{vision--language models}), mô hình sinh và mô hình ngôn ngữ lớn (\emph{Large Language Models}, LLM).
+Sự tích hợp không gian nhúng đa phương thức cho phép tự động đặt tên, neo ngữ nghĩa không cần mẫu huấn luyện (\emph{zero-shot concept grounding}) và truy vấn khái niệm bằng ngôn ngữ tự nhiên.
+\todo{Tổng hợp các phương pháp trích xuất và gán nhãn khái niệm tự động cho ViT, CLIP/đa phương thức và LLM từ \texttt{assets/data/post2023\_survey\_matrix.csv}.}
+
+\subsection{Hướng tới độ quan trọng đa tầng và can thiệp nhân quả}
+\label{sec:causal_multilayer}
+
+Bên cạnh ước lượng độ quan trọng tại tầng tuyến tính cuối, làn sóng nghiên cứu sau năm 2023 chú trọng phân tích tương tác khái niệm bậc cao, theo dõi mạch khái niệm xuyên tầng (\emph{cross-layer concept circuits}) và chuyển từ độ nhạy tương quan sang kiểm chứng nhân quả (\emph{causal interventions}).
+Các kỹ thuật xóa bỏ khái niệm (\emph{concept erasure}), điều hướng kích hoạt (\emph{concept steering}) và chỉnh sửa mô hình trực tiếp trong không gian khái niệm mở ra khả năng sửa lỗi có kiểm soát cho hệ thống nhận dạng mẫu.
+\todo{Bổ sung tổng hợp định lượng và các bài báo tiêu biểu giai đoạn 2023--nay về ước lượng nhân quả và điều hướng khái niệm.}
+
+\subsection{Ứng dụng thực tiễn và đánh giá hướng con người}
+\label{sec:domain_adoption}
+
+Quy trình trích xuất và chấm điểm khái niệm ngày càng được ứng dụng trong kiểm toán tập dữ liệu, phát hiện thiên lệch và giải thích chẩn đoán ở các miền rủi ro cao như ảnh y sinh, viễn thám và hệ thống tự hành.
+Đồng thời, cộng đồng đã bắt đầu thiết kế các bộ chuẩn đánh giá tích hợp phản hồi con người nhằm đo trực tiếp tính hữu ích thực tế của khái niệm được phát hiện.
+\todo{Bổ sung thống kê xu hướng công bố giai đoạn 2023--nay và biểu đồ tổng hợp từ ma trận khảo sát \texttt{assets/data/post2023\_survey\_matrix.csv}.}
+
+\section{Các thách thức mở và giới hạn cốt lõi}
+\label{sec:open_challenges}
+
+Mặc dù đạt nhiều bước tiến nhanh chóng sau năm 2023, lĩnh vực trích xuất khái niệm tự động và ước lượng độ quan trọng khái niệm vẫn đối mặt với năm nhóm thách thức nền tảng.
+\Cref{tab:open_challenges_matrix} tóm tắt mối liên hệ giữa từng thách thức, nguyên nhân gốc rễ và hướng nghiên cứu tiềm năng.
+
+\subsection{Khoảng cách giữa độ trung thực toán học và khả năng hiểu của con người}
+\label{sec:faithfulness_human_gap}
+
+Các phương pháp đạt điểm cao về sai số tái tạo hoặc đường cong xóa/chèn khái niệm không tự động tạo ra các khái niệm dễ hiểu và hữu ích cho chuyên gia miền.
+Hơn nữa, việc trực quan hóa khái niệm qua các mảnh ảnh kích hoạt mạnh nhất hoặc gán nhãn tự động bằng mô hình đa phương thức tiềm ẩn nguy cơ ảo giác ngữ nghĩa và thiên lệch diễn giải.
+
+\subsection{Tính không duy nhất, bất ổn và các bệnh lý của học từ điển}
+\label{sec:dictionary_pathologies}
+
+Các mô hình học từ điển và bộ tự mã hóa thưa thường thiếu đảm bảo về tính định danh (\emph{identifiability}): việc thay đổi hạt giống khởi tạo, kích thước từ điển $k$ hoặc hệ số điều chuẩn có thể tạo ra các hệ khái niệm khác nhau đáng kể.
+Các hiện tượng bệnh lý như phân mảnh khái niệm (\emph{feature splitting}), hấp thụ đặc trưng (\emph{feature absorption}) và nguyên tử chết (\emph{dead atoms}) vẫn là trở ngại lớn đối với độ tin cậy khoa học.
+
+\subsection{Khoảng trống lý thuyết ở các tầng phi tuyến và mạch xuyên tầng}
+\label{sec:nonlinear_theory_gap}
+
+Các định lý tối ưu hiện có chủ yếu đúng dưới giả thiết nhánh suy luận $g$ là tuyến tính ở tầng cuối.
+Khi phân tích các tầng trung gian phi tuyến có tương tác phức tạp giữa nhiều khái niệm, việc thiết lập đảm bảo tối ưu và hiểu cách các khái niệm mức thấp hợp thành khái niệm mức cao xuyên suốt chiều sâu mạng vẫn còn bỏ ngỏ.
+
+\subsection{Tính nhân quả dưới dịch chuyển phân phối và khả năng mở rộng}
+\label{sec:causal_scalability_gap}
+
+Điểm quan trọng khái niệm dễ suy giảm độ tin cậy khi dữ liệu kiểm thử bị dịch chuyển phân phối (\emph{distribution shift}) hoặc tồn tại tương quan giả mạnh trong tập huấn luyện.
+Song song đó, chi phí tính toán để huấn luyện từ điển quá hoàn chỉnh, tính chỉ số độ nhạy toàn cục và chuẩn hóa bộ đánh giá thống nhất trên nhiều phương thức dữ liệu vẫn là rào cản thực tiễn đáng kể.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Ma trận tổng hợp các thách thức mở chính của bài toán trích xuất và ước lượng độ quan trọng khái niệm.}
+  \label{tab:open_challenges_matrix}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Nhóm thách thức} & \textbf{Bản chất} & \textbf{Nguyên nhân gốc rễ} & \textbf{Hướng giải quyết tiềm năng} \\
+    \midrule
+    Trung thực và dễ hiểu & Lý thuyết -- Con người & Mục tiêu tối ưu tái tạo tách rời tiêu chí nhận thức & Kết hợp đánh giá mô phỏng con người và ràng buộc ngữ nghĩa \\
+    Bệnh lý từ điển & Tối ưu -- Định danh & Phân mảnh, hấp thụ đặc trưng, nhạy siêu tham số $k$ & Từ điển phân cấp, điều chuẩn định danh và kiểm định ổn định \\
+    Tầng sâu phi tuyến & Lý thuyết & Tương tác bậc cao phá vỡ giả thiết tuyến tính tầng cuối & Lý thuyết gán đóng góp phi tuyến và mạch khái niệm xuyên tầng \\
+    Nhân quả \& OOD & Thống kê -- Hệ thống & Tương quan giả và sai lệch miền phân phối & Can thiệp nhân quả, kiểm thử phản thực và chuẩn hóa OOD \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+\todo{Gắn đầy đủ dẫn chứng phản biện và các công trình chỉ ra hạn chế cụ thể cho từng hàng trong \cref{tab:open_challenges_matrix}.}

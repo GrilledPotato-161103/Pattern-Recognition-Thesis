@@ -1,0 +1,43 @@
+# ==============================================================================
+# Central LaTeX Compilation Configuration (config/latexmkrc)
+# Routes intermediate compilation files to temp/ and compiled PDF to pdf/.
+# Usage: latexmk -r config/latexmkrc -jobname=report src/main.tex
+# ==============================================================================
+
+# Ensure output and auxiliary directories exist
+mkdir 'temp' unless -d 'temp';
+mkdir 'pdf'  unless -d 'pdf';
+
+# Default entry point when no file is passed on the command line
+@default_files = ('src/main.tex');
+
+# Isolate intermediate files in temp/ and final PDF in pdf/
+$aux_dir     = 'temp';
+$out_dir     = 'pdf';
+$emulate_aux = 1;
+
+# Engine selection via LATEX_ENGINE env var (pdflatex | xelatex | lualatex)
+my $engine = lc($ENV{'LATEX_ENGINE'} // 'pdflatex');
+if ($engine eq 'xelatex') {
+  $pdf_mode = 5;
+} elsif ($engine eq 'lualatex') {
+  $pdf_mode = 4;
+} else {
+  $pdf_mode = 1;
+}
+
+# Compiler invocations (non-interactive, line-numbered errors, SyncTeX enabled)
+$pdflatex = 'pdflatex -interaction=nonstopmode -file-line-error -synctex=1 %O %S';
+$xelatex  = 'xelatex -interaction=nonstopmode -file-line-error -synctex=1 %O %S';
+$lualatex = 'lualatex -interaction=nonstopmode -file-line-error -synctex=1 %O %S';
+
+# Bibliography handling (BibLaTeX + Biber)
+$biber      = 'biber %O %B';
+$bibtex_use = 2;
+
+# Convergence & safety
+$max_repeat = 5;
+$recorder   = 1;
+
+# Extra extensions removed on clean
+$clean_ext = 'bbl bcf blg fdb_latexmk fls lof log lot nav out run.xml snm synctex.gz synctex(busy) toc vrb xdv';

@@ -1,0 +1,67 @@
+\chapter{Giải pháp chuẩn và đánh giá thực nghiệm}
+\label{sec:benchmark_solution}
+
+Chương này xây dựng giải pháp đánh giá chuẩn mang tính hệ thống cho cả hai giai đoạn trích xuất và ước lượng độ quan trọng khái niệm, đồng thời mở rộng phân tích từ điểm quan trọng toàn cục sang chiến lược quyết định cục bộ nhằm kiểm định sai sót của mô hình.
+
+\section{Quy trình đánh giá chuẩn đa kiến trúc và đa tầng}
+\label{sec:benchmark_protocol}
+
+Một quy trình đánh giá chuẩn đáng tin cậy cần kiểm soát đồng nhất tập dữ liệu, cách chia mẫu, số hạt giống ngẫu nhiên và ngân sách tính toán trên nhiều họ kiến trúc nhận dạng mẫu (mạng tích chập chuẩn, mạng nhẹ cho thiết bị biên và kiến trúc dựa trên cơ chế chú ý).
+Thay vì chỉ báo cáo một chỉ số đơn lẻ, giải pháp chuẩn đánh giá đồng thời mặt trận Pareto giữa năm tiêu chí trích xuất ở \cref{sec:extraction_metrics} và ba thước đo độ trung thực ở \cref{sec:concept_faithfulness}, kết hợp thăm dò theo từng khối tầng để định lượng ảnh hưởng của độ sâu biểu diễn.
+\todo{Ghi nhận chi tiết cấu hình phần cứng, tập dữ liệu đánh giá, các họ kiến trúc mô hình và số lần lặp đa hạt giống khi triển khai thực nghiệm hoặc tổng hợp kết quả chuẩn.}
+
+\section{So sánh định lượng các phương pháp trích xuất và gán đóng góp}
+\label{sec:quantitative_comparison}
+
+\Cref{tab:extraction_benchmark} và \cref{tab:importance_benchmark} quy định cấu trúc báo cáo định lượng chuẩn cho hai giai đoạn của hệ thống.
+\todo{Điền các số liệu thực nghiệm đã xác minh từ \texttt{assets/data/} kèm giá trị trung bình $\pm$ độ lệch chuẩn (SD) và làm rõ phương pháp tốt nhất trong chú thích bảng.}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Khung bảng so sánh định lượng các họ trích xuất khái niệm trên năm tiêu chí đánh giá (giá trị trung bình $\pm$ SD). Mũi tên chỉ chiều tốt hơn ($\uparrow$ càng cao càng tốt, $\downarrow$ càng thấp càng tốt).}
+  \label{tab:extraction_benchmark}
+  \begin{tabular}{@{}l c c c c c@{}}
+    \toprule
+    \textbf{Họ trích xuất} & \textbf{Relative $\ell_2$ $\downarrow$} & \textbf{Độ thưa $\uparrow$} & \textbf{Ổn định $\downarrow$} & \textbf{FID $\downarrow$} & \textbf{OOD $\downarrow$} \\
+    \midrule
+    Phân cụm cứng & \textemdash & \textemdash & \textemdash & \textemdash & \textemdash \\
+    Chiếu trực giao (PCA) & \textemdash & \textemdash & \textemdash & \textemdash & \textemdash \\
+    Phân tích không âm (NMF) & \textemdash & \textemdash & \textemdash & \textemdash & \textemdash \\
+    Mã hóa thưa (SAE) & \textemdash & \textemdash & \textemdash & \textemdash & \textemdash \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Khung bảng so sánh độ trung thực của các họ ước lượng độ quan trọng khái niệm theo ba thước đo chuẩn.}
+  \label{tab:importance_benchmark}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{2.4cm} >{\centering\arraybackslash}p{2.4cm} >{\centering\arraybackslash}p{2.8cm} >{\centering\arraybackslash}p{2.2cm}@{}}
+    \toprule
+    \textbf{Họ ước lượng quan trọng} & \textbf{Xóa khái niệm $\downarrow$} & \textbf{Chèn khái niệm $\uparrow$} & \textbf{Tương quan nhiễu động $\uparrow$} & \textbf{Độ phức tạp} \\
+    \midrule
+    Đạo hàm trực tiếp & \textemdash & \textemdash & \textemdash & $\BigO{1}$ \\
+    Tích đạo hàm / Tích phân & \textemdash & \textemdash & \textemdash & $\BigO{S}$ \\
+    Che khuất / Mặt nạ ngẫu nhiên & \textemdash & \textemdash & \textemdash & $\BigO{M}$ \\
+    Phân rã phương sai / Hạt nhân & \textemdash & \textemdash & \textemdash & $\BigO{M}$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Phân tích chiến lược quyết định từ cục bộ đến toàn cục}
+\label{sec:local_to_global}
+
+Điểm quan trọng toàn cục theo lớp thường che lấp sự đa dạng trong cách mô hình ra quyết định trên từng nhóm mẫu con và không lý giải được các trường hợp dự đoán sai.
+Nhờ vector độ quan trọng cục bộ $\vect{\varphi}(\vect{u})$ cho từng mẫu, độ quan trọng mức lớp có thể được tách bạch thành hai đại lượng trực giao có ý nghĩa chẩn đoán cao:
+\begin{itemize}
+  \item \textbf{Độ phổ biến (\emph{Prevalence}):} Tần suất một khái niệm được xác định là yếu tố chi phối mạnh nhất ($\argmax_j \varphi_j(\vect{u})$) trên tập mẫu của lớp.
+  \item \textbf{Độ tin cậy (\emph{Reliability}):} Độ chính xác phân lớp trung bình trên tập các mẫu có cùng khái niệm chi phối, giúp phân biệt tín hiệu cốt lõi đáng tin cậy với đường tắt dễ gây nhầm lẫn (\emph{shortcut cues}).
+\end{itemize}
+
+\section{Phân cụm không gian chiến lược và kiểm định lỗi dự đoán}
+\label{sec:strategy_clustering}
+
+Áp dụng các kỹ thuật giảm chiều phi tuyến (như UMAP) lên tập vector độ quan trọng cục bộ $\vect{\varphi}(\vect{u})$ — thay vì lên trực tiếp không gian nhúng đặc trưng — cho phép gom nhóm các mẫu được mô hình phân lớp bằng cùng một \emph{chiến lược quyết định}.
+Cách biểu diễn này hỗ trợ trực quan hóa các cụm chiến lược chủ đạo của từng lớp, phát hiện tương quan giả (\emph{spurious correlations}) và truy vết nguyên nhân của các ca dương tính giả (\emph{false positives}).
+\todo{Bổ sung nghiên cứu tình huống kiểm định lỗi dự đoán và so sánh hiệu quả phát hiện nhóm lỗi giữa phân cụm không gian nhúng và phân cụm không gian độ quan trọng.}

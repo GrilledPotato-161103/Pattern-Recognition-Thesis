@@ -1,0 +1,41 @@
+{
+  "latex-workshop.latex.outDir": "%WORKSPACE_FOLDER%/pdf",
+  "latex-workshop.latex.tools": [
+    {
+      "name": "latexmk-report",
+      "command": "latexmk",
+      "args": [
+        "-r",
+        "config/latexmkrc",
+        "-jobname=report",
+        "src/main.tex"
+      ]
+    },
+    {
+      "name": "latexmk-presentation",
+      "command": "latexmk",
+      "args": [
+        "-r",
+        "config/latexmkrc",
+        "-jobname=presentation",
+        "presentation/main.tex"
+      ]
+    }
+  ],
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "Build Report (pdf/report.pdf)",
+      "tools": [
+        "latexmk-report"
+      ]
+    },
+    {
+      "name": "Build Presentation (pdf/presentation.pdf)",
+      "tools": [
+        "latexmk-presentation"
+      ]
+    }
+  ],
+  "latex-workshop.latex.autoClean.run": "never",
+  "latex-workshop.view.pdf.viewer": "tab"
+}

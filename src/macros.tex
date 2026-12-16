@@ -1,0 +1,55 @@
+% ==============================================================================
+% Custom Scientific, Mathematical, and Collaborative Macros
+% Sync every addition here with documents/refs/notation-and-glossary.md
+% ==============================================================================
+
+% Linear algebra & notation
+\newcommand{\vect}[1]{\bm{#1}}
+\newcommand{\mat}[1]{\mathbf{#1}}
+\newcommand{\tens}[1]{\bm{\mathsf{#1}}}
+\newcommand{\set}[1]{\mathcal{#1}}
+
+% Standard number spaces
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+
+% Probability & operators
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\mathbb{V}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Ind}[1]{\mathbb{1}\!\left[#1\right]}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator*{\argmax}{arg\,max}
+
+% Norms, inner products, matrix modifiers, complexity
+\newcommand{\norm}[2][]{\left\lVert #2 \right\rVert_{#1}}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\inner}[2]{\left\langle #1, #2 \right\rangle}
+\newcommand{\T}{^{\top}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\BigO}[1]{\mathcal{O}\!\left(#1\right)}
+
+% Draft collaboration markers
+\newif\ifdraftmode
+\draftmodetrue
+
+\newcommand{\todo}[1]{%
+  \ifdraftmode
+    {\color{DraftAmber}\footnotesize[\textbf{CẦN BỔ SUNG:} #1]}%
+  \fi
+}
+
+\newcommand{\note}[2][Ghi chú]{%
+  \ifdraftmode
+    {\color{NoteBlue}\footnotesize[\textbf{#1:} #2]}%
+  \fi
+}
+
+\newcommand{\revise}[1]{%
+  \ifdraftmode
+    {\color{DraftAmber}#1}%
+  \else
+    #1%
+  \fi
+}

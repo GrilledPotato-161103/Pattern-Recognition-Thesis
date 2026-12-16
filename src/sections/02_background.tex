@@ -1,0 +1,50 @@
+\chapter{Tổng quan tài liệu và phân loại}
+\label{sec:background}
+
+Chương này hệ thống hóa tiến trình hình thành và phân loại các hướng tiếp cận giải thích dựa trên khái niệm trước giai đoạn chuẩn hóa lý thuyết.
+Nội dung tập trung làm rõ sự chuyển dịch từ khám phá khái niệm có giám sát sang trích xuất không giám sát, đồng thời đối chiếu các phương pháp ước lượng độ quan trọng sơ khai.
+
+\section{Khám phá khái niệm có giám sát}
+\label{sec:supervised_concepts}
+
+Các nghiên cứu tiên phong định nghĩa khái niệm như các hướng ngữ nghĩa tuyến tính trong không gian kích hoạt trung gian, thường gọi là các vector kích hoạt khái niệm (\emph{Concept Activation Vectors}, CAV).
+Theo cách tiếp cận này, người dùng thu thập tập mẫu minh họa cho một khái niệm mục tiêu cùng tập đối chứng ngẫu nhiên, sau đó huấn luyện bộ phân lớp tuyến tính để lấy vector pháp tuyến của siêu phẳng phân tách.
+Mặc dù mang lại trực giác tốt và cho phép kiểm định giả thuyết của chuyên gia miền, hướng tiếp cận có giám sát đòi hỏi chi phí gán nhãn dữ liệu khái niệm rất lớn và dễ bỏ sót các chiến lược ẩn ngoài dự đoán của con người.
+\todo{Bổ sung tổng quan chi tiết và trích dẫn đã xác minh cho nhánh khám phá khái niệm có giám sát (giai đoạn 2017--2023).}
+
+\section{Trích xuất khái niệm tự động và không giám sát}
+\label{sec:unsupervised_concepts}
+
+Nhằm loại bỏ sự phụ thuộc vào tập khái niệm gán nhãn thủ công, nhiều phương pháp trích xuất tự động đã được đề xuất dựa trên phân cụm kích hoạt của các vùng phân đoạn đa tỷ lệ, phân tích ma trận không âm (\emph{Non-negative Matrix Factorization}, NMF) hoặc phân tích giá trị suy biến (\emph{Singular Value Decomposition}, SVD).
+Một chiều phân loại quan trọng giữa các phương pháp này là tính định vị không gian: áp dụng phân rã trên bản đồ đặc trưng trước tầng gộp trung bình toàn cục cho ra các khái niệm gắn với vị trí, trong khi áp dụng sau tầng gộp cho ra các khái niệm bất biến dịch chuyển.
+Tuy nhiên, các phương pháp dựa trên phân đoạn ảnh có thể đưa vào thiên lệch từ thuật toán phân đoạn và giá trị nền, còn các phương pháp phân tích ma trận thời kỳ đầu thường thiếu cơ sở lý thuyết chặt chẽ để lựa chọn tầng phân rã và số lượng khái niệm.
+
+\section{Đối chiếu giải thích hậu kiểm và kiến trúc diễn giải nội tại}
+\label{sec:antehoc_vs_posthoc}
+
+Song song với trích xuất khái niệm hậu kiểm (\emph{post-hoc}) trên mô hình đã huấn luyện sẵn, lĩnh vực XAI còn phát triển các kiến trúc diễn giải nội tại (\emph{ante-hoc}) như mô hình cổ chai khái niệm (\emph{concept bottleneck models}) và mạng nguyên mẫu (\emph{prototype networks}).
+Các mô hình nội tại ép buộc dòng thông tin đi qua tầng khái niệm ngay trong quá trình huấn luyện nhưng thường đánh đổi chi phí huấn luyện lại, yêu cầu nhãn khái niệm và nguy cơ rò rỉ thông tin (\emph{concept leakage}).
+Ngược lại, cách tiếp cận hậu kiểm giữ nguyên hiệu năng của mô hình gốc và cho phép kiểm toán các hệ thống đã triển khai, song đặt ra thách thức lớn hơn về độ trung thực (\emph{faithfulness}).
+
+\section{Bảng phân loại tổng hợp các hướng tiếp cận giai đoạn đầu}
+\label{sec:taxonomy_table}
+
+\Cref{tab:pre2023_taxonomy} thiết lập khung phân loại so sánh các nhánh phương pháp giải thích dựa trên khái niệm trước năm 2023 theo mức độ giám sát, cơ chế trích xuất, tính định vị và cách đo độ quan trọng.
+\todo{Điền đầy đủ các công trình tiêu biểu và đối chiếu từ ma trận khảo sát \texttt{assets/data/survey\_matrix.csv}.}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Khung phân loại so sánh các nhánh phương pháp giải thích dựa trên khái niệm giai đoạn đầu.}
+  \label{tab:pre2023_taxonomy}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Nhánh phương pháp} & \textbf{Giám sát} & \textbf{Cơ chế trích xuất} & \textbf{Ước lượng quan trọng} & \textbf{Hạn chế chính} \\
+    \midrule
+    Kiểm định tuyến tính & Có giám sát & Siêu phẳng tuyến tính & Đạo hàm theo hướng & Chi phí thu thập mẫu khái niệm cao \\
+    Phân cụm vùng ảnh & Không giám sát & Phân cụm tâm cụm & Đạo hàm theo hướng & Thiên lệch phân đoạn, thiếu tổ hợp khái niệm \\
+    Phân tích trực giao & Không giám sát & Phân tích phổ / SVD & Đạo hàm / chiếu tuyến tính & Khó giữ tính dương, dễ tái tạo ngoài phân phối \\
+    Phân tích không âm & Không giám sát & Phân tích ma trận NMF & Đạo hàm / chỉ số phương sai & Phụ thuộc tính không âm của hàm kích hoạt \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

@@ -1,0 +1,96 @@
+% ==============================================================================
+% Phần 3: Kiến thức nền tảng (~7 phút | 4 slides)
+% ==============================================================================
+
+\section{Kiến thức nền tảng}
+
+\begin{frame}{Phân rã mạng nơ-ron và luồng biểu diễn khái niệm\timebadge{~1.5 phút}}
+  Xét bộ phân lớp $f : \set{X} \to \set{Y}$ phân rã qua tầng trung gian $\set{H} \subseteq \R^{p}$ thành $f(\vect{x}) = (g \circ h)(\vect{x})$, với ma trận kích hoạt $\mat{A} = h(\mat{X}) \in \R^{n \times p}$.
+
+  \vspace{0.9em}
+  \centering
+  \begin{tikzpicture}[
+    node distance=8mm,
+    block/.style={
+      rectangle, rounded corners=3pt, draw=PrimaryNavy, fill=LightSurface,
+      thick, minimum width=2.8cm, minimum height=1.25cm, align=center, font=\footnotesize
+    },
+    arrow/.style={-{Latex[length=2.5mm]}, thick, draw=AccentSlate}
+  ]
+    \node[block] (x) {Đầu vào\\$\mat{X} \in \R^{n \times d}$};
+    \node[block, right=of x] (a) {Kích hoạt ẩn\\$\mat{A} = h(\mat{X}) \in \R^{n \times p}$};
+    \node[block, right=of a] (d) {Học từ điển\\$\mat{A} \approx \mat{U}\mat{V}\T$};
+    \node[block, right=of d] (y) {Suy luận \& Gán điểm\\$\hat{\vect{y}} = g(\mat{U}\mat{V}\T),\; \vect{\varphi}(\vect{u})$};
+    \draw[arrow] (x) -- (a);
+    \draw[arrow] (a) -- (d);
+    \draw[arrow] (d) -- (y);
+  \end{tikzpicture}
+
+  \vspace{0.8em}
+  \begin{itemize}
+    \item $\mat{V} = (\vect{v}_1, \dots, \vect{v}_k) \in \R^{p \times k}$: \textbf{Từ điển khái niệm} (\emph{concept dictionary}).
+    \item $\mat{U} \in \R^{n \times k}$: \textbf{Ma trận hệ số biểu diễn} (\emph{concept loadings}) của các mẫu trong cơ sở $\mat{V}$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Thống nhất trích xuất khái niệm dưới dạng học từ điển\timebadge{~2 phút}}
+  \small
+  Mọi phương pháp trích xuất khái niệm phổ biến đều là trường hợp riêng của bài toán học từ điển có ràng buộc:
+  \begin{equation*}
+    (\mat{U}^{\star}, \mat{V}^{\star})
+    = \argmin_{\mat{U}, \mat{V}}
+      \norm[F]{\mat{A} - \mat{U}\mat{V}\T}^{2}
+    \;\text{sao cho}\;
+    \begin{cases}
+      \forall i,\; \vect{u}_i \in \{\vect{e}_1, \dots, \vect{e}_k\} & \text{(Phân cụm)}, \\
+      \mat{V}\T \mat{V} = \mat{I} & \text{(PCA)}, \\
+      \mat{U} \ge 0,\; \mat{V} \ge 0 & \text{(NMF)}, \\
+      \mat{U} = \psi(\mat{A}),\; \norm[0]{\mat{U}} \le K & \text{(SAE)}.
+    \end{cases}
+  \end{equation*}
+  \begin{block}{Ý nghĩa lý thuyết của phép tái phát biểu}
+    \begin{itemize}
+      \item Kế thừa trực tiếp kho thước đo và định lý từ lĩnh vực học từ điển cổ điển.
+      \item Mở rộng tự nhiên sang từ điển quá hoàn chỉnh ($k > p$) để giải quyết hiện tượng chồng chất đặc trưng (\emph{superposition}).
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\begin{frame}{Đánh đổi hình học giữa các họ ràng buộc trích xuất\timebadge{~2 phút}}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Họ ràng buộc} & \textbf{Độ thưa / Biểu diễn} & \textbf{Ưu điểm chính} & \textbf{Giới hạn hình học} \\
+    \midrule
+    Phân cụm cứng & Cực thưa ($\norm[0]{\vect{u}_i} = 1$) & Điểm tái tạo luôn nằm trong phân phối (tâm cụm) & Không biểu diễn được tổ hợp nhiều khái niệm \\
+    Trực giao (PCA) & Dày đặc & Tối ưu sai số $\ell_2$ theo định lý xấp xỉ hạng thấp & Bỏ sót khái niệm bất biến lớp; có thể sinh giá trị âm OOD \\
+    Không âm (NMF) & Thưa vừa phải & Tổ hợp cộng theo bộ phận (\emph{parts-based}); dung nạp chồng chất & Đòi hỏi kích hoạt đầu vào không âm ($\mat{A} \ge 0$) \\
+    Mã hóa thưa (SAE) & Thưa kiểm soát ($\le K$) & Quá hoàn chỉnh ($k > p$), tách nơ-ron đa ngữ nghĩa & Chi phí huấn luyện $\psi$, nhạy siêu tham số và định danh \\
+    \bottomrule
+  \end{tabularx}
+  \takeaway{Phân tích không âm tạo điểm cân bằng mạnh cho tầng ReLU, trong khi SAE mở khóa không gian quá hoàn chỉnh ở quy mô lớn.}
+\end{frame}
+
+\begin{frame}{Năm tiêu chí định lượng đánh giá chất lượng trích xuất\timebadge{~1.5 phút}}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Tiêu chí học từ điển chuẩn}
+        \begin{enumerate}
+          \item \textbf{Relative $\ell_2$ ($\downarrow$):} Mức độ bảo toàn thông tin giữa $\mat{A}$ và $\mat{U}\mat{V}\T$.
+          \item \textbf{Độ thưa ($\uparrow$):} Tỷ lệ thành phần bằng không (tính cô đọng của $\vect{u}$).
+          \item \textbf{Tính ổn định ($\downarrow$):} Độ lệch của từ điển $\mat{V}$ qua $K$-fold (ghép cặp Hungary + cô-sin).
+        \end{enumerate}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Tiêu chí phân phối \& miền dữ liệu}
+        \begin{enumerate}
+          \setcounter{enumi}{3}
+          \item \textbf{FID ($\downarrow$):} Khoảng cách 1-Wasserstein $\set{W}_1(\mu_a, \mu_u)$ ở mức toàn bộ phân phối.
+          \item \textbf{Điểm OOD ($\downarrow$):} Khoảng cách lân cận gần nhất đánh giá tính hợp lý của từng điểm tái tạo.
+        \end{enumerate}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \takeaway{Kết hợp cùng hiện tượng sụp đổ nơ-ron (\emph{neural collapse}), bộ 5 thước đo này cho phép đánh giá khách quan cả thuật toán lẫn độ sâu tầng phân rã.}
+\end{frame}

@@ -1,0 +1,91 @@
+\chapter{Kiến thức nền tảng}
+\label{sec:basic_knowledge}
+
+Chương này xây dựng nền tảng toán học chung cho bài toán trích xuất khái niệm tự động, bao gồm mô hình phân rã mạng nơ-ron, biểu diễn dưới góc nhìn học từ điển (\emph{dictionary learning}), các họ ràng buộc cấu trúc phổ biến, bộ tiêu chí đánh giá chất lượng trích xuất và kiến thức sơ bộ về phân tích độ nhạy.
+Toàn bộ ký hiệu toán học trong chương này tuân thủ bảng đăng ký tại \nolinkurl{documents/refs/notation-and-glossary.md}.
+
+\section{Phân rã mạng nơ-ron và biểu diễn không gian kích hoạt}
+\label{sec:network_decomposition}
+
+Xét bài toán học có giám sát tổng quát với bộ phân lớp $f : \set{X} \to \set{Y}$ ánh xạ từ không gian đầu vào $\set{X} \subseteq \R^{d}$ sang không gian đầu ra $\set{Y} \subseteq \R^{c}$.
+Không mất tính tổng quát, tại một tầng trung gian xác định không gian biểu diễn ẩn $\set{H} \subseteq \R^{p}$, mô hình được phân rã thành hai thành phần $f(\vect{x}) = (g \circ h)(\vect{x})$, trong đó $h : \set{X} \to \set{H}$ tạo ra vector kích hoạt $\vect{a} = h(\vect{x}) \in \R^{p}$ và $g : \set{H} \to \set{Y}$ thực hiện phần suy luận còn lại.
+
+Với ma trận dữ liệu gồm $n$ mẫu $\mat{X} \in \R^{n \times d}$, ta thu được ma trận kích hoạt trung gian $\mat{A} = h(\mat{X}) \in \R^{n \times p}$.
+\Cref{fig:unified_pipeline} minh họa luồng xử lý tổng quát từ kích hoạt trung gian $\mat{A}$ sang không gian khái niệm và giai đoạn ước lượng độ quan trọng.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+    node distance=10mm,
+    block/.style={
+      rectangle,
+      rounded corners=3pt,
+      draw=PrimaryNavy,
+      fill=LightSurface,
+      thick,
+      minimum width=27mm,
+      minimum height=12mm,
+      align=center,
+      font=\small
+    },
+    arrow/.style={-{Latex[length=2.5mm]}, thick, draw=AccentSlate}
+  ]
+    \node[block] (input) {Dữ liệu đầu vào\\$\mat{X} \in \R^{n \times d}$};
+    \node[block, right=of input] (act) {Kích hoạt ẩn\\$\mat{A} = h(\mat{X})$};
+    \node[block, right=of act] (dict) {Học từ điển\\$\mat{A} \approx \mat{U}\mat{V}\T$};
+    \node[block, right=of dict] (attr) {Gán đóng góp\\$\vect{\varphi}(\vect{u})$ qua $g$};
+
+    \draw[arrow] (input) -- (act);
+    \draw[arrow] (act) -- (dict);
+    \draw[arrow] (dict) -- (attr);
+  \end{tikzpicture}
+  \caption{Sơ đồ tổng quát hai giai đoạn của bài toán giải thích dựa trên khái niệm: trích xuất bộ cơ sở khái niệm $(\mat{U}, \mat{V})$ từ không gian kích hoạt $\mat{A}$ và ước lượng độ quan trọng cục bộ $\vect{\varphi}(\vect{u})$ thông qua nhánh suy luận $g$.}
+  \label{fig:unified_pipeline}
+\end{figure}
+
+\section{Trích xuất khái niệm dưới góc nhìn học từ điển}
+\label{sec:dictionary_learning}
+
+Mục tiêu của trích xuất khái niệm là tìm một từ điển gồm $k$ vector khái niệm cơ sở $\mat{V} = (\vect{v}_1, \dots, \vect{v}_k) \in \R^{p \times k}$ và ma trận hệ số biểu diễn $\mat{U} \in \R^{n \times k}$ sao cho quan hệ tái tạo tuyến tính $\mat{A} \approx \mat{U}\mat{V}\T$ giữ được tính trung thực cao và khả năng diễn giải cho con người.
+Bài toán tối ưu thống nhất có dạng học từ điển như trong \cref{eq:dict_learning}:
+\begin{equation}
+  \label{eq:dict_learning}
+  (\mat{U}^{\star}, \mat{V}^{\star})
+  = \argmin_{\mat{U}, \mat{V}}
+    \norm[F]{\mat{A} - \mat{U}\mat{V}\T}^{2}
+  \quad \text{sao cho} \quad
+  \begin{cases}
+    \forall i,\; \vect{u}_i \in \{\vect{e}_1, \dots, \vect{e}_k\} & \text{(Phân cụm)}, \\
+    \mat{V}\T \mat{V} = \mat{I} & \text{(PCA)}, \\
+    \mat{U} \ge 0,\; \mat{V} \ge 0 & \text{(NMF)}, \\
+    \mat{U} = \psi(\mat{A}),\; \norm[0]{\mat{U}} \le K & \text{(SAE)},
+  \end{cases}
+\end{equation}
+trong đó $\vect{e}_j$ là vector cơ sở chính tắc thứ $j$, $\mat{I}$ là ma trận đơn vị, $\psi$ là bộ mã hóa phi tuyến và $K$ là ngưỡng giới hạn độ thưa.
+
+Mỗi họ ràng buộc trong \cref{eq:dict_learning} tạo ra một cấu trúc hình học và đánh đổi biểu diễn khác nhau:
+\begin{itemize}
+  \item \textbf{Phân cụm cứng ($\norm[0]{\vect{u}_i} = 1$):} Đảm bảo điểm tái tạo luôn nằm tại tâm cụm trong phân phối nhưng không thể biểu diễn tổ hợp đồng thời nhiều khái niệm.
+  \item \textbf{Chiếu trực giao ($\mat{V}\T\mat{V} = \mat{I}$):} Tối ưu sai số tái tạo $\ell_2$ theo định lý xấp xỉ hạng thấp nhưng bỏ qua các khái niệm ổn định ít biến thiên trong cùng lớp và có thể tạo giá trị âm ngoài miền hoạt động của hàm kích hoạt không âm.
+  \item \textbf{Phân tích không âm ($\mat{U}, \mat{V} \ge 0$):} Chỉ cho phép tổ hợp cộng không âm, khuyến khích biểu diễn theo bộ phận (\emph{parts-based}), đạt độ thưa vừa phải và dung nạp hiện tượng chồng chất đặc trưng (\emph{superposition}).
+  \item \textbf{Mã hóa thưa quá hoàn chỉnh ($k > p$):} Cho phép tách các nơ-ron đa ngữ nghĩa (\emph{polysemantic neurons}) thành các nguyên tử đơn ngữ nghĩa (\emph{monosemantic features}) với chi phí huấn luyện bộ mã hóa $\psi$.
+\end{itemize}
+
+\section{Hệ thống tiêu chí đánh giá chất lượng trích xuất khái niệm}
+\label{sec:extraction_metrics}
+
+Để so sánh khách quan các bộ trích xuất khái niệm vượt ra ngoài đánh giá định tính, năm tiêu chí định lượng bổ trợ nhau được sử dụng từ lý thuyết học từ điển và thống kê phân phối:
+\begin{enumerate}
+  \item \textbf{Sai số tái tạo tương đối (\emph{Relative} $\ell_2$):} Đo mức độ bảo toàn thông tin của $\mat{U}\mat{V}\T$ so với kích hoạt gốc $\mat{A}$.
+  \item \textbf{Độ thưa (\emph{Sparsity}):} Đo tỷ lệ các thành phần bằng không (hoặc khác không $\norm[0]{\vect{u}}/k$) trong biểu diễn khái niệm nhằm phản ánh tính cô đọng.
+  \item \textbf{Tính ổn định thuật toán (\emph{Stability}):} Đo mức độ nhất quán (độ tương đồng cô-sin sau khi ghép cặp tối ưu theo thuật toán Hungary) của từ điển $\mat{V}$ khi trích xuất lặp lại trên các tập con dữ liệu khác nhau.
+  \item \textbf{Độ trung thực phân phối (\emph{Distributional Fidelity / FID}):} Định lượng bằng khoảng cách 1-Wasserstein $\set{W}_1(\mu_a, \mu_u)$ giữa phân phối thực nghiệm $\mu_a$ của $\mat{A}$ và phân phối $\mu_u$ của $\mat{U}\mat{V}\T$.
+  \item \textbf{Tính hợp lý trong phân phối (\emph{OOD Plausibility}):} Đánh giá độ lệch của từng điểm tái tạo so với lân cận gần nhất trong phân phối kích hoạt thực tế nhằm tránh sinh điểm ngoài miền.
+\end{enumerate}
+
+\section{Hình học tầng ẩn và cơ sở phân tích độ nhạy}
+\label{sec:layer_geometry_prelims}
+
+Hiện tượng sụp đổ nơ-ron (\emph{neural collapse}) và xu hướng tách tuyến tính rõ dần ở các tầng sâu gợi ý rằng độ sâu của tầng được chọn ảnh hưởng trực tiếp tới cả chất lượng phân rã từ điển lẫn độ tin cậy của giải thích.
+Song song đó, để phục vụ \cref{sec:concept_importance}, ta nhắc lại rằng phân tích độ nhạy (\emph{sensitivity analysis}) đo sự biến thiên của hàm đầu ra theo nhiễu động của biến đầu vào thông qua đạo hàm riêng, tích phân dọc đường dẫn, phép che khuất có kiểm soát hoặc phân rã phương sai toàn cục.
+\todo{Bổ sung tổng quan chi tiết các định lý nền tảng (Eckart--Young--Mirsky, tương đương NMF--phân cụm, sụp đổ nơ-ron và chồng chất đặc trưng) kèm trích dẫn đã kiểm chứng.}

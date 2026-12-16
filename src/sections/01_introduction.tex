@@ -1,0 +1,42 @@
+\chapter{Giới thiệu}
+\label{sec:introduction}
+
+Chương này trình bày động lực nghiên cứu, bối cảnh phát triển của Trí tuệ nhân tạo có thể giải thích được (\emph{eXplainable Artificial Intelligence}, XAI), đồng thời hình thức hóa bài toán kép gồm trích xuất khái niệm tự động và ước lượng độ quan trọng khái niệm trong các hệ thống nhận dạng mẫu hiện đại~\cite{bishop2006pattern,lecun2015deep}.
+Qua đó, chúng tôi xác định mục tiêu khảo sát và bố cục tổng thể của báo cáo.
+
+\section{Hạn chế của các phương pháp giải thích mức đầu vào}
+\label{sec:input_attribution_limits}
+
+Sự phát triển mạnh mẽ của các mạng nơ-ron nhân tạo (\emph{Artificial Neural Networks}, ANN) và kiến trúc học sâu mang lại độ chính xác vượt trội trong nhiều bài toán nhận dạng mẫu~\cite{lecun2015deep,vaswani2017attention}.
+Tuy nhiên, bản chất \enquote{hộp đen} của các mô hình nhiều tầng cản trở quá trình kiểm định, phát hiện sai sót và triển khai trong các lĩnh vực đòi hỏi tiêu chuẩn an toàn và pháp lý nghiêm ngặt.
+
+Trong giai đoạn đầu, các phương pháp gán đóng góp mức đặc trưng đầu vào (\emph{input-space feature attribution}) trở thành công cụ chủ đạo thông qua việc tạo ra các bản đồ nổi bật (\emph{saliency maps}) làm rõ vùng ảnh hoặc đặc trưng nào tác động mạnh đến quyết định dự đoán.
+Mặc dù cung cấp thông tin về \emph{vị trí} (\emph{where}), nhiều nghiên cứu kiểm định lý thuyết và đánh giá người dùng đã chỉ ra rằng bản đồ nổi bật thiếu khả năng diễn giải \emph{nội dung ngữ nghĩa} (\emph{what}), dễ bị nhiễu loạn và chưa đủ tin cậy để hỗ trợ con người dự đoán hành vi của mô hình.
+\todo{Bổ sung các trích dẫn đã kiểm chứng về kiểm tra tính hợp lệ (sanity checks) và nghiên cứu người dùng đối với bản đồ nổi bật theo hướng dẫn Chương 1.}
+
+\section{Phát biểu bài toán hai giai đoạn về giải thích mức khái niệm}
+\label{sec:problem_statement}
+
+Để khắc phục khoảng trống giữa đặc trưng mức thấp và tư duy ngữ nghĩa của con người, hướng tiếp cận giải thích dựa trên khái niệm (\emph{concept-based explainability}) tìm cách khám phá các khái niệm bậc cao ẩn trong không gian kích hoạt trung gian của mô hình.
+Dù các phương pháp cụ thể có cách cài đặt khác nhau, bài toán tổng quát đều quy về hai giai đoạn liên kết chặt chẽ:
+\begin{enumerate}
+  \item \textbf{Trích xuất khái niệm tự động (\emph{automatic concept extraction}):} Biểu diễn ma trận kích hoạt trung gian dưới dạng tập hợp các vector khái niệm cơ sở có cấu trúc rõ ràng, đảm bảo độ tái tạo, độ thưa và tính ổn định.
+  \item \textbf{Ước lượng độ quan trọng khái niệm (\emph{concept importance estimation}):} Định lượng mức độ đóng góp thực sự của từng khái niệm đối với đầu ra dự đoán ở cả mức toàn cục (theo lớp) và mức cục bộ (theo từng mẫu đơn lẻ).
+\end{enumerate}
+
+Trong thời gian dài, tiến bộ của lĩnh vực này chủ yếu dựa trên trực giác thiết kế mà thiếu khung hình thức thống nhất, gây khó khăn cho việc định nghĩa các tiêu chí đánh giá khách quan và chứng minh tính tối ưu.
+Giai đoạn từ năm 2023 đánh dấu bước chuyển quan trọng khi bài toán được chuẩn hóa trên nền tảng học từ điển (\emph{dictionary learning}) và lý thuyết gán đóng góp trong không gian khái niệm, mở đường cho làn sóng nghiên cứu mở rộng sang kiến trúc quy mô lớn và đa phương thức.
+
+\section{Mục tiêu và cấu trúc báo cáo}
+\label{sec:report_organization}
+
+Báo cáo hướng tới mục tiêu hệ thống hóa đầy đủ nền tảng lý thuyết, tiêu chuẩn đánh giá thực nghiệm, diễn tiến nghiên cứu từ năm 2023 đến nay và các thách thức mở nhằm tạo cơ sở chung cho nhóm nghiên cứu.
+Cấu trúc các chương tiếp theo được tổ chức như sau:
+\begin{itemize}
+  \item \Cref{sec:background} tổng quan lịch sử hình thành và phân loại các nhánh phương pháp giải thích dựa trên khái niệm trước bước ngoặt chuẩn hóa.
+  \item \Cref{sec:basic_knowledge} trình bày kiến thức nền tảng về phân rã không gian biểu diễn ẩn, các họ ràng buộc học từ điển và bộ tiêu chí đánh giá chất lượng trích xuất khái niệm.
+  \item \Cref{sec:concept_importance} hình thức hóa ước lượng độ quan trọng dưới góc nhìn gán đóng góp trong không gian khái niệm, các thước đo độ trung thực và điều kiện tối ưu lý thuyết.
+  \item \Cref{sec:benchmark_solution} xây dựng giải pháp chuẩn cho quy trình đánh giá thực nghiệm, phân tích chiến lược quyết định từ cục bộ đến toàn cục và kiểm định lỗi mô hình.
+  \item \Cref{sec:research_dev_and_challenges} khảo sát có hệ thống các phát triển nghiên cứu từ năm 2023 đến nay và phân tích các thách thức mở cốt lõi.
+  \item \Cref{sec:conclusion} tổng kết các nhận định chính và đề xuất lộ trình nghiên cứu tiếp theo.
+\end{itemize}

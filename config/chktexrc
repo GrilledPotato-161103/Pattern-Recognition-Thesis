@@ -1,0 +1,14 @@
+# ==============================================================================
+# ChkTeX Configuration (config/chktexrc)
+# Tuned for scientific LaTeX reports using cleveref, siunitx, and custom macros.
+# ==============================================================================
+
+CmdLine
+{
+  # Suppress noisy warnings that conflict with modern scientific packages:
+  # -n1  : Command terminated with space
+  # -n8  : Wrong length of dash (too many false positives in URLs/keys)
+  # -n24 : Delete this space to maintain correct pagereferences (handled by ~ rules)
+  # -n36 : Put space in front of parenthesis (conflicts with macro syntax)
+  -n1 -n8 -n24 -n36
+}

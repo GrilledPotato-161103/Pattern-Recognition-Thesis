@@ -1,0 +1,98 @@
+% ==============================================================================
+% Phần 5: Giải pháp chuẩn & Đánh giá thực nghiệm (~6 phút | 4 slides)
+% ==============================================================================
+
+\section{Giải pháp chuẩn và đánh giá thực nghiệm}
+
+\begin{frame}{Kiến trúc quy trình đánh giá chuẩn đa kiến trúc \& đa tầng\timebadge{~1.5 phút}}
+  \small
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Nguyên tắc thiết kế thực nghiệm chuẩn}
+        \begin{itemize}
+          \item Kiểm soát đồng nhất tập dữ liệu, phân chia mẫu, hạt giống và ngân sách tính toán.
+          \item Bao phủ nhiều họ kiến trúc: CNN chuẩn, mạng nhẹ biên và ViT.
+          \item Thăm dò theo từng khối tầng (\emph{layer-wise probing}) để định lượng ảnh hưởng độ sâu.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Đánh giá đa mục tiêu (Pareto)}
+        \begin{itemize}
+          \item Trục 1: 5 tiêu chí chất lượng từ điển (Relative $\ell_2$, Độ thưa, Ổn định, FID, OOD).
+          \item Trục 2: 3 thước đo độ trung thực (Xóa, Chèn, Tương quan nhiễu động).
+          \item Báo cáo trung bình $\pm$ độ lệch chuẩn (SD) qua nhiều hạt giống.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \takeaway{Không tồn tại một chỉ số đơn lẻ đủ đánh giá giải thích khái niệm; giải pháp chuẩn kiểm chứng đồng thời trích xuất và độ trung thực.}
+\end{frame}
+
+\begin{frame}{Khung bảng đối chiếu định lượng chuẩn\timebadge{~1.5 phút}}
+  \footnotesize
+  \textbf{Giai đoạn 1 -- Chất lượng trích xuất khái niệm (trung bình $\pm$ SD):}
+  \vspace{0.3em}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X c c c c c@{}}
+    \toprule
+    \textbf{Họ trích xuất} & \textbf{Rel.\ $\ell_2$ $\downarrow$} & \textbf{Độ thưa $\uparrow$} & \textbf{Ổn định $\downarrow$} & \textbf{FID $\downarrow$} & \textbf{OOD $\downarrow$} \\
+    \midrule
+    Phân cụm cứng & \textemdash & \textemdash & \textemdash & \textemdash & \textemdash \\
+    Chiếu trực giao (PCA) & \textemdash & \textemdash & \textemdash & \textemdash & \textemdash \\
+    Phân tích không âm (NMF) & \textemdash & \textemdash & \textemdash & \textemdash & \textemdash \\
+    Mã hóa thưa (SAE) & \textemdash & \textemdash & \textemdash & \textemdash & \textemdash \\
+    \bottomrule
+  \end{tabularx}
+
+  \vspace{0.8em}
+  \textbf{Giai đoạn 2 -- Độ trung thực ước lượng quan trọng:}
+  \vspace{0.3em}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X c c c c@{}}
+    \toprule
+    \textbf{Họ toán tử} & \textbf{Xóa $\downarrow$} & \textbf{Chèn $\uparrow$} & \textbf{Tương quan $\uparrow$} & \textbf{Chi phí} \\
+    \midrule
+    Đạo hàm trực tiếp & \textemdash & \textemdash & \textemdash & $\BigO{1}$ \\
+    Tích đạo hàm / Tích phân & \textemdash & \textemdash & \textemdash & $\BigO{S}$ \\
+    Che khuất / Mặt nạ / Phương sai & \textemdash & \textemdash & \textemdash & $\BigO{M}$ \\
+    \bottomrule
+  \end{tabularx}
+  \vspace{0.3em}
+  \todo{Điền số liệu thực nghiệm đã xác minh từ \texttt{assets/data/} và chèn biểu đồ theo tầng từ \texttt{assets/figures/}.}
+\end{frame}
+
+\begin{frame}{Từ toàn cục đến cục bộ: Độ phổ biến và Độ tin cậy\timebadge{~1.5 phút}}
+  Điểm quan trọng trung bình theo lớp che khuất sự khác biệt giữa các nhóm mẫu con.
+  Từ vector độ quan trọng cục bộ $\vect{\varphi}(\vect{u})$, ta tách độ quan trọng toàn cục thành hai chiều trực giao:
+  \vspace{0.5em}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Độ phổ biến (\emph{Prevalence})}
+        \begin{itemize}
+          \item Tần suất khái niệm $c$ giữ vai trò chi phối lớn nhất:
+            $\argmax_j \varphi_j(\vect{u}) = c$.
+          \item Cho biết chiến lược nhận dạng nào xuất hiện thường xuyên nhất trong lớp.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Độ tin cậy (\emph{Reliability})}
+        \begin{itemize}
+          \item Độ chính xác phân lớp trung bình trên nhóm mẫu có cùng khái niệm chi phối $c$.
+          \item Tách biệt \textbf{tín hiệu cốt lõi bền vững} khỏi \textbf{đường tắt dễ gây sai sót}.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \takeaway{Một khái niệm có độ phổ biến cao nhưng độ tin cậy thấp là cảnh báo trực tiếp về tương quan giả trong dữ liệu huấn luyện.}
+\end{frame}
+
+\begin{frame}{Phân cụm không gian chiến lược và kiểm định lỗi dự đoán\timebadge{~1.5 phút}}
+  \begin{itemize}
+    \item \textbf{Ý tưởng cốt lõi:} Chiếu dữ liệu sang không gian hai chiều (ví dụ UMAP) dựa trên \textbf{vector độ quan trọng cục bộ $\vect{\varphi}(\vect{u})$} thay vì không gian nhúng đặc trưng thô $\vect{a}$.
+    \item \textbf{Cụm chiến lược (\emph{Strategy Clusters}):} Các mẫu nằm gần nhau là các mẫu được mô hình dự đoán bằng \emph{cùng một lý do}, không nhất thiết giống nhau về ngoại hình tổng thể.
+    \item \textbf{Kiểm định dương tính giả (\emph{False-Positive Auditing}):} Cho phép truy vết nhanh những khái niệm nào khiến mô hình nhầm lẫn giữa các lớp (ví dụ nhầm kết cấu bề mặt hoặc hình dạng cục bộ).
+  \end{itemize}
+  \begin{block}{Vị trí minh họa thực nghiệm}
+    \todo{Chèn hình minh họa đồ thị phân cụm chiến lược và ví dụ dương tính giả từ \texttt{assets/figures/}.}
+  \end{block}
+\end{frame}

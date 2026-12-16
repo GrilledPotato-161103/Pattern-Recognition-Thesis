@@ -1,0 +1,107 @@
+% ==============================================================================
+% Beamer Preamble: 16:9 Academic Theme, Vietnamese Localization & Shared Macros
+% ==============================================================================
+
+\usetheme[
+  progressbar=frametitle,
+  numbering=fraction,
+  block=fill,
+  sectionpage=progressbar
+]{metropolis}
+\usepackage{appendixnumberbeamer}
+
+% Engine-aware Vietnamese fonts
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T5]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+  \setsansfont{NewCMSans10-Regular.otf}[
+    BoldFont = NewCMSans10-Bold.otf,
+    ItalicFont = NewCMSans10-Oblique.otf,
+    BoldItalicFont = NewCMSans10-BoldOblique.otf
+  ]
+\fi
+
+\usepackage[english,vietnamese]{babel}
+\usepackage[autostyle=false,style=english]{csquotes}
+
+% Color palette synchronized with src/preamble.tex
+\definecolor{PrimaryNavy}{HTML}{1B365D}
+\definecolor{AccentSlate}{HTML}{2F6690}
+\definecolor{MutedGray}{HTML}{5C6B73}
+\definecolor{LightSurface}{HTML}{F4F6F8}
+\definecolor{BorderGray}{HTML}{D0D7DE}
+\definecolor{DraftAmber}{HTML}{B45309}
+\definecolor{DraftAmberBg}{HTML}{FEF3C7}
+\definecolor{NoteBlue}{HTML}{1D4ED8}
+\definecolor{NoteBlueBg}{HTML}{DBEAFE}
+
+\setbeamercolor{normal text}{fg=PrimaryNavy!90!black,bg=white}
+\setbeamercolor{alerted text}{fg=DraftAmber}
+\setbeamercolor{example text}{fg=AccentSlate}
+\setbeamercolor{frametitle}{bg=PrimaryNavy,fg=white}
+\setbeamercolor{title separator}{fg=AccentSlate}
+\setbeamercolor{progress bar}{fg=AccentSlate,bg=BorderGray}
+\setbeamercolor{progress bar in head/foot}{fg=AccentSlate,bg=BorderGray}
+\setbeamercolor{progress bar in section page}{fg=AccentSlate,bg=BorderGray}
+\setbeamercolor{block title}{bg=PrimaryNavy!12,fg=PrimaryNavy}
+\setbeamercolor{block body}{bg=LightSurface,fg=PrimaryNavy!90!black}
+\setbeamercolor{block title alerted}{bg=DraftAmberBg,fg=DraftAmber}
+\setbeamercolor{block body alerted}{bg=DraftAmberBg!45,fg=PrimaryNavy!90!black}
+\setbeamercolor{block title example}{bg=NoteBlueBg,fg=PrimaryNavy}
+\setbeamercolor{block body example}{bg=NoteBlueBg!40,fg=PrimaryNavy!90!black}
+
+% Clean typography and spacing
+\setbeamertemplate{navigation symbols}{}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{subtitle}{size=\normalsize}
+\setbeamerfont{block title}{size=\small,series=\bfseries}
+\setbeamerfont{footnote}{size=\scriptsize}
+
+% Mathematics, tables, figures, and diagrams
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{booktabs,tabularx,array}
+\usepackage{siunitx}
+\sisetup{detect-all,per-mode=symbol}
+\usepackage{graphicx}
+\graphicspath{{assets/figures/}{assets/diagrams/}{assets/logos/}}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+
+% Bibliography synchronized with src/bibliography/references.bib
+\usepackage[
+  backend=biber,
+  style=ieee,
+  sorting=nyt,
+  language=english,
+  autolang=none,
+  maxbibnames=4,
+  doi=false,
+  url=false,
+  isbn=false
+]{biblatex}
+\DeclareLanguageMapping{vietnamese}{english}
+\addbibresource{src/bibliography/references.bib}
+
+% Reuse canonical macros from src/macros.tex while preserving Beamer's \note
+\let\beamernote\note
+\let\note\relax
+\input{src/macros}
+\let\collabnote\note
+\let\note\beamernote
+
+% Subtle pacing badge helper placed inside frametitle or subtitle
+\newcommand{\timebadge}[1]{%
+  \hfill{\scriptsize\normalfont\color{LightSurface!85}[#1]}%
+}
+
+% Highlighted takeaway strip at the bottom of a slide
+\newcommand{\takeaway}[1]{%
+  \vfill
+  \begin{beamercolorbox}[sep=4pt,rounded=true,wd=\textwidth]{block body example}
+    \footnotesize\textbf{\color{PrimaryNavy}Thông điệp chính:} #1
+  \end{beamercolorbox}
+}

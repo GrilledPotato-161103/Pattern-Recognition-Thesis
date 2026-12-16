@@ -1,0 +1,71 @@
+\chapter{Ước lượng độ quan trọng khái niệm và các đảm bảo lý thuyết}
+\label{sec:concept_importance}
+
+Chương này phát triển giai đoạn thứ hai của bài toán: tách biệt tính phù hợp về mặt tái tạo với tầm quan trọng thực sự đối với quyết định dự đoán, tổng quát hóa ước lượng độ quan trọng dưới dạng bài toán gán đóng góp trong không gian khái niệm và khảo sát các điều kiện đảm bảo tối ưu về mặt toán học.
+
+\section{Phân biệt tính tái tạo và tầm quan trọng dự đoán}
+\label{sec:recon_vs_importance}
+
+Một từ điển khái niệm $\mat{V}$ đạt sai số tái tạo thấp cho $\mat{A} \approx \mat{U}\mat{V}\T$ không đồng nghĩa với việc mọi nguyên tử trong $\mat{V}$ đều đóng vai trò quyết định đối với đầu ra dự đoán.
+Các khái niệm nền xuất hiện thường xuyên trong ảnh có thể đóng góp lớn vào sai số tái tạo nhưng lại không mang tính phân biệt lớp, dẫn tới thiên lệch xác nhận (\emph{confirmation bias}) nếu chỉ đánh giá khái niệm theo cường độ kích hoạt.
+Do đó, cần một cơ chế định lượng tường minh mối liên hệ nhân quả hoặc hàm số từ hệ số khái niệm $\vect{u}$ tới dự đoán $\hat{y} = g(\vect{u}\mat{V}\T)$.
+
+\section{Hình thức hóa bài toán gán đóng góp trong không gian khái niệm}
+\label{sec:concept_attribution}
+
+Xét hàm dự đoán tái tạo theo tọa độ khái niệm $g_{\mat{V}}(\vect{u}) \coloneqq g(\vect{u}\mat{V}\T)$ đối với một lớp quan tâm.
+Một toán tử gán đóng góp trong không gian khái niệm $\vect{\varphi} : \R^{k} \to \R^{k}$ gán cho mỗi tọa độ $u_i$ một điểm số $\varphi_i(\vect{u})$ phản ánh mức độ nhạy của $g_{\mat{V}}(\vect{u})$ khi biến đổi khái niệm thứ $i$.
+Các họ toán tử chính trong tài liệu được tổng quát hóa vào cùng một khung biểu diễn:
+\begin{itemize}
+  \item \textbf{Họ dựa trên đạo hàm và tích phân đường dẫn:} Bao gồm đạo hàm trực tiếp $\nabla_{u_i} g_{\mat{V}}(\vect{u})$, tích đạo hàm và đầu vào $u_i \nabla_{u_i} g_{\mat{V}}(\vect{u})$, tích phân đạo hàm dọc đoạn thẳng từ điểm cơ sở $\vect{u}'$ đến $\vect{u}$, và đạo hàm làm mượt dưới nhiễu Gauss.
+  \item \textbf{Họ dựa trên nhiễu động và che khuất:} Đánh giá sự suy giảm dự đoán khi loại bỏ từng khái niệm (che khuất đơn lẻ) hoặc lấy kỳ vọng dưới mặt nạ ngẫu nhiên $\vect{m} \sim \set{U}({[0,1]}^{k})$.
+  \item \textbf{Họ phân tích độ nhạy toàn cục và phụ thuộc thống kê:} Sử dụng phân rã phương sai toàn phần (\emph{Sobol--Hoeffding}) hoặc thước đo phụ thuộc phi tuyến trong không gian hạt nhân (\emph{kernel dependence}) để nắm bắt cả tương tác bậc cao giữa các khái niệm.
+\end{itemize}
+\todo{Hoàn thiện bảng đối chiếu công thức tường minh, độ phức tạp tính toán, yêu cầu điểm cơ sở và khả năng bắt tương tác bậc cao của toàn bộ các toán tử gán đóng góp khái niệm.}
+
+\section{Các thước đo độ trung thực trong không gian khái niệm}
+\label{sec:concept_faithfulness}
+
+Khi bài toán ước lượng độ quan trọng được đưa về gán đóng góp trong không gian khái niệm, các thước đo độ trung thực (\emph{faithfulness}) chuẩn có thể được chuyển dịch trực tiếp sang can thiệp trên tọa độ $\vect{u}$:
+\begin{enumerate}
+  \item \textbf{Xóa khái niệm tăng dần (\emph{Concept Deletion}):} Lần lượt đặt $u_i \gets 0$ theo thứ tự giảm dần của $\varphi_i(\vect{u})$ và tính diện tích dưới đường cong suy giảm điểm dự đoán (giá trị càng thấp càng tốt).
+  \item \textbf{Chèn khái niệm tăng dần (\emph{Concept Insertion}):} Khởi đầu từ vector $\vect{0}$, lần lượt kích hoạt lại các khái niệm theo thứ tự giảm dần của độ quan trọng và tính diện tích dưới đường cong tăng trưởng điểm dự đoán (giá trị càng cao càng tốt).
+  \item \textbf{Tương quan nhiễu động--độ quan trọng (\emph{Perturbation Fidelity}):} Tính hệ số tương quan giữa độ biến thiên đầu ra khi loại bỏ ngẫu nhiên một tập con khái niệm với tổng điểm quan trọng gán cho tập con đó.
+\end{enumerate}
+
+\section{Điều kiện đảm bảo tối ưu lý thuyết tại tầng tuyến tính cuối}
+\label{sec:optimality_guarantees}
+
+Xét trường hợp phân rã được thực hiện tại tầng ẩn ngay trước lớp phân lớp tuyến tính cuối, khi đó điểm logit của lớp mục tiêu có dạng tuyến tính $y = \vect{a}\mat{W} + b \approx \vect{u}\mat{V}\T\mat{W} + b$.
+Trong chế độ tuyến tính này, nhiều toán tử gán đóng góp khái niệm khác nhau thu gọn về dạng đóng tỷ lệ trực tiếp với đóng góp tuyến tính thành phần $u_i \vect{v}_i\T \mat{W}$.
+
+\begin{definition}[Cấu trúc Matroid có trọng số cho chọn tập con khái niệm]
+  \label{def:weighted_matroid}
+  Với tập nền $E = \{1, \dots, k\}$ tương ứng với $k$ khái niệm, họ tập độc lập đồng nhất cỡ tối đa $m$ là $\set{I}^{(m)} = \{S \subseteq E : \abs{S} \le m\}$ kết hợp hàm trọng số $w(i) = u_i \vect{v}_i\T \mat{W}$ tạo thành một matroid đồng nhất có trọng số $\set{M}^{(m)} = (E, \set{I}^{(m)}, w)$.
+\end{definition}
+
+\begin{theorem}[Tính tối ưu thứ tự tham lam tại tầng phân lớp tuyến tính]
+  \label{thm:linear_optimality}
+  Khi phân rã tại tầng ẩn kề trước lớp tuyến tính $y = \vect{a}\mat{W} + b$, mọi toán tử gán đóng góp khái niệm $\vect{\varphi}(\vect{u})$ bảo toàn thứ tự đóng góp thành phần, tức thỏa mãn điều kiện $u_i \vect{v}_i\T \mat{W} \ge u_j \vect{v}_j\T \mat{W} \implies \varphi_i(\vect{u}) \ge \varphi_j(\vect{u})$ với mọi $i, j \in \{1, \dots, k\}$, đều tạo ra lời giải tối ưu cho bài toán xóa/chèn khái niệm tăng dần và tối ưu hóa độ tương quan nhiễu động.
+\end{theorem}
+
+\Cref{alg:greedy_concept_order} tóm tắt quy trình xếp hạng tham lam theo cấu trúc matroid làm nền tảng chứng minh cho \cref{thm:linear_optimality}.
+\todo{Bổ sung chứng minh đầy đủ (hoặc dẫn chiếu sang \cref{app:proofs}) và phân tích sự suy giảm của tính tối ưu khi chuyển sang các tầng phi tuyến sâu hơn.}
+
+\begin{algorithm}[htbp]
+  \caption{Sắp xếp khái niệm tối ưu theo cấu trúc Matroid có trọng số}
+  \label{alg:greedy_concept_order}
+  \begin{algorithmic}[1]
+    \Require Biểu diễn khái niệm $\vect{u} \in \R^{k}$, từ điển $\mat{V} \in \R^{p \times k}$, trọng số tuyến tính $\mat{W}$, ngưỡng cỡ tập $m$
+    \Ensure Tập cơ sở khái niệm $B^{\star}$ tối đa hóa tổng đóng góp
+    \For{$i = 1, \dots, k$}
+      \State Tính trọng số đóng góp $w_i \gets u_i \vect{v}_i\T \mat{W}$
+    \EndFor
+    \State Sắp xếp các chỉ số $(i_1, \dots, i_k)$ sao cho $w_{i_1} \ge w_{i_2} \ge \dots \ge w_{i_k}$
+    \State Khởi tạo $B^{\star} \gets \emptyset$
+    \For{$r = 1, \dots, m$}
+      \State $B^{\star} \gets B^{\star} \cup \{i_r\}$
+    \EndFor
+    \State \Return $B^{\star}$
+  \end{algorithmic}
+\end{algorithm}

@@ -1,0 +1,62 @@
+\documentclass[11pt,a4paper]{report}
+
+% Nạp các gói lệnh, bố cục và macro khoa học dùng chung
+\input{src/preamble}
+\input{src/macros}
+
+% Bật/tắt các ghi chú cộng tác (\todo, \note, \revise)
+% Chuyển sang \draftmodefalse trước khi nộp bản hoàn chỉnh
+\draftmodetrue
+
+% Thông tin tài liệu
+\newcommand{\ReportTitle}{Trích xuất khái niệm tự động và ước lượng độ quan trọng khái niệm trong nhận dạng mẫu}
+\newcommand{\ReportSubtitle}{Nghiên cứu chuyên sâu về nền tảng toán học, giải pháp chuẩn, phát triển nghiên cứu và thách thức mở}
+\newcommand{\ReportAuthors}{Tác giả Một\textsuperscript{1}, Tác giả Hai\textsuperscript{1}}
+\newcommand{\ReportAffiliation}{\textsuperscript{1}Khoa Công nghệ Thông tin}
+\newcommand{\ReportVersion}{Bản thảo v0.1}
+\newcommand{\ReportDate}{\today}
+
+\begin{document}
+
+% --- Phần mở đầu ---
+\pagenumbering{Alph}
+\input{src/frontmatter/titlepage}
+
+\clearpage
+\pagenumbering{roman}
+\setcounter{page}{1}
+\input{src/frontmatter/abstract}
+
+\clearpage
+\tableofcontents
+\clearpage
+\listoffigures
+\listoftables
+
+\clearpage
+\input{src/frontmatter/nomenclature}
+
+% --- Nội dung chính ---
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\input{src/sections/01_introduction}
+\input{src/sections/02_background}
+\input{src/sections/03_basic_knowledge}
+\input{src/sections/04_concept_importance}
+\input{src/sections/05_benchmark_solution}
+\input{src/sections/06_research_dev_and_challenges}
+\input{src/sections/07_conclusion}
+
+% --- Tài liệu tham khảo ---
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Tài liệu tham khảo}
+\printbibliography[title={Tài liệu tham khảo}]
+
+% --- Phụ lục ---
+\appendix
+\input{src/backmatter/appendix}
+
+\end{document}
