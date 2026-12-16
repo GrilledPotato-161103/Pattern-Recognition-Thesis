@@ -1,21 +1,159 @@
 \chapter{Chi tiết toán học, chứng minh và quy trình khảo sát}
 \label{app:supplementary}
 
-Phụ lục này lưu trữ các công thức toán học đầy đủ, phác thảo chứng minh lý thuyết và tài liệu hóa quy trình khảo sát tài liệu có hệ thống nhằm đảm bảo tính tái lập hoàn toàn của báo cáo.
+Phụ lục này lưu trữ các công thức toán học đầy đủ, chứng minh các kết quả lý thuyết và mô tả quy trình khảo sát tài liệu.
 
-\section{Tổng hợp công thức trích xuất và gán đóng góp khái niệm}
+\section{Dạng đóng và bộ ước lượng của các toán tử gán đóng góp}
 \label{app:formulas}
 
-\todo{Liệt kê đầy đủ công thức tường minh của các thước đo trích xuất (Relative $\ell_2$, độ thưa, ổn định ghép cặp Hungary, 1-Wasserstein FID, OOD lân cận gần nhất) và các toán tử gán đóng góp khái niệm kèm dạng đóng tại tầng tuyến tính cuối.}
+Mục này dẫn xuất các dạng đóng ở \cref{tab:closed_forms} và ghi lại các bộ ước lượng dùng khi nhánh suy luận không tuyến tính.
+Giả sử $g_{\mat{V}}(\vect{u}) = b + \sum_j w_j$ với $w_j = u_j \vect{v}_j\T\mat{W}$ và điểm cơ sở bằng không.
 
-\section{Phác thảo chứng minh tính tối ưu lý thuyết}
+\subsection*{Dạng đóng tại tầng kề cuối}
+
+\begin{itemize}
+  \item \textbf{Đạo hàm và SmoothGrad:} $\partial_i g_{\mat{V}}(\vect{u}) = \vect{v}_i\T\mat{W}$ không phụ thuộc $\vect{u}$, nên trung bình của nó dưới nhiễu bất kỳ cũng bằng $\vect{v}_i\T\mat{W}$.
+  \item \textbf{Đạo hàm nhân đầu vào:} $u_i\, \partial_i g_{\mat{V}}(\vect{u}) = u_i \vect{v}_i\T\mat{W} = w_i$.
+  \item \textbf{Tích phân đạo hàm:} Hàm dưới dấu tích phân là hằng số theo $\alpha$, nên $u_i \int_0^1 \vect{v}_i\T\mat{W}\,\mathrm{d}\alpha = w_i$.
+    Kết quả này phù hợp với \cref{eq:path_integral}, vì $\sum_i w_i = g_{\mat{V}}(\vect{u}) - g_{\mat{V}}(\vect{0})$.
+    Phụ lục trong phiên bản arXiv của \textcite{fel2023holistic} ghi thêm hệ số $\frac{1}{2}$; hệ số này không ảnh hưởng tới thứ hạng nhưng vi phạm tính đầy đủ.
+  \item \textbf{Che khuất và Shapley:} Với mọi tập $S$ không chứa $i$, $g_{\mat{V}}(\vect{u}_{S \cup \{i\}}) - g_{\mat{V}}(\vect{u}_{S}) = w_i$.
+    Che khuất là trường hợp $S$ gồm mọi khái niệm còn lại, còn Shapley là trung bình có trọng số với tổng trọng số bằng một, nên cả hai bằng $w_i$.
+  \item \textbf{RISE:} Với các $m_j$ nhị phân độc lập và $\Prob(m_j = 1) = q$, ta có $\E[g_{\mat{V}}(\vect{u} \odot \vect{m}) \mid m_i = 1] = b + w_i + q \sum_{j \ne i} w_j = b + q \sum_j w_j + (1 - q) w_i$.
+  \item \textbf{Sobol toàn phần:} Với các $m_j$ độc lập cùng phương sai $\sigma_m^{2} > 0$, hàm $b + \sum_j w_j m_j$ không có tương tác, nên $\E[\Var(Y \mid \vect{m}_{\sim i})] = \sigma_m^{2} w_i^{2}$ và $\mathrm{S}^{\mathrm{tot}}_i = w_i^{2} / \sum_j w_j^{2}$.
+\end{itemize}
+
+\subsection*{Bộ ước lượng khi nhánh suy luận bất kỳ}
+
+Ba toán tử dựa trên mặt nạ được ước lượng từ $N$ mẫu.
+Với RISE, mặt nạ nhị phân $\vect{m}^{(1)}, \dots, \vect{m}^{(N)}$ có xác suất giữ $q$ cho~\cite{petsiuk2018rise}
+\begin{equation}
+  \label{eq:rise_estimator}
+  \hat{\varphi}^{\mathrm{RISE}}_i = \frac{1}{qN} \sum_{l=1}^{N} g_{\mat{V}}\bigl(\vect{u} \odot \vect{m}^{(l)}\bigr)\, m^{(l)}_i.
+\end{equation}
+
+Với chỉ số Sobol, gọi $\mat{M}$ và $\mat{M}'$ là hai ma trận mặt nạ độc lập cỡ $N \times k$, và $\mat{M}^{(i)}$ là ma trận $\mat{M}$ có cột $i$ được thay bằng cột $i$ của $\mat{M}'$.
+Ký hiệu $y_l$ và $y^{(i)}_l$ là đầu ra ứng với hàng $l$ của $\mat{M}$ và $\mat{M}^{(i)}$, còn $\widehat{\Var}(Y)$ là phương sai mẫu của các $y_l$.
+Bộ ước lượng của \textcite{jansen1999analysis} là
+\begin{equation}
+  \label{eq:jansen}
+  \hat{\mathrm{S}}^{\mathrm{tot}}_i = \frac{1}{2N\,\widehat{\Var}(Y)} \sum_{l=1}^{N} {\bigl(y_l - y^{(i)}_l\bigr)}^{2}.
+\end{equation}
+
+Với HSIC, gọi $\mat{K}^{(i)}$ và $\mat{L}$ là các ma trận hạt nhân cỡ $N \times N$ tính trên tọa độ thứ $i$ của mặt nạ và trên đầu ra, và $\mat{J} = \mat{I} - \frac{1}{N}\vect{1}\vect{1}\T$ là ma trận trung tâm hóa.
+Bộ ước lượng có dạng~\cite{gretton2005measuring,novello2022making}
+\begin{equation}
+  \label{eq:hsic}
+  \hat{\varphi}^{\mathrm{HSIC}}_i = \frac{1}{{(N - 1)}^{2}} \operatorname{tr}\bigl(\mat{K}^{(i)} \mat{J} \mat{L} \mat{J}\bigr).
+\end{equation}
+
+\section{Chứng minh các kết quả lý thuyết}
 \label{app:proofs}
 
-\todo{Trình bày đầy đủ tiên đề Matroid, chứng minh tính tối ưu của thuật toán tham lam cho bài toán chèn/xóa khái niệm và chứng minh cực đại hóa tương quan nhiễu động trong \cref{thm:linear_optimality}.}
+\subsection*{Chứng minh \cref{prop:near_orthogonal}}
 
-\section{Quy trình khảo sát tài liệu và môi trường biên dịch}
+\begin{proof}
+  Lấy $N$ vector độc lập, mỗi tọa độ nhận giá trị $\pm 1/\sqrt{p}$ với xác suất bằng nhau, nên mọi vector đều có chuẩn bằng một.
+  Với $i \ne j$, $\inner{\vect{v}_i}{\vect{v}_j}$ là tổng của $p$ biến độc lập, trung bình không, nhận giá trị $\pm 1/p$.
+  Bất đẳng thức Hoeffding cho $\Prob(\abs{\inner{\vect{v}_i}{\vect{v}_j}} > \varepsilon) \le 2 \exp(-\varepsilon^{2} p / 2)$.
+  Cộng trên $N(N-1)/2$ cặp, xác suất tồn tại một cặp vi phạm không vượt quá $N(N-1) \exp(-\varepsilon^{2} p / 2)$, nhỏ hơn $N^{2} \exp(-\varepsilon^{2} p / 2) \le 1$ khi $N \le \exp(\varepsilon^{2} p / 4)$.
+  Vậy xác suất không có cặp nào vi phạm là dương, nên tồn tại một bộ vector thỏa mãn yêu cầu.
+\end{proof}
+
+\subsection*{Chứng minh \cref{prop:wasserstein_bound}}
+
+\begin{proof}
+  Với mọi phân phối đồng thời $\gamma \in \Pi(\mu_a, \mu_u)$, tính Lipschitz của $g$ cho
+  \begin{equation*}
+    \abs{\E_{\mu_a}[g] - \E_{\mu_u}[g]} \le \E_{(\vect{a}, \vect{a}') \sim \gamma}\bigl[\abs{g(\vect{a}) - g(\vect{a}')}\bigr] \le L_g\, \E_{(\vect{a}, \vect{a}') \sim \gamma}\bigl[\norm[2]{\vect{a} - \vect{a}'}\bigr].
+  \end{equation*}
+  Lấy cận dưới đúng theo $\gamma$ thu được bất đẳng thức thứ nhất.
+  Ghép mỗi $\vect{a}_i$ với chính $\hat{\vect{a}}_i$ là một phân phối đồng thời hợp lệ, nên $\set{W}_1(\mu_a, \mu_u) \le \frac{1}{n}\sum_i \norm[2]{\vect{a}_i - \hat{\vect{a}}_i}$.
+
+  Giả sử $\hat{\vect{a}}_i$ là điểm gần $\vect{a}_i$ nhất trong tập $\set{C}$ chứa mọi điểm tái tạo.
+  Khi đó mọi phân phối đồng thời ghép $\vect{a}_i$ với các điểm thuộc $\set{C}$ đều có chi phí ít nhất $\norm[2]{\vect{a}_i - \hat{\vect{a}}_i}$ cho phần khối lượng $1/n$ của $\vect{a}_i$.
+  Cộng theo $i$ cho bất đẳng thức ngược lại, suy ra dấu bằng.
+\end{proof}
+
+\subsection*{Chứng minh \cref{thm:linear_optimality}}
+
+\begin{proof}
+  \emph{Phần (i).}
+  Từ \cref{eq:additive_head}, $g_{\mat{V}}(\vect{u}_{S}) = b + \sum_{i \in S} w_i$ và $g_{\mat{V}}(\vect{u}_{\setminus S}) = g_{\mat{V}}(\vect{u}) - \sum_{i \in S} w_i$.
+  Cố định $r$ và gọi $S_r$ là tập $r$ khái niệm đứng đầu theo $\vect{\varphi}$.
+  Lấy $i \in S_r$ và $j \notin S_r$ thì $\varphi_i(\vect{u}) \ge \varphi_j(\vect{u})$; nếu $w_j > w_i$ thì giả thiết cho $\varphi_j(\vect{u}) > \varphi_i(\vect{u})$, mâu thuẫn, nên $w_i \ge w_j$.
+  Với tập $S$ bất kỳ có $r$ phần tử, hai tập $S_r \setminus S$ và $S \setminus S_r$ có cùng số phần tử, và mọi trọng số trong tập thứ nhất không nhỏ hơn mọi trọng số trong tập thứ hai.
+  Do đó $\sum_{i \in S_r} w_i \ge \sum_{i \in S} w_i$, tức $S_r$ là cơ sở có trọng số lớn nhất của $\set{M}^{(r)}$.
+  Vì lập luận đúng với mọi $r$, thứ tự theo $\vect{\varphi}$ làm cho từng số hạng của $\mathrm{CIns}$ đạt giá trị lớn nhất và từng số hạng của $\mathrm{CDel}$ đạt giá trị nhỏ nhất, nên cả hai tổng trong \cref{eq:deletion_insertion} đều tối ưu.
+
+  \emph{Phần (ii).}
+  Theo \cref{eq:additive_head}, $g_{\mat{V}}(\vect{u}) - g_{\mat{V}}(\vect{u}_{\setminus S}) = \sum_{i \in S} w_i$.
+  Gọi $Z_i = \Ind{i \in S}$ với $S$ phân phối đều trên các tập có $m$ phần tử.
+  Khi đó $\Var(Z_i) = \frac{m(k - m)}{k^{2}}$ và $\operatorname{Cov}(Z_i, Z_j) = -\frac{m(k - m)}{k^{2}(k - 1)}$ với $i \ne j$.
+  Khai triển song tuyến tính cho
+  \begin{equation}
+    \label{eq:subset_covariance}
+    \operatorname{Cov}\Bigl(\sum_i \varphi_i Z_i,\; \sum_i w_i Z_i\Bigr) = \frac{m(k - m)}{k(k - 1)} \sum_{i=1}^{k} (\varphi_i - \bar{\varphi})(w_i - \bar{w}),
+  \end{equation}
+  trong đó $\bar{\varphi}$ và $\bar{w}$ là trung bình các tọa độ.
+  Áp dụng cùng công thức cho phương sai của từng tổng, hệ số phía trước triệt tiêu trong tỷ số, nên $\mu\mathrm{F}_m(\vect{\varphi})$ bằng hệ số tương quan Pearson giữa $\vect{\varphi}$ và $\vect{w}$.
+  Theo điều kiện dấu bằng của bất đẳng thức Cauchy--Schwarz, hệ số này bằng một khi và chỉ khi $\vect{\varphi} - \bar{\varphi}\vect{1} = \alpha(\vect{w} - \bar{w}\vect{1})$ với $\alpha > 0$, tức $\varphi_i = \alpha w_i + \beta_0$.
+
+  \emph{Các toán tử cụ thể.}
+  Theo \cref{app:formulas}, đạo hàm nhân đầu vào, tích phân đạo hàm, che khuất và Shapley ứng với $\alpha = 1$, $\beta_0 = 0$, còn RISE ứng với $\alpha = 1 - q$ và $\beta_0 = b + q \sum_j w_j$, trong đó $0 < q < 1$.
+\end{proof}
+
+\subsection*{Chứng minh \cref{prop:smooth_bound}}
+
+\begin{proof}
+  Viết $G = g_{\mat{V}}$.
+  Vì $\nabla G$ liên tục Lipschitz với hằng số $\beta$, với mọi tập $S$ ta có
+  \begin{equation}
+    \label{eq:taylor_subset}
+    G(\vect{u}) - G(\vect{u}_{\setminus S}) = \sum_{i \in S} \varphi^{\mathrm{GI}}_i + R_S,
+    \qquad
+    \abs{R_S} \le \frac{\beta}{2} \norm[2]{\vect{u}_{S}}^{2}.
+  \end{equation}
+  Chọn $S = \{i\}$ cho bất đẳng thức thứ nhất của (a).
+  Với tích phân đạo hàm,
+  \begin{equation*}
+    \abs{\varphi^{\mathrm{IG}}_i - \varphi^{\mathrm{GI}}_i}
+    \le \abs{u_i} \int_0^1 \abs{\partial_i G(\alpha \vect{u}) - \partial_i G(\vect{u})}\,\mathrm{d}\alpha
+    \le \abs{u_i} \int_0^1 \beta (1 - \alpha) \norm[2]{\vect{u}}\,\mathrm{d}\alpha
+    = \frac{\beta}{2} \abs{u_i}\, \norm[2]{\vect{u}}.
+  \end{equation*}
+
+  Để chứng minh (b), gọi $S^{\star}$ là tập $r$ phần tử làm $G(\vect{u}_{\setminus S})$ nhỏ nhất.
+  Theo cách chọn $S_r$, $\sum_{i \in S_r} \varphi^{\mathrm{GI}}_i \ge \sum_{i \in S^{\star}} \varphi^{\mathrm{GI}}_i$.
+  Áp dụng \cref{eq:taylor_subset} cho cả hai tập,
+  \begin{equation*}
+    G(\vect{u}_{\setminus S_r}) - G(\vect{u}_{\setminus S^{\star}})
+    \le R_{S^{\star}} - R_{S_r}
+    \le \frac{\beta}{2} \bigl( \norm[2]{\vect{u}_{S^{\star}}}^{2} + \norm[2]{\vect{u}_{S_r}}^{2} \bigr)
+    \le \beta \norm[2]{\vect{u}}^{2}. \qedhere
+  \end{equation*}
+\end{proof}
+
+\section{Quy trình khảo sát tài liệu}
 \label{app:survey_reproducibility}
 
-\todo{Ghi nhận giao thức tìm kiếm YAML đã đóng băng, số liệu sàng lọc PRISMA và cấu hình phần mềm thực nghiệm.}
+Báo cáo là một tổng quan tường thuật (\emph{narrative review}), không phải tổng quan hệ thống theo chuẩn PRISMA\@.
+Tài liệu được chọn theo mức độ liên quan tới bốn câu hỏi ở \cref{sec:report_organization}, do đó báo cáo không có số liệu về số bài bị loại ở từng bước sàng lọc.
 
-Toàn bộ nội dung, hình vẽ và bảng biểu trong báo cáo này được biên dịch thống nhất thông qua cấu hình tại \texttt{config/latexmkrc}, tách biệt toàn bộ tệp trung gian vào thư mục \texttt{temp/} và xuất tệp kết quả tại \texttt{pdf/report.pdf}.
+Việc tìm kiếm và chọn lọc gồm bốn bước:
+\begin{enumerate}
+  \item Tìm theo từ khóa trên arXiv, OpenAlex và trang kỷ yếu của các hội nghị, gồm NeurIPS, ICML, ICLR, CVPR và ECCV\@.
+    Năm từ khóa chính được dùng là \enquote{concept extraction}, \enquote{concept discovery}, \enquote{concept-based explanation}, \enquote{concept activation vector} và \enquote{sparse autoencoder}.
+  \item Lần theo tài liệu được trích dẫn trong các công trình tìm thấy, để bổ sung công trình nền tảng và công trình phản biện.
+  \item Ưu tiên công trình có số liệu hoặc chứng minh liên quan trực tiếp tới trích xuất khái niệm, độ quan trọng khái niệm hoặc cách đánh giá chúng.
+    Bằng chứng trái chiều được giữ lại khi có.
+  \item Đối chiếu số liệu với bảng hoặc văn bản của công trình gốc, và kiểm tra thông tin xuất bản qua mã DOI hoặc arXiv.
+\end{enumerate}
+
+Số liệu xu hướng ở \cref{fig:publication_trend} được lấy từ OpenAlex ngày 16/12/2026 bằng truy vấn trên tiêu đề và tóm tắt.
+Chuỗi thứ nhất đếm công trình chứa \enquote{sparse autoencoder} cùng một trong các từ \enquote{interpretability}, \enquote{interpretable} hoặc \enquote{monosemantic}.
+Chuỗi thứ hai đếm công trình chứa một trong các cụm từ về khái niệm nêu ở bước một, trừ \enquote{sparse autoencoder}, cùng một trong các cụm từ \enquote{neural network}, \enquote{deep learning} hoặc \enquote{vision model}.
+Số đếm theo từ khóa có thể chứa công trình không liên quan, nên chỉ dùng để thấy xu hướng.
+
+Báo cáo không huấn luyện mô hình và không chạy lại thí nghiệm của công trình nào.
+Các phép tính do nhóm tự thực hiện chỉ gồm ví dụ số ở \cref{tab:closed_forms} và các giá trị suy ra trực tiếp từ số liệu đã trích dẫn.

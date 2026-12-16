@@ -1,17 +1,25 @@
 \chapter{Kiến thức nền tảng}
 \label{sec:basic_knowledge}
 
-Chương này xây dựng nền tảng toán học chung cho bài toán trích xuất khái niệm tự động, bao gồm mô hình phân rã mạng nơ-ron, biểu diễn dưới góc nhìn học từ điển (\emph{dictionary learning}), các họ ràng buộc cấu trúc phổ biến, bộ tiêu chí đánh giá chất lượng trích xuất và kiến thức sơ bộ về phân tích độ nhạy.
-Toàn bộ ký hiệu toán học trong chương này tuân thủ bảng đăng ký tại \nolinkurl{documents/refs/notation-and-glossary.md}.
+Chương này xây dựng nền tảng toán học chung cho hai giai đoạn trích xuất và ước lượng độ quan trọng khái niệm.
+Phần đầu phân rã mạng nơ-ron và phát biểu việc trích xuất khái niệm như một bài toán học từ điển (\emph{dictionary learning}), kèm các định lý chi phối từng họ ràng buộc.
+Phần sau hình thức hóa năm tiêu chí đánh giá chất lượng trích xuất, phân tích ảnh hưởng của độ sâu tầng và nhắc lại các công cụ phân tích độ nhạy cần cho \cref{sec:concept_importance}.
 
 \section{Phân rã mạng nơ-ron và biểu diễn không gian kích hoạt}
 \label{sec:network_decomposition}
 
-Xét bài toán học có giám sát tổng quát với bộ phân lớp $f : \set{X} \to \set{Y}$ ánh xạ từ không gian đầu vào $\set{X} \subseteq \R^{d}$ sang không gian đầu ra $\set{Y} \subseteq \R^{c}$.
-Không mất tính tổng quát, tại một tầng trung gian xác định không gian biểu diễn ẩn $\set{H} \subseteq \R^{p}$, mô hình được phân rã thành hai thành phần $f(\vect{x}) = (g \circ h)(\vect{x})$, trong đó $h : \set{X} \to \set{H}$ tạo ra vector kích hoạt $\vect{a} = h(\vect{x}) \in \R^{p}$ và $g : \set{H} \to \set{Y}$ thực hiện phần suy luận còn lại.
+Giải thích dựa trên khái niệm không làm việc trực tiếp với điểm ảnh mà với biểu diễn trung gian của mô hình, nên bước đầu tiên là tách mô hình tại một tầng ẩn.
+Xét bộ phân lớp $f : \set{X} \to \set{Y}$ ánh xạ từ không gian đầu vào $\set{X} \subseteq \R^{d}$ sang không gian đầu ra $\set{Y} \subseteq \R^{c}$.
+Tại một tầng có không gian biểu diễn ẩn $\set{H} \subseteq \R^{p}$, mô hình được phân rã thành $f(\vect{x}) = (g \circ h)(\vect{x})$, trong đó $h : \set{X} \to \set{H}$ tạo ra vector kích hoạt $\vect{a} = h(\vect{x})$ và $g : \set{H} \to \set{Y}$ thực hiện phần suy luận còn lại.
+Với ma trận dữ liệu $\mat{X} \in \R^{n \times d}$ gồm $n$ mẫu, ta thu được ma trận kích hoạt $\mat{A} = h(\mat{X}) \in \R^{n \times p}$.
+Báo cáo dùng quy ước vector hàng: $\vect{a}_i$ và $\vect{u}_i$ là hàng thứ $i$ của $\mat{A}$ và $\mat{U}$, còn $\vect{v}_j$ là cột thứ $j$ của từ điển $\mat{V}$.
 
-Với ma trận dữ liệu gồm $n$ mẫu $\mat{X} \in \R^{n \times d}$, ta thu được ma trận kích hoạt trung gian $\mat{A} = h(\mat{X}) \in \R^{n \times p}$.
-\Cref{fig:unified_pipeline} minh họa luồng xử lý tổng quát từ kích hoạt trung gian $\mat{A}$ sang không gian khái niệm và giai đoạn ước lượng độ quan trọng.
+Mỗi hàng của $\mat{A}$ không nhất thiết ứng với một ảnh.
+ICE phân tích bản đồ đặc trưng trước bước gộp trung bình toàn cục nên mỗi hàng là một vị trí không gian~\cite{zhang2021invertible}, trong khi CRAFT lấy kích hoạt sau bước gộp của các mảnh cắt từ ảnh nên khái niệm không phụ thuộc vị trí~\cite{fel2023craft}.
+Với mô hình Transformer thị giác (\emph{Vision Transformer}, ViT), mỗi hàng thường là kích hoạt của một mảnh ảnh.
+Lựa chọn này quyết định khái niệm được định vị ở mức nào và phải được nêu rõ khi so sánh các phương pháp.
+
+\Cref{fig:unified_pipeline} minh họa luồng xử lý tổng quát gồm hai giai đoạn: trích xuất bộ cơ sở khái niệm $(\mat{U}, \mat{V})$ từ kích hoạt $\mat{A}$, rồi ước lượng độ quan trọng cục bộ $\vect{\varphi}(\vect{u})$ thông qua nhánh suy luận $g$.
 
 \begin{figure}[htbp]
   \centering
@@ -39,15 +47,16 @@ Với ma trận dữ liệu gồm $n$ mẫu $\mat{X} \in \R^{n \times d}$, ta th
     \draw[arrow] (act) -- (dict);
     \draw[arrow] (dict) -- (attr);
   \end{tikzpicture}
-  \caption{Sơ đồ tổng quát hai giai đoạn của bài toán giải thích dựa trên khái niệm: trích xuất bộ cơ sở khái niệm $(\mat{U}, \mat{V})$ từ không gian kích hoạt $\mat{A}$ và ước lượng độ quan trọng cục bộ $\vect{\varphi}(\vect{u})$ thông qua nhánh suy luận $g$.}
+  \caption{Hai giai đoạn của bài toán giải thích dựa trên khái niệm}
   \label{fig:unified_pipeline}
 \end{figure}
 
 \section{Trích xuất khái niệm dưới góc nhìn học từ điển}
 \label{sec:dictionary_learning}
 
-Mục tiêu của trích xuất khái niệm là tìm một từ điển gồm $k$ vector khái niệm cơ sở $\mat{V} = (\vect{v}_1, \dots, \vect{v}_k) \in \R^{p \times k}$ và ma trận hệ số biểu diễn $\mat{U} \in \R^{n \times k}$ sao cho quan hệ tái tạo tuyến tính $\mat{A} \approx \mat{U}\mat{V}\T$ giữ được tính trung thực cao và khả năng diễn giải cho con người.
-Bài toán tối ưu thống nhất có dạng học từ điển như trong \cref{eq:dict_learning}:
+Mục tiêu của trích xuất khái niệm là tìm một từ điển gồm $k$ vector khái niệm $\mat{V} = (\vect{v}_1, \dots, \vect{v}_k) \in \R^{p \times k}$ và ma trận hệ số $\mat{U} \in \R^{n \times k}$ sao cho $\mat{A} \approx \mat{U}\mat{V}\T$.
+Quan hệ tuyến tính này cho phép đọc mỗi kích hoạt như một tổ hợp của các khái niệm, với hệ số $u_{ij}$ cho biết mức hiện diện của khái niệm $j$ trong mẫu $i$.
+\textcite{fel2023holistic} chỉ ra rằng các phương pháp trích xuất phổ biến cùng giải một bài toán tối ưu và chỉ khác nhau ở ràng buộc:
 \begin{equation}
   \label{eq:dict_learning}
   (\mat{U}^{\star}, \mat{V}^{\star})
@@ -58,34 +67,234 @@ Bài toán tối ưu thống nhất có dạng học từ điển như trong \cr
     \forall i,\; \vect{u}_i \in \{\vect{e}_1, \dots, \vect{e}_k\} & \text{(Phân cụm)}, \\
     \mat{V}\T \mat{V} = \mat{I} & \text{(PCA)}, \\
     \mat{U} \ge 0,\; \mat{V} \ge 0 & \text{(NMF)}, \\
-    \mat{U} = \psi(\mat{A}),\; \norm[0]{\mat{U}} \le K & \text{(SAE)},
+    \mat{U} = \psi(\mat{A}),\; \forall i,\; \norm[0]{\vect{u}_i} \le K & \text{(SAE)},
   \end{cases}
 \end{equation}
-trong đó $\vect{e}_j$ là vector cơ sở chính tắc thứ $j$, $\mat{I}$ là ma trận đơn vị, $\psi$ là bộ mã hóa phi tuyến và $K$ là ngưỡng giới hạn độ thưa.
+trong đó $\vect{e}_j$ là vector cơ sở chính tắc thứ $j$, $\mat{I}$ là ma trận đơn vị, $\psi$ là bộ mã hóa phi tuyến và $K$ là số hệ số khác không tối đa của mỗi mẫu.
+Bốn trường hợp lần lượt ứng với phân cụm K-Means, phân tích thành phần chính (\emph{Principal Component Analysis}, PCA), phân tích ma trận không âm (\emph{Non-negative Matrix Factorization}, NMF) và bộ tự mã hóa thưa (\emph{Sparse Autoencoder}, SAE).
 
-Mỗi họ ràng buộc trong \cref{eq:dict_learning} tạo ra một cấu trúc hình học và đánh đổi biểu diễn khác nhau:
-\begin{itemize}
-  \item \textbf{Phân cụm cứng ($\norm[0]{\vect{u}_i} = 1$):} Đảm bảo điểm tái tạo luôn nằm tại tâm cụm trong phân phối nhưng không thể biểu diễn tổ hợp đồng thời nhiều khái niệm.
-  \item \textbf{Chiếu trực giao ($\mat{V}\T\mat{V} = \mat{I}$):} Tối ưu sai số tái tạo $\ell_2$ theo định lý xấp xỉ hạng thấp nhưng bỏ qua các khái niệm ổn định ít biến thiên trong cùng lớp và có thể tạo giá trị âm ngoài miền hoạt động của hàm kích hoạt không âm.
-  \item \textbf{Phân tích không âm ($\mat{U}, \mat{V} \ge 0$):} Chỉ cho phép tổ hợp cộng không âm, khuyến khích biểu diễn theo bộ phận (\emph{parts-based}), đạt độ thưa vừa phải và dung nạp hiện tượng chồng chất đặc trưng (\emph{superposition}).
-  \item \textbf{Mã hóa thưa quá hoàn chỉnh ($k > p$):} Cho phép tách các nơ-ron đa ngữ nghĩa (\emph{polysemantic neurons}) thành các nguyên tử đơn ngữ nghĩa (\emph{monosemantic features}) với chi phí huấn luyện bộ mã hóa $\psi$.
-\end{itemize}
+\Cref{tab:constraint_properties} đối chiếu bốn họ ràng buộc theo tính chất biểu diễn, tính duy nhất và điều kiện áp dụng; các mục con tiếp theo trình bày cơ sở lý thuyết của những hệ quả này.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Bốn họ ràng buộc của bài toán học từ điển}
+  \label{tab:constraint_properties}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Họ} & \textbf{Biểu diễn một mẫu} & \textbf{Tính duy nhất của từ điển} & \textbf{Ưu điểm} & \textbf{Hạn chế} \\
+    \midrule
+    K-Means & Đúng một khái niệm, $\norm[0]{\vect{u}_i} = 1$ & Phụ thuộc điểm khởi tạo của thuật toán lặp & Điểm tái tạo là tâm cụm nên nằm gần dữ liệu & Không biểu diễn được tổ hợp khái niệm \\
+    \addlinespace
+    PCA & Dày đặc, hệ số có dấu & Duy nhất tới dấu khi các giá trị suy biến phân biệt & Sai số tái tạo nhỏ nhất ở mỗi hạng $k$ & Trộn các khái niệm, có thể tái tạo giá trị âm sau ReLU \\
+    \addlinespace
+    NMF & Thưa vừa phải, chỉ cộng không trừ & Nói chung không duy nhất~\cite{donoho2003when,fu2019nonnegative} & Khuyến khích biểu diễn theo bộ phận & Đòi hỏi $\mat{A} \ge 0$, bài toán NP-khó~\cite{vavasis2009complexity} \\
+    \addlinespace
+    SAE & Tối đa $K$ khái niệm, thường $k > p$ & Chỉ đảm bảo dưới giả thiết thưa rất mạnh~\cite{cui2026limits} & Áp dụng cho kích hoạt có dấu, mã hóa mẫu mới bằng một lượt lan truyền & Cần nhiều dữ liệu, kết quả phụ thuộc hạt giống~\cite{paulo2026sparse} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Xấp xỉ hạng thấp và giới hạn của cơ sở trực giao}
+\label{sec:low_rank}
+
+Khi $k < p$ và không có ràng buộc nào khác, \cref{eq:dict_learning} trở thành bài toán xấp xỉ hạng thấp có lời giải dạng đóng.
+
+\begin{theorem}[Eckart--Young--Mirsky~\cite{eckart1936approximation,mirsky1960symmetric}]
+  \label{thm:eckart_young}
+  Cho $\mat{A}$ có phân tích giá trị suy biến với các giá trị $\sigma_1 \ge \sigma_2 \ge \dots \ge 0$, và gọi $\mat{A}_k$ là ma trận giữ lại $k$ thành phần lớn nhất, với $1 \le k < \operatorname{rank}(\mat{A})$.
+  Khi đó $\mat{A}_k$ đạt cực tiểu của $\norm[F]{\mat{A} - \mat{B}}$ trên mọi ma trận $\mat{B}$ có hạng không quá $k$, với sai số bình phương $\sum_{j > k} \sigma_j^{2}$.
+  Nghiệm này là duy nhất khi và chỉ khi $\sigma_k > \sigma_{k+1}$.
+\end{theorem}
+
+Định lý cho biết không phương pháp nào trong \cref{eq:dict_learning} có thể tái tạo tốt hơn PCA ở cùng $k < p$, và sai số của PCA là mốc dưới để đo cái giá của các ràng buộc khác.
+PCA áp dụng định lý cho ma trận đã trừ trung bình, nên nó tìm không gian con affine thay vì không gian con đi qua gốc tọa độ.
+Nếu bỏ qua bước này, hướng đầu tiên có thể chủ yếu mã hóa kích hoạt trung bình.
+
+Tuy nhiên, định lý chỉ xác định tích $\mat{U}\mat{V}\T$, không xác định từng khái niệm.
+Với mọi ma trận khả nghịch $\mat{R}$, ta có $\mat{U}\mat{V}\T = (\mat{U}\mat{R})(\mat{V}\mat{R}^{-\top})\T$, nên vô số từ điển cho cùng một sai số.
+Ràng buộc trực giao chọn ra một nghiệm theo phương sai, và tiêu chí này không trùng với tiêu chí ngữ nghĩa: một khái niệm có mặt ở mọi ảnh của lớp, chẳng hạn đầu chó trong lớp chó, hầu như không tạo ra phương sai nên dễ bị bỏ sót~\cite{fel2023holistic}.
+
+\subsection{Phân cụm, ràng buộc không âm và biểu diễn theo bộ phận}
+\label{sec:clustering_nmf}
+
+K-Means chính là \cref{eq:dict_learning} với mã one-hot, trong đó các cột của $\mat{V}$ là tâm cụm~\cite{ding2010convex}.
+NMF có thể được xem là một dạng nới lỏng của K-Means: mỗi mẫu không còn phải chọn đúng một khái niệm mà được cộng nhiều khái niệm với hệ số không âm.
+Mối liên hệ này thường được diễn đạt thành \enquote{NMF tương đương phân cụm}, nhưng phát biểu chặt chẽ hẹp hơn.
+\textcite{ding2005equivalence} chứng minh tương đương giữa NMF đối xứng và K-Means hạt nhân sau khi nới lỏng điều kiện trực giao.
+Khi giữ điều kiện trực giao trên hệ số, \textcite{pompili2014two} cho thấy NMF tương đương với một biến thể có trọng số của K-Means trên mặt cầu, không phải K-Means thông thường.
+Ví dụ, với ba điểm $(1,0)$, $(3,0)$, $(0,1)$ và $k = 2$, NMF trực giao gộp hai điểm cùng phương và đạt sai số bằng không, trong khi K-Means tối ưu gộp $(1,0)$ với $(0,1)$.
+
+Ràng buộc không âm chỉ cho phép cộng các thành phần, nhờ đó khuyến khích biểu diễn theo bộ phận (\emph{parts-based})~\cite{lee1999learning}.
+Tính chất này không tự động xảy ra.
+\textcite{donoho2003when} chỉ ra rằng nếu mọi phần tử của dữ liệu đều dương ngặt thì tồn tại nhiều phân tích khác nhau, và các bộ phận chỉ được khôi phục đúng dưới điều kiện tách được (\emph{separability}) cùng giả thiết lấy mẫu đầy đủ.
+Các điều kiện yếu hơn, yêu cầu cả hai nhân tử phân tán đủ rộng trong góc phần tư không âm, cũng chỉ đảm bảo tính duy nhất tới hoán vị và tỷ lệ~\cite{fu2019nonnegative}.
+Các giả thiết này khó kiểm tra trên kích hoạt thực tế, nên độ ổn định của từ điển NMF phải được đo thay vì mặc định.
+
+Về phạm vi áp dụng, NMF đòi hỏi $\mat{A} \ge 0$, phù hợp với kích hoạt sau ReLU của mạng tích chập (\emph{Convolutional Neural Network}, CNN).
+Với kích hoạt có dấu, Semi-NMF bỏ ràng buộc dấu trên $\mat{V}$, còn Convex-NMF buộc mỗi khái niệm là tổ hợp lồi của các điểm dữ liệu~\cite{ding2010convex}.
+
+\subsection{Mã hóa thưa quá hoàn chỉnh và chồng chất đặc trưng}
+\label{sec:superposition}
+
+Các họ trên thường dùng $k < p$, trong khi mã hóa thưa với cơ sở quá hoàn chỉnh cho phép $k > p$ để mỗi mẫu chỉ cần một số ít nguyên tử~\cite{olshausen1997sparse}.
+Lý do dùng từ điển lớn cho mạng nơ-ron đến từ giả thuyết chồng chất đặc trưng (\emph{superposition}): mạng có thể biểu diễn nhiều đặc trưng hơn số chiều bằng các hướng gần trực giao, và chấp nhận nhiễu giữa chúng vì các đặc trưng hiếm khi cùng kích hoạt~\cite{elhage2022toy}.
+Hệ quả là một nơ-ron đơn lẻ có thể phản ứng với nhiều khái niệm không liên quan, tức mang tính đa ngữ nghĩa (\emph{polysemanticity}).
+Về mặt hình học, không gian ẩn có đủ chỗ cho số lượng lớn hướng như vậy.
+
+\begin{proposition}[Số hướng gần trực giao]
+  \label{prop:near_orthogonal}
+  Với mọi $0 < \varepsilon < 1$ và mọi số nguyên $N \le \exp(\varepsilon^{2} p / 4)$, tồn tại $N$ vector đơn vị trong $\R^{p}$ sao cho $\abs{\inner{\vect{v}_i}{\vect{v}_j}} \le \varepsilon$ với mọi $i \ne j$.
+\end{proposition}
+
+Chứng minh bằng phương pháp xác suất được trình bày ở \cref{app:proofs}.
+Chẳng hạn với $p = \num{1024}$ và $\varepsilon = \num{0.2}$, mệnh đề đảm bảo khoảng \num{28000} hướng.
+Kết quả này chỉ cho biết khả năng chứa của không gian, không chứng minh rằng mạng thực sự sử dụng nó; bằng chứng trực tiếp của \textcite{elhage2022toy} đến từ các mô hình nhỏ được thiết kế riêng.
+Giả định mỗi khái niệm là một hướng cũng có ngoại lệ: \textcite{engels2025not} tìm thấy trong mô hình ngôn ngữ các đặc trưng dạng vòng tròn hai chiều, như ngày trong tuần và tháng trong năm, không tách được thành những hướng độc lập.
+
+Khi $k > p$, cần phân biệt hai câu hỏi về tính duy nhất.
+Câu hỏi thứ nhất là với từ điển đã biết, hệ số có duy nhất hay không.
+Gọi $\operatorname{spark}(\mat{V})$ là số cột phụ thuộc tuyến tính ít nhất của $\mat{V}$; nếu $\vect{a} = \vect{u}\mat{V}\T$ với $\norm[0]{\vect{u}} < \operatorname{spark}(\mat{V})/2$ thì $\vect{u}$ là biểu diễn thưa nhất duy nhất~\cite{donoho2003optimally}.
+Câu hỏi thứ hai, khó hơn, là bản thân từ điển có được xác định từ dữ liệu hay không.
+Với SAE, \textcite{cui2026limits} chứng minh rằng trong mô hình lý thuyết của họ, SAE nói chung không khôi phục đầy đủ các đặc trưng thật và chỉ đạt được điều đó ở giới hạn cực thưa.
+Đây là cơ sở lý thuyết cho các hiện tượng bất ổn được phân tích ở \cref{sec:dictionary_pathologies}.
 
 \section{Hệ thống tiêu chí đánh giá chất lượng trích xuất khái niệm}
 \label{sec:extraction_metrics}
 
-Để so sánh khách quan các bộ trích xuất khái niệm vượt ra ngoài đánh giá định tính, năm tiêu chí định lượng bổ trợ nhau được sử dụng từ lý thuyết học từ điển và thống kê phân phối:
-\begin{enumerate}
-  \item \textbf{Sai số tái tạo tương đối (\emph{Relative} $\ell_2$):} Đo mức độ bảo toàn thông tin của $\mat{U}\mat{V}\T$ so với kích hoạt gốc $\mat{A}$.
-  \item \textbf{Độ thưa (\emph{Sparsity}):} Đo tỷ lệ các thành phần bằng không (hoặc khác không $\norm[0]{\vect{u}}/k$) trong biểu diễn khái niệm nhằm phản ánh tính cô đọng.
-  \item \textbf{Tính ổn định thuật toán (\emph{Stability}):} Đo mức độ nhất quán (độ tương đồng cô-sin sau khi ghép cặp tối ưu theo thuật toán Hungary) của từ điển $\mat{V}$ khi trích xuất lặp lại trên các tập con dữ liệu khác nhau.
-  \item \textbf{Độ trung thực phân phối (\emph{Distributional Fidelity / FID}):} Định lượng bằng khoảng cách 1-Wasserstein $\set{W}_1(\mu_a, \mu_u)$ giữa phân phối thực nghiệm $\mu_a$ của $\mat{A}$ và phân phối $\mu_u$ của $\mat{U}\mat{V}\T$.
-  \item \textbf{Tính hợp lý trong phân phối (\emph{OOD Plausibility}):} Đánh giá độ lệch của từng điểm tái tạo so với lân cận gần nhất trong phân phối kích hoạt thực tế nhằm tránh sinh điểm ngoài miền.
-\end{enumerate}
+Vì mỗi họ ràng buộc tối ưu một mục tiêu khác nhau, việc so sánh cần nhiều tiêu chí bổ trợ.
+Mục này hình thức hóa năm tiêu chí do \textcite{fel2023holistic} đề xuất và chỉ ra giới hạn của từng tiêu chí.
+Trong công trình gốc, chỉ độ thưa và khoảng cách phân phối có công thức tường minh; ba tiêu chí còn lại được mô tả bằng lời, nên các công thức dưới đây là cách hình thức hóa của báo cáo.
 
-\section{Hình học tầng ẩn và cơ sở phân tích độ nhạy}
+Ký hiệu $\hat{\vect{a}}_i = \vect{u}_i\mat{V}\T$ là kích hoạt tái tạo của mẫu $i$.
+Hai tiêu chí đầu đo trực tiếp trên từng mẫu:
+\begin{equation}
+  \label{eq:recon_sparsity}
+  \mathrm{RelErr} = \frac{1}{n} \sum_{i=1}^{n} \frac{\norm[2]{\vect{a}_i - \hat{\vect{a}}_i}}{\norm[2]{\vect{a}_i}},
+  \qquad
+  \mathrm{Sparsity} = 1 - \frac{1}{nk} \sum_{i=1}^{n} \norm[0]{\vect{u}_i}.
+\end{equation}
+Sai số tái tạo tương đối (\emph{relative} $\ell_2$) cho biết lượng thông tin bị mất, càng thấp càng tốt.
+Độ thưa (\emph{sparsity}) là tỷ lệ hệ số bằng không, càng cao thì mỗi mẫu càng được mô tả bằng ít khái niệm.
+
+Tiêu chí thứ ba, độ ổn định (\emph{stability}), kiểm tra xem từ điển có lặp lại được khi trích xuất trên các tập con dữ liệu khác nhau hay không.
+Vì thứ tự khái niệm là tùy ý, hai từ điển $\mat{V}$ và $\mat{V}'$ phải được ghép cặp tối ưu bằng thuật toán Hungary~\cite{kuhn1955hungarian} trước khi so sánh:
+\begin{equation}
+  \label{eq:stability}
+  \mathrm{Stab}(\mat{V}, \mat{V}') = \max_{\pi} \; \frac{1}{k} \sum_{j=1}^{k} \frac{\inner{\vect{v}_j}{\vect{v}'_{\pi(j)}}}{\norm[2]{\vect{v}_j}\,\norm[2]{\vect{v}'_{\pi(j)}}},
+\end{equation}
+trong đó $\pi$ chạy trên mọi hoán vị của $\{1, \dots, k\}$.
+Một số công trình báo cáo chính độ tương đồng này (càng cao càng tốt), một số khác báo cáo độ lệch $1 - \mathrm{Stab}$ (càng thấp càng tốt), nên chiều của thước đo phải được kiểm tra trước khi đối chiếu số liệu.
+
+Hai tiêu chí cuối xét quan hệ giữa điểm tái tạo và phân phối dữ liệu.
+Độ trung thực phân phối là khoảng cách 1-Wasserstein giữa phân phối thực nghiệm $\mu_a$ của $\mat{A}$ và $\mu_u$ của $\mat{U}\mat{V}\T$:
+\begin{equation}
+  \label{eq:wasserstein}
+  \set{W}_1(\mu_a, \mu_u) = \inf_{\gamma \in \Pi(\mu_a, \mu_u)} \E_{(\vect{a}, \vect{a}') \sim \gamma}\bigl[\norm[2]{\vect{a} - \vect{a}'}\bigr],
+\end{equation}
+trong đó $\Pi(\mu_a, \mu_u)$ là tập các phân phối đồng thời có hai phân phối biên là $\mu_a$ và $\mu_u$~\cite{peyre2019computational}.
+\textcite{fel2023holistic} gọi đại lượng này là FID, nhưng nó khác thước đo cùng tên của \textcite{heusel2017gans}, vốn là khoảng cách 2-Wasserstein bình phương giữa hai phân phối Gauss khớp trên đặc trưng Inception.
+Tính hợp lý trong phân phối (\emph{out-of-distribution plausibility}, OOD) đo khoảng cách từ mỗi điểm tái tạo tới kích hoạt thật gần nhất, dựa trên ý tưởng phát hiện mẫu ngoài phân phối bằng lân cận gần nhất~\cite{sun2022outofdistribution}:
+\begin{equation}
+  \label{eq:ood}
+  \mathrm{OOD} = \frac{1}{n} \sum_{i=1}^{n} \min_{1 \le l \le n} \norm[2]{\hat{\vect{a}}_i - \vect{a}_l}.
+\end{equation}
+
+Khoảng cách Wasserstein có ý nghĩa trực tiếp đối với dự đoán của mô hình.
+
+\begin{proposition}[Sai số tái tạo, khoảng cách phân phối và đầu ra]
+  \label{prop:wasserstein_bound}
+  Nếu nhánh suy luận vô hướng $g$ liên tục Lipschitz với hằng số $L_g$ theo chuẩn $\ell_2$ thì
+  \begin{equation}
+    \label{eq:wasserstein_bound}
+    \abs{\frac{1}{n}\sum_{i=1}^{n} g(\vect{a}_i) - \frac{1}{n}\sum_{i=1}^{n} g(\hat{\vect{a}}_i)}
+    \;\le\; L_g\, \set{W}_1(\mu_a, \mu_u)
+    \;\le\; \frac{L_g}{n} \sum_{i=1}^{n} \norm[2]{\vect{a}_i - \hat{\vect{a}}_i}.
+  \end{equation}
+  Dấu bằng ở bất đẳng thức thứ hai xảy ra khi mỗi $\hat{\vect{a}}_i$ là điểm gần $\vect{a}_i$ nhất trong một tập cố định chứa mọi điểm tái tạo.
+\end{proposition}
+
+Bất đẳng thức thứ nhất là hệ quả của đối ngẫu Kantorovich--Rubinstein~\cite{peyre2019computational}, còn chứng minh đầy đủ nằm ở \cref{app:proofs}.
+Mệnh đề có hai hệ quả thực hành.
+Thứ nhất, $\set{W}_1$ chỉ kiểm soát đầu ra \emph{trung bình}: hoán đổi các hàng của $\mat{A}$ cho $\set{W}_1 = 0$ dù từng mẫu bị tái tạo sai.
+Thứ hai, với PCA, K-Means và NMF có hệ số tối ưu, điều kiện dấu bằng được thỏa mãn, nên $\set{W}_1$ tính chính xác trên cùng dữ liệu trùng với sai số tái tạo trung bình và không bổ sung thông tin mới.
+Ước lượng $\set{W}_1$ từ mẫu độc lập trong không gian nhiều chiều cũng hội tụ chậm, với tốc độ phụ thuộc số chiều nội tại của phân phối~\cite{weed2019sharp}.
+
+Không tiêu chí nào đủ để kết luận một từ điển là tốt, vì mỗi tiêu chí đều có nghiệm tầm thường đạt điểm tối ưu hoặc gần tối ưu.
+\Cref{tab:metric_pitfalls} nêu chiều tốt hơn của từng tiêu chí, câu hỏi mà nó trả lời và một nghiệm tầm thường tương ứng.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Năm tiêu chí đánh giá trích xuất khái niệm}
+  \label{tab:metric_pitfalls}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.4cm} c >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Tiêu chí} & \textbf{Chiều} & \textbf{Câu hỏi được trả lời} & \textbf{Nghiệm tầm thường} \\
+    \midrule
+    Sai số tái tạo & $\downarrow$ & Từ điển giữ lại bao nhiêu thông tin? & $\mat{V} = \mat{I}$, $\mat{U} = \mat{A}$ với $k = p$ \\
+    \addlinespace
+    Độ thưa & $\uparrow$ & Mỗi mẫu cần bao nhiêu khái niệm? & K-Means với $k$ lớn, độ thưa bằng $1 - 1/k$ \\
+    \addlinespace
+    Độ ổn định & $\uparrow$ & Từ điển có lặp lại được không? & Từ điển cố định, không phụ thuộc dữ liệu \\
+    \addlinespace
+    Khoảng cách phân phối & $\downarrow$ & Phân phối tái tạo có giống phân phối gốc không? & Hoán vị các hàng của $\mat{A}$ \\
+    \addlinespace
+    OOD & $\downarrow$ & Từng điểm tái tạo có hợp lý không? & Mọi mẫu được tái tạo thành cùng một kích hoạt có thật \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Do đó, các tiêu chí cần được báo cáo đồng thời và kèm mốc so sánh ngẫu nhiên, yêu cầu được cụ thể hóa ở \cref{sec:benchmark_protocol}.
+Ngoài ra, khoảng cách phân phối và OOD thay đổi theo thang đo của kích hoạt, nên không so sánh trực tiếp được giữa các tầng hay các mạng nếu chưa chuẩn hóa.
+
+\section{Hình học tầng ẩn và lựa chọn tầng phân rã}
 \label{sec:layer_geometry_prelims}
 
-Hiện tượng sụp đổ nơ-ron (\emph{neural collapse}) và xu hướng tách tuyến tính rõ dần ở các tầng sâu gợi ý rằng độ sâu của tầng được chọn ảnh hưởng trực tiếp tới cả chất lượng phân rã từ điển lẫn độ tin cậy của giải thích.
-Song song đó, để phục vụ \cref{sec:concept_importance}, ta nhắc lại rằng phân tích độ nhạy (\emph{sensitivity analysis}) đo sự biến thiên của hàm đầu ra theo nhiễu động của biến đầu vào thông qua đạo hàm riêng, tích phân dọc đường dẫn, phép che khuất có kiểm soát hoặc phân rã phương sai toàn cục.
-\todo{Bổ sung tổng quan chi tiết các định lý nền tảng (Eckart--Young--Mirsky, tương đương NMF--phân cụm, sụp đổ nơ-ron và chồng chất đặc trưng) kèm trích dẫn đã kiểm chứng.}
+Chất lượng phân rã phụ thuộc vào hình học của tầng được chọn, và hình học này thay đổi có hệ thống theo độ sâu.
+Độ tách tuyến tính giữa các lớp tăng dần theo tầng~\cite{alain2016understanding}, trong khi biến thiên trong lớp so với biến thiên giữa các lớp giảm dần~\cite{rangamani2023feature}.
+
+Trạng thái cực hạn của xu hướng này là hiện tượng sụp đổ nơ-ron (\emph{neural collapse}).
+\textcite{papyan2020prevalence} quan sát rằng khi mạng được huấn luyện tiếp sau thời điểm sai số huấn luyện bằng không, trên dữ liệu cân bằng lớp, kích hoạt ở tầng kề cuối hội tụ về một cấu trúc đơn giản: mọi mẫu của một lớp tiến về trung bình lớp, các trung bình lớp cách đều nhau, trọng số của bộ phân lớp thẳng hàng với các trung bình đó và bộ phân lớp trở thành quy tắc trung bình gần nhất.
+Đây là quan sát thực nghiệm trên tập huấn luyện; \textcite{hui2022limitations} cho thấy hiện tượng này không xảy ra trên tập kiểm thử.
+
+Sụp đổ nơ-ron đặt ra một nghịch lý cho trích xuất khái niệm theo từng lớp.
+Nếu mọi mẫu của lớp $c$ trùng với trung bình $\vect{\mu}_c$ thì ma trận kích hoạt của lớp có hạng một, một khái niệm duy nhất đã tái tạo hoàn hảo và các khái niệm còn lại không được dữ liệu xác định.
+Nói cách khác, tầng càng sâu thì phân rã trong một lớp càng dễ về mặt tái tạo nhưng càng nghèo nội dung.
+Trong thực tế sự sụp đổ chỉ xảy ra một phần, nên hệ quả phù hợp là trích xuất khái niệm trên dữ liệu không dùng để huấn luyện và báo cáo tỷ lệ giữa phương sai trong lớp và phương sai giữa các lớp.
+
+Bằng chứng thực nghiệm về chọn tầng cũng không một chiều.
+Trên ResNet-50, \textcite{fel2023holistic} nhận định các thước đo trích xuất có xu hướng ủng hộ khối cuối.
+Tuy vậy, theo đồ thị của chính nghiên cứu này, chỉ độ thưa của NMF tăng đều theo độ sâu; sai số tái tạo tương đối và độ lệch giữa các từ điển ở khối cuối đều cao hơn ở khối đầu.
+Ngoài ra, các tầng cuối có thể chỉ còn nén biểu diễn và làm giảm khả năng tổng quát hóa ngoài phân phối~\cite{masarczyk2023tunnel}.
+Lý do thuyết phục hơn để chọn tầng kề cuối nằm ở giai đoạn ước lượng độ quan trọng: tại đó nhánh suy luận $g$ là tuyến tính và cho phép chứng minh tính tối ưu, như trình bày ở \cref{sec:optimality_guarantees}.
+
+\section{Cơ sở phân tích độ nhạy}
+\label{sec:sensitivity_prelims}
+
+Phân tích độ nhạy (\emph{sensitivity analysis}) đo mức thay đổi của đầu ra khi đầu vào bị nhiễu động, và là nguồn gốc của mọi toán tử gán đóng góp ở \cref{sec:concept_importance}.
+Mục này nhắc lại hai kết quả cần dùng cho một hàm vô hướng $G : \R^{k} \to \R$.
+
+Kết quả thứ nhất liên hệ đạo hàm với thay đổi hữu hạn của đầu ra.
+Nếu $G$ khả vi liên tục, tích phân đạo hàm dọc đoạn thẳng nối điểm cơ sở $\vect{u}'$ với $\vect{u}$ cho
+\begin{equation}
+  \label{eq:path_integral}
+  G(\vect{u}) - G(\vect{u}') = \sum_{i=1}^{k} (u_i - u'_i) \int_{0}^{1} \frac{\partial G}{\partial u_i}\bigl(\vect{u}' + \alpha(\vect{u} - \vect{u}')\bigr) \,\mathrm{d}\alpha.
+\end{equation}
+Đẳng thức này phân bổ chính xác toàn bộ thay đổi của đầu ra cho từng tọa độ, trong khi đạo hàm tại một điểm chỉ mô tả lân cận của điểm đó.
+
+Kết quả thứ hai phân rã phương sai thay vì phân rã giá trị.
+Giả sử các biến ngẫu nhiên $m_1, \dots, m_k$ độc lập và $Y = G(m_1, \dots, m_k)$ có phương sai hữu hạn.
+Khi đó phân rã Sobol--Hoeffding viết $Y$ một cách duy nhất thành tổng các thành phần trực giao $G_S$ chỉ phụ thuộc các biến có chỉ số trong $S$, kéo theo~\cite{sobol2001global,chastaing2012generalized}
+\begin{equation}
+  \label{eq:sobol_decomposition}
+  \Var(Y) = \sum_{\emptyset \ne S \subseteq \{1, \dots, k\}} \Var(G_S),
+  \qquad
+  \mathrm{S}^{\mathrm{tot}}_i = \frac{\sum_{S \ni i} \Var(G_S)}{\Var(Y)} = \frac{\E\bigl[\Var(Y \mid \vect{m}_{\sim i})\bigr]}{\Var(Y)},
+\end{equation}
+trong đó $\vect{m}_{\sim i}$ gồm mọi biến trừ $m_i$.
+Chỉ số Sobol toàn phần $\mathrm{S}^{\mathrm{tot}}_i$~\cite{homma1996importance} gộp ảnh hưởng riêng của biến $i$ và mọi tương tác có biến này tham gia.
+Giả thiết độc lập là thiết yếu: khi các biến phụ thuộc nhau, phương sai chứa thêm các số hạng hiệp phương sai và chỉ số mất cách diễn giải trên~\cite{chastaing2012generalized}.
+
+Hai kết quả này tương ứng với hai cách hiểu về \enquote{quan trọng}: phân bổ giá trị của một dự đoán cụ thể, hoặc phân bổ độ biến thiên của dự đoán khi khái niệm bị nhiễu động.
+\Cref{sec:concept_importance} cho thấy hai cách hiểu này có thể xếp hạng khái niệm khác nhau ngay cả khi nhánh suy luận là tuyến tính.
