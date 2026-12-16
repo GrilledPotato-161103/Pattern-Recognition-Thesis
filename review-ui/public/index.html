@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thesis Review Workbench — Shared PDF Proofing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style id="boot-inline-style">
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: #ECEFF3;
+      color: #182230;
+      font-family: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    }
+    #boot-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      gap: 14px;
+    }
+    .boot-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1B365D;
+    }
+    .boot-bar-wrap {
+      width: 300px;
+      height: 6px;
+      background: #D5DCE4;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .boot-bar {
+      width: 10%;
+      height: 100%;
+      background: #1B365D;
+      transition: width 180ms ease;
+    }
+    .boot-status {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      color: #5B6878;
+    }
+  </style>
+</head>
+<body>
+  <div id="boot-screen">
+    <div class="boot-title">Client Compiler Engine — Initializing Review Workbench</div>
+    <div class="boot-bar-wrap"><div id="boot-bar" class="boot-bar"></div></div>
+    <div id="boot-status" class="boot-status">Pulling asset manifest...</div>
+  </div>
+  <div id="app-root" hidden></div>
+
+  <script src="/engine/compiler.js"></script>
+</body>
+</html>

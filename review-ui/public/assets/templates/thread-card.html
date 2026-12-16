@@ -1,0 +1,114 @@
+<article class="thread-card color-{{color}} {{resolvedClass}} {{ownerClass}}" data-thread-id="{{id}}">
+  <!-- PART 1: Header with 2 sides -->
+  <header class="thread-header">
+    <!-- Side 1: Toggle bar (color, erase) -->
+    <div class="thread-header-left">
+      <button
+        type="button"
+        class="thread-tool-btn color-toggle-btn"
+        data-action="toggle-palette"
+        title="{{colorBtnTitle}}"
+        {{ownerDisabledAttr}}
+      >
+        <span class="swatch-dot swatch-{{color}}"></span>
+        <span>Color</span>
+      </button>
+      <div class="inline-palette" hidden>
+        <button type="button" class="swatch swatch-yellow" data-action="set-color" data-color="yellow" title="Yellow"></button>
+        <button type="button" class="swatch swatch-mint" data-action="set-color" data-color="mint" title="Mint"></button>
+        <button type="button" class="swatch swatch-sky" data-action="set-color" data-color="sky" title="Sky"></button>
+        <button type="button" class="swatch swatch-rose" data-action="set-color" data-color="rose" title="Rose"></button>
+        <button type="button" class="swatch swatch-violet" data-action="set-color" data-color="violet" title="Violet"></button>
+      </div>
+      <button
+        type="button"
+        class="thread-tool-btn erase-btn"
+        data-action="erase-thread"
+        title="{{eraseBtnTitle}}"
+        {{ownerDisabledAttr}}
+      >
+        Erase
+      </button>
+    </div>
+
+    <!-- Side 2: Resolved symbol + toggle body for changes overview -->
+    <div class="thread-header-right">
+      <button
+        type="button"
+        class="resolved-btn {{resolvedBtnClass}}"
+        data-action="toggle-resolve"
+        title="{{resolveBtnTitle}}"
+        {{ownerDisabledAttr}}
+      >
+        <span class="resolved-symbol">{{resolvedSymbol}}</span>
+        <span>{{resolvedLabel}}</span>
+      </button>
+      <button
+        type="button"
+        class="overview-toggle-btn"
+        data-action="toggle-overview"
+        aria-expanded="{{overviewExpanded}}"
+        title="Toggle changes overview for this thread"
+      >
+        Overview <span class="chevron">{{overviewChevron}}</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Toggleable Changes Overview Body -->
+  <div class="changes-overview-panel" {{overviewHiddenAttr}}>
+    <div class="overview-head">
+      <span class="overview-title">Changes overview</span>
+      {{{overviewEditBtnHtml}}}
+    </div>
+    <div class="overview-content">{{changesOverviewText}}</div>
+    <div class="overview-editor" hidden>
+      <textarea class="inline-textarea overview-textarea" rows="2" placeholder="Summarize edits made to resolve this thread...">{{changesOverviewRaw}}</textarea>
+      <div class="inline-editor-actions">
+        <button type="button" class="ctrl-btn ctrl-btn-xs" data-action="cancel-overview-edit">Cancel</button>
+        <button type="button" class="ctrl-btn ctrl-btn-xs ctrl-btn-primary" data-action="save-overview">Save overview</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PART 2: Body with comments and responses -->
+  <div class="thread-body">
+    <button type="button" class="thread-quote-btn" data-action="jump-to-pdf" title="Jump to highlighted passage on page {{page}}">
+      <span class="page-badge">p.{{page}}</span>
+      <span class="quote-snippet">{{quotePreview}}</span>
+    </button>
+
+    <div class="root-comment">
+      <div class="comment-meta">
+        <span class="author-name">{{authorName}}</span>
+        {{{ownerBadgeHtml}}}
+        {{{rootEditBtnHtml}}}
+      </div>
+      <div class="comment-text">{{content}}</div>
+      <div class="root-editor" hidden>
+        <textarea class="inline-textarea root-textarea" rows="3">{{content}}</textarea>
+        <div class="inline-editor-actions">
+          <button type="button" class="ctrl-btn ctrl-btn-xs" data-action="cancel-root-edit">Cancel</button>
+          <button type="button" class="ctrl-btn ctrl-btn-xs ctrl-btn-primary" data-action="save-root-edit">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="responses-list">
+      {{{responsesHtml}}}
+    </div>
+
+    <form class="reply-form" data-action="submit-reply">
+      <input type="text" class="reply-input" placeholder="Write a response..." maxlength="2000" required />
+      <button type="submit" class="ctrl-btn ctrl-btn-xs ctrl-btn-primary">Reply</button>
+    </form>
+  </div>
+
+  <!-- PART 3: Footer with canonical code (user:position:time-created) -->
+  <footer class="thread-footer">
+    <button type="button" class="thread-code-btn" data-action="copy-code" title="Click to copy thread code">
+      {{threadCode}}
+    </button>
+    <span class="thread-reply-count">{{replyCountLabel}}</span>
+  </footer>
+</article>

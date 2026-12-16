@@ -42,3 +42,8 @@ Desktop.ini
 *.swo
 *~
 .idea/
+
+# Review UI local SQLite database
+review-ui/data/*.sqlite3
+review-ui/data/*.sqlite3-shm
+review-ui/data/*.sqlite3-wal

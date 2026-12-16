@@ -1,0 +1,174 @@
+<div class="workbench" id="workbench">
+  <header class="topbar" role="banner">
+    <div class="topbar-group topbar-brand">
+      <span class="brand-mark" title="Compiled client-side build {{manifestVersion}}">PR</span>
+      <div class="doc-picker-wrap">
+        <select id="doc-select" class="ctrl-select" aria-label="Select PDF document"></select>
+      </div>
+      <div class="workspace-pill" title="Shared public workspace">
+        <span class="ws-label">Workspace</span>
+        <input id="workspace-input" class="ws-input" type="text" aria-label="Workspace ID" />
+        <button id="workspace-switch-btn" class="ctrl-btn ctrl-btn-xs" type="button">Open</button>
+      </div>
+    </div>
+
+    <div class="topbar-group topbar-pdf-controls">
+      <button id="prev-page-btn" class="ctrl-btn" type="button" title="Previous page">&#8592;</button>
+      <div class="page-jump">
+        <input id="page-input" type="number" min="1" value="1" aria-label="Current page" />
+        <span>/ <span id="page-count">0</span></span>
+      </div>
+      <button id="next-page-btn" class="ctrl-btn" type="button" title="Next page">&#8594;</button>
+
+      <span class="topbar-divider"></span>
+
+      <button id="zoom-out-btn" class="ctrl-btn" type="button" title="Zoom out">&minus;</button>
+      <span id="zoom-label" class="zoom-label">110%</span>
+      <button id="zoom-in-btn" class="ctrl-btn" type="button" title="Zoom in">+</button>
+      <button id="fit-width-btn" class="ctrl-btn" type="button" title="Fit page width">Fit</button>
+
+      <span class="topbar-divider"></span>
+
+      <button id="region-mode-btn" class="ctrl-btn" type="button" title="Draw box highlight over figures or equations">
+        Box Highlight
+      </button>
+    </div>
+
+    <div class="topbar-group topbar-user-controls">
+      <button id="undo-btn" class="ctrl-btn" type="button" title="Undo your last action (Ctrl+Z)" disabled>
+        &#8630; Undo
+      </button>
+      <button id="redo-btn" class="ctrl-btn" type="button" title="Redo your last undone action (Ctrl+Y)" disabled>
+        &#8631; Redo
+      </button>
+
+      <span class="topbar-divider"></span>
+
+      <div class="sync-status" id="sync-status" title="3s event bundle window, 5s auto-pull">
+        <span class="sync-dot" id="sync-dot"></span>
+        <span id="sync-text">Synced</span>
+      </div>
+
+      <button id="reviewer-btn" class="reviewer-chip" type="button" title="Edit reviewer identity and phase">
+        <span id="reviewer-name-label">@reviewer</span>
+        <span class="phase-tag" id="reviewer-phase-label">phase-1</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace-main">
+    <section class="pdf-stage" id="pdf-stage" aria-label="PDF report viewer">
+      <div class="pdf-pages" id="pdf-pages"></div>
+      <div class="pdf-empty" id="pdf-empty" hidden>
+        <p>No PDF loaded. Compile the report via <code>.\config\build.ps1</code> or select a PDF above.</p>
+      </div>
+    </section>
+
+    <aside class="comment-monitor" id="comment-monitor" aria-label="Comment monitor">
+      <div class="monitor-header">
+        <div class="monitor-tabs" role="tablist">
+          <button id="tab-threads" class="tab-btn is-active" type="button" role="tab" aria-selected="true">
+            Threads <span class="tab-count" id="threads-count">0</span>
+          </button>
+          <button id="tab-activity" class="tab-btn" type="button" role="tab" aria-selected="false">
+            My Activity <span class="tab-count" id="activity-count">0</span>
+          </button>
+        </div>
+        <div class="monitor-actions">
+          <button id="reload-monitor-btn" class="ctrl-btn ctrl-btn-accent" type="button" title="Flush pending edits, refresh comments & save cookie">
+            &#8635; Reload
+          </button>
+        </div>
+      </div>
+
+      <div class="monitor-subbar" id="threads-subbar">
+        <div class="filter-pills" role="group" aria-label="Filter threads">
+          <button class="filter-btn is-active" data-filter="all" type="button">All</button>
+          <button class="filter-btn" data-filter="open" type="button">Open</button>
+          <button class="filter-btn" data-filter="resolved" type="button">Resolved</button>
+          <button class="filter-btn" data-filter="mine" type="button">Mine</button>
+        </div>
+        <input id="thread-search" class="search-input" type="search" placeholder="Search threads or codes..." />
+      </div>
+
+      <div class="monitor-meta">
+        <span id="poll-meta">Auto-update every {{pollIntervalSec}}s &middot; Bundle {{bundleWindowSec}}s</span>
+        <span id="cookie-meta" class="mono-meta">Cookie: ready</span>
+      </div>
+
+      <div class="monitor-body" id="threads-panel">
+        <div class="thread-list" id="thread-list"></div>
+        <div class="empty-monitor" id="threads-empty" hidden>
+          Highlight any text on the PDF (or toggle <strong>Box Highlight</strong> for equations and figures) to start a public review thread.
+        </div>
+      </div>
+
+      <div class="monitor-body" id="activity-panel" hidden>
+        <div class="activity-toolbar">
+          <span class="activity-hint">Per-user traceback log saved in your client cookie.</span>
+          <div class="activity-undo-group">
+            <button id="activity-undo-btn" class="ctrl-btn ctrl-btn-xs" type="button" disabled>Undo</button>
+            <button id="activity-redo-btn" class="ctrl-btn ctrl-btn-xs" type="button" disabled>Redo</button>
+          </div>
+        </div>
+        <div class="activity-list" id="activity-list"></div>
+        <div class="empty-monitor" id="activity-empty" hidden>
+          Your actions (create, edit, recolor, resolve, erase, reply, undo/redo) will appear here for traceback.
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Floating highlight composer triggered on text selection or box drag -->
+  <div class="selection-popover" id="selection-popover" hidden>
+    <div class="popover-head">
+      <span class="popover-title">New Highlight Thread</span>
+      <span class="popover-pos mono-meta" id="popover-pos">p1</span>
+      <button id="popover-close-btn" class="icon-btn" type="button" aria-label="Close">&times;</button>
+    </div>
+    <blockquote class="popover-quote" id="popover-quote"></blockquote>
+    <div class="swatch-row" id="popover-swatches" role="radiogroup" aria-label="Highlight color">
+      <button type="button" class="swatch swatch-yellow is-selected" data-color="yellow" title="Yellow"></button>
+      <button type="button" class="swatch swatch-mint" data-color="mint" title="Mint"></button>
+      <button type="button" class="swatch swatch-sky" data-color="sky" title="Sky"></button>
+      <button type="button" class="swatch swatch-rose" data-color="rose" title="Rose"></button>
+      <button type="button" class="swatch swatch-violet" data-color="violet" title="Violet"></button>
+    </div>
+    <textarea id="popover-comment" class="popover-textarea" rows="3" placeholder="Write your review comment..."></textarea>
+    <input id="popover-overview" class="popover-input" type="text" placeholder="Optional: expected changes overview..." />
+    <div class="popover-actions">
+      <button id="popover-cancel-btn" class="ctrl-btn" type="button">Cancel</button>
+      <button id="popover-create-btn" class="ctrl-btn ctrl-btn-primary" type="button">Create Thread</button>
+    </div>
+  </div>
+
+  <!-- Reviewer identity & phase dialog -->
+  <div class="modal-backdrop" id="reviewer-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="reviewer-modal-title">
+      <h2 id="reviewer-modal-title">Reviewer Identity &amp; Phase</h2>
+      <p class="modal-desc">
+        Your identity, review phase, viewer position, and activity log are stored in your client cookie.
+        You can participate in any thread, while edit, erase, and undo/redo permissions apply strictly to your own threads and responses.
+      </p>
+      <label class="field-label" for="modal-name-input">Display name</label>
+      <input id="modal-name-input" class="modal-input" type="text" maxlength="32" />
+
+      <label class="field-label" for="modal-phase-input">Review phase</label>
+      <input id="modal-phase-input" class="modal-input" type="text" maxlength="32" placeholder="e.g. draft-v0.1, ch3-pass" />
+
+      <div class="modal-meta mono-meta" id="modal-user-id"></div>
+
+      <div class="modal-footer">
+        <button id="modal-new-identity-btn" class="ctrl-btn" type="button" title="Simulate a different reviewer browser session">
+          New Reviewer Identity
+        </button>
+        <div class="modal-footer-right">
+          <button id="modal-cancel-btn" class="ctrl-btn" type="button">Close</button>
+          <button id="modal-save-btn" class="ctrl-btn ctrl-btn-primary" type="button">Save to Cookie</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+</div>
