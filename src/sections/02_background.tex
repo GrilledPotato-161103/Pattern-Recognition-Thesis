@@ -1,50 +1,298 @@
 \chapter{Tổng quan tài liệu và phân loại}
 \label{sec:background}
 
-Chương này hệ thống hóa tiến trình hình thành và phân loại các hướng tiếp cận giải thích dựa trên khái niệm trước giai đoạn chuẩn hóa lý thuyết.
-Nội dung tập trung làm rõ sự chuyển dịch từ khám phá khái niệm có giám sát sang trích xuất không giám sát, đồng thời đối chiếu các phương pháp ước lượng độ quan trọng sơ khai.
+Chương này tổng quan các phương pháp giải thích dựa trên khái niệm trong giai đoạn từ năm 2017 đến giữa năm 2023, trước khi khung thống nhất của \textcite{fel2023holistic} ra đời.
+Phần đầu trình bày hai nhánh hậu kiểm là khám phá khái niệm có giám sát và trích xuất không giám sát, cùng diễn biến của các cách đo độ quan trọng.
+Phần sau đối chiếu hướng hậu kiểm với các mô hình diễn giải nội tại, tổng hợp bảng phân loại và xác định vị trí của báo cáo so với các tổng quan đã có.
+
+\Cref{fig:concept_timeline} đặt các công trình tiêu biểu lên trục thời gian theo ba nhánh, với năm là năm công bố chính thức.
+Ba nhánh phát triển gần như song song, thay vì nối tiếp nhau.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+    x=18.6mm, y=1mm,
+    lane/.style={font=\footnotesize\bfseries, color=PrimaryNavy, align=left, anchor=west, text width=19mm},
+    item/.style={font=\footnotesize, align=center, text width=18.4mm, inner sep=0pt}
+  ]
+    \fill[LightSurface] (-1.75,-3) rectangle (6.5,-25);
+    \fill[LightSurface] (-1.75,-47) rectangle (6.5,-65);
+    \draw[thick, AccentSlate, -{Latex[length=2.5mm]}] (-0.6,0) -- (6.5,0);
+    \foreach \i/\yr in {0/2017,1/2018,2/2019,3/2020,4/2021,5/2022,6/2023} {
+      \fill[AccentSlate] (\i,0) circle[radius=1.1mm];
+      \node[font=\footnotesize\bfseries, color=MutedGray, anchor=south] at (\i,2) {\yr};
+    }
+    \node[lane] at (-1.7,-14) {Hậu kiểm, có giám sát};
+    \node[item] at (0,-14) {Network Dissection};
+    \node[item] at (1,-14) {TCAV\\Net2Vec\\IBD, RCV};
+    \node[item] at (2,-14) {CaCE};
+    \node[item] at (5,-14) {CAR};
+    \node[lane] at (-1.7,-36) {Hậu kiểm, không giám sát};
+    \node[item] at (1,-36) {DFF};
+    \node[item] at (2,-36) {ACE};
+    \node[item] at (3,-36) {Concept-\\SHAP};
+    \node[item] at (4,-36) {ICE\\PACE};
+    \node[item] at (6,-36) {CRAFT\\CDISCO\\MCD};
+    \node[lane] at (-1.7,-56) {Diễn giải nội tại};
+    \node[item] at (1,-56) {SENN};
+    \node[item] at (2,-56) {ProtoPNet};
+    \node[item] at (3,-56) {CBM\\CW};
+    \node[item] at (5,-56) {CEM};
+    \node[item] at (6,-56) {PCBM\\LF-CBM};
+  \end{tikzpicture}
+  \caption{Các công trình tiêu biểu trước khung thống nhất năm 2023}
+  \label{fig:concept_timeline}
+\end{figure}
 
 \section{Khám phá khái niệm có giám sát}
 \label{sec:supervised_concepts}
 
-Các nghiên cứu tiên phong định nghĩa khái niệm như các hướng ngữ nghĩa tuyến tính trong không gian kích hoạt trung gian, thường gọi là các vector kích hoạt khái niệm (\emph{Concept Activation Vectors}, CAV).
-Theo cách tiếp cận này, người dùng thu thập tập mẫu minh họa cho một khái niệm mục tiêu cùng tập đối chứng ngẫu nhiên, sau đó huấn luyện bộ phân lớp tuyến tính để lấy vector pháp tuyến của siêu phẳng phân tách.
-Mặc dù mang lại trực giác tốt và cho phép kiểm định giả thuyết của chuyên gia miền, hướng tiếp cận có giám sát đòi hỏi chi phí gán nhãn dữ liệu khái niệm rất lớn và dễ bỏ sót các chiến lược ẩn ngoài dự đoán của con người.
-\todo{Bổ sung tổng quan chi tiết và trích dẫn đã xác minh cho nhánh khám phá khái niệm có giám sát (giai đoạn 2017--2023).}
+Nhánh có giám sát bắt đầu từ một danh sách khái niệm do con người chọn, rồi kiểm tra xem mô hình có mã hóa chúng hay không.
+
+\subsection{Từ nơ-ron đơn lẻ tới hướng trong không gian kích hoạt}
+\label{sec:neuron_to_direction}
+
+Network Dissection gán nhãn cho từng nơ-ron bằng cách so vùng kích hoạt mạnh nhất của nó với nhãn phân vùng của \num{1197} khái niệm thị giác~\cite{bau2017network}.
+Nghiên cứu này cho thấy nơ-ron là một hệ trục đặc biệt: sau khi xoay ngẫu nhiên không gian kích hoạt của một tầng AlexNet, số khái niệm khác nhau tìm được giảm \qty{80}{\percent}, dù khả năng phân biệt của biểu diễn không đổi.
+Net2Vec đi tới một kết luận bổ sung: trong đa số trường hợp, cần nhiều bộ lọc kết hợp mới mã hóa được một khái niệm~\cite{fong2018net2vec}.
+Kết quả này chuyển đơn vị phân tích từ một nơ-ron sang một hướng trong không gian kích hoạt.
+
+Kiểm định bằng vector kích hoạt khái niệm (\emph{Testing with Concept Activation Vectors}, TCAV) biến ý tưởng đó thành một công cụ kiểm định giả thuyết~\cite{kim2018interpretability}.
+Người dùng cung cấp khoảng \num{30} ảnh minh họa cho khái niệm và một tập ảnh ngẫu nhiên.
+Một bộ phân lớp tuyến tính tách hai tập này, và pháp tuyến của nó là vector kích hoạt khái niệm (\emph{Concept Activation Vector}, CAV).
+Điểm TCAV của một lớp là tỷ lệ ảnh mà đầu ra tăng khi kích hoạt dịch theo hướng CAV\@.
+Vì một tập ảnh bất kỳ cũng tạo ra được một CAV, nhóm tác giả lặp lại quy trình với nhiều tập ngẫu nhiên và dùng kiểm định thống kê để loại các khái niệm không có ý nghĩa.
+
+Các công trình cùng thời và tiếp theo mở rộng TCAV theo nhiều hướng.
+IBD phân rã trọng số của bộ phân lớp thành tổ hợp các vector khái niệm cộng một phần dư~\cite{zhou2018interpretable}.
+RCV thay nhãn nhị phân bằng giá trị đo liên tục, phù hợp với các chỉ số hình thái trong mô bệnh học~\cite{graziani2018regression}.
+CAR thay hướng tuyến tính bằng một vùng xác định bởi bộ phân lớp hạt nhân, với lập luận rằng không có lý do để biểu diễn của mô hình tách tuyến tính một khái niệm mà mô hình không được dạy~\cite{crabbe2022concept}.
+
+\subsection{Giới hạn của cách tiếp cận có giám sát}
+\label{sec:supervised_limits}
+
+Nhánh này có bốn giới hạn đã được ghi nhận.
+\begin{itemize}
+  \item \textbf{Chỉ trả lời câu hỏi đã được đặt ra.}
+    Khái niệm nằm ngoài danh sách không thể được phát hiện, trong khi chính những yếu tố ngoài dự đoán mới cần được kiểm định nhất.
+  \item \textbf{Phụ thuộc tập dữ liệu thăm dò.}
+    Vector của cùng \num{32} khái niệm học từ hai bộ dữ liệu ADE20K và Pascal có độ tương đồng cô-sin trung bình chỉ khoảng \num{0.08}~\cite{ramaswamy2023overlooked}.
+  \item \textbf{Nhạy với yếu tố gây nhiễu.}
+    Trên dữ liệu tổng hợp mà bộ phân lớp không hề dùng màu sắc, TCAV vẫn cho điểm \num{0.76} với khái niệm màu; CaCE khắc phục bằng can thiệp nhân quả nhưng cần một mô hình sinh tách được khái niệm~\cite{goyal2019explaining}.
+  \item \textbf{Kiểm định thống kê chưa đủ chặt.}
+    Trong các đối chứng âm của \textcite{pfau2021robust}, kiểm định của TCAV báo dương tính giả ở mọi trường hợp được thử; số cặp lớp--khái niệm trong thí nghiệm này còn ít, nên đây là cảnh báo hơn là một tỷ lệ tổng quát.
+\end{itemize}
 
 \section{Trích xuất khái niệm tự động và không giám sát}
 \label{sec:unsupervised_concepts}
 
-Nhằm loại bỏ sự phụ thuộc vào tập khái niệm gán nhãn thủ công, nhiều phương pháp trích xuất tự động đã được đề xuất dựa trên phân cụm kích hoạt của các vùng phân đoạn đa tỷ lệ, phân tích ma trận không âm (\emph{Non-negative Matrix Factorization}, NMF) hoặc phân tích giá trị suy biến (\emph{Singular Value Decomposition}, SVD).
-Một chiều phân loại quan trọng giữa các phương pháp này là tính định vị không gian: áp dụng phân rã trên bản đồ đặc trưng trước tầng gộp trung bình toàn cục cho ra các khái niệm gắn với vị trí, trong khi áp dụng sau tầng gộp cho ra các khái niệm bất biến dịch chuyển.
-Tuy nhiên, các phương pháp dựa trên phân đoạn ảnh có thể đưa vào thiên lệch từ thuật toán phân đoạn và giá trị nền, còn các phương pháp phân tích ma trận thời kỳ đầu thường thiếu cơ sở lý thuyết chặt chẽ để lựa chọn tầng phân rã và số lượng khái niệm.
+Nhánh không giám sát bỏ danh sách khái niệm cho trước và tìm khái niệm trực tiếp từ kích hoạt của mô hình.
+Con người chỉ tham gia ở bước cuối, khi quan sát các mẫu tiêu biểu và đặt tên.
 
-\section{Đối chiếu giải thích hậu kiểm và kiến trúc diễn giải nội tại}
+\subsection{Phân cụm vùng ảnh}
+\label{sec:segment_clustering}
+
+ACE kết hợp trích xuất tự động với chấm điểm độ quan trọng trong cùng một quy trình~\cite{ghorbani2019automatic}.
+Phương pháp gồm ba bước:
+\begin{enumerate}
+  \item Phân đoạn \num{50} ảnh của một lớp ở ba mức chi tiết, rồi đưa từng vùng ảnh về kích thước đầu vào của mạng và lấp phần trống bằng màu xám.
+  \item Phân cụm kích hoạt của các vùng bằng K-Means với \num{25} cụm, loại các cụm hiếm và các vùng xa tâm cụm.
+  \item Chấm điểm mỗi cụm bằng TCAV\@.
+\end{enumerate}
+Người tham gia tìm ra ảnh lạc nhóm đúng trong \qty{99}{\percent} trường hợp với khái niệm của ACE, so với \qty{97}{\percent} với khái niệm gán nhãn thủ công.
+Kết quả này cho thấy các cụm nhất quán về mặt thị giác, chưa phải là bằng chứng rằng chúng hữu ích cho người dùng.
+
+Ba lựa chọn thiết kế của ACE trở thành mục tiêu phê bình của các công trình sau.
+Màu nền dùng để lấp chỗ trống tạo ra ảnh nằm ngoài phân phối dữ liệu~\cite{vielhaben2023multidimensional} và có thể gây thiên lệch~\cite{fel2023craft}.
+Thuật toán phân đoạn hoạt động độc lập với mô hình, nên ranh giới vùng ảnh chưa chắc khớp với cách mô hình chia ảnh~\cite{vielhaben2023multidimensional}.
+Mỗi vùng chỉ thuộc một cụm, nên không biểu diễn được trường hợp nhiều khái niệm cùng xuất hiện~\cite{zhang2021invertible,fel2023craft}.
+Các phê bình này đến từ những nhóm đề xuất phương pháp thay thế, và chúng tôi không tìm thấy nghiên cứu nào đo riêng ảnh hưởng của từng lựa chọn.
+
+\subsection{Tính đầy đủ và phân tích ma trận}
+\label{sec:completeness_factorization}
+
+Các phương pháp tiếp theo làm việc trực tiếp trên kích hoạt và yêu cầu tập khái niệm phải giữ được thông tin của mô hình.
+ConceptSHAP đưa ra khái niệm độ đầy đủ (\emph{completeness}), tức phần độ chính xác của mô hình khôi phục được khi chỉ biết điểm khái niệm, rồi học các vector khái niệm để tối đa hóa đại lượng này~\cite{yeh2020completeness}.
+Lập luận của nhóm tác giả là nhiều khái niệm có điểm TCAV cao vẫn có thể không đủ để giải thích dự đoán.
+
+Phân tích ma trận không âm (\emph{Non-negative Matrix Factorization}, NMF) được dùng để tìm khái niệm trong kích hoạt từ DFF~\cite{collins2018deep}, nhưng phương pháp này chưa gắn khái niệm với độ quan trọng cho từng lớp.
+ICE bổ sung phần còn thiếu~\cite{zhang2021invertible}.
+Phương pháp áp dụng NMF lên bản đồ đặc trưng trước tầng gộp trung bình toàn cục, nhờ đó vừa định vị được khái niệm trên ảnh vừa tái tạo được kích hoạt để đưa trở lại mô hình.
+Trong nghiên cứu với \num{157} người tham gia trên ResNet-50 và ImageNet, NMF đạt \qty{74.4}{\percent}, cao hơn nhiều so với \qty{37.8}{\percent} của phân tích thành phần chính (\emph{Principal Component Analysis}, PCA).
+So với phân cụm, NMF chỉ vượt trội có ý nghĩa thống kê ở một trong ba thiết lập, còn PCA mới là phương pháp có độ trung thực cao nhất.
+Sự đánh đổi giữa dễ hiểu và trung thực vì thế đã xuất hiện ngay trong công trình này.
+
+CRAFT thay đơn vị phân tích từ vị trí không gian sang mảnh cắt ngẫu nhiên của ảnh và lấy kích hoạt sau tầng gộp~\cite{fel2023craft}.
+Phương pháp phân rã đệ quy các mảnh có khái niệm mạnh ở tầng sớm hơn để tách những khái niệm bị trộn lẫn, đồng thời chấm điểm bằng chỉ số Sobol toàn phần.
+Như đã nêu ở \cref{sec:concept_level_explanation}, lợi ích với người dùng thể hiện ở hai trong ba bài toán được thử.
+
+\subsection{Trục trực giao và không gian con}
+\label{sec:orthogonal_subspace}
+
+Hai công trình năm 2023 đặt lại câu hỏi khái niệm nên có hình dạng gì.
+CDISCO dùng phân tích giá trị suy biến (\emph{Singular Value Decomposition}, SVD) trên kích hoạt sau tầng gộp, rồi xếp hạng các vector suy biến theo đạo hàm nhân kích hoạt thay vì theo phương sai~\cite{graziani2023concept}.
+Nhóm tác giả thừa nhận rằng các hướng trực giao không có gì đảm bảo ứng với mẫu mà con người hiểu được.
+MCD mở rộng khái niệm từ một hướng thành một không gian con nhiều chiều~\cite{vielhaben2023multidimensional}.
+Để đạt cùng độ đầy đủ \num{0.5}, phương pháp cần trung bình \num{4.8} khái niệm, so với \num{146.7} hướng của PCA\@.
+Tuy nhiên, mỗi khái niệm của MCD có trung bình \num{44.2} chiều, nên tổng số chiều không giảm; phần được lợi là số đơn vị mà người dùng phải xem.
+
+Câu hỏi nền tảng hơn là khi nào khái niệm tìm được chính là khái niệm đúng.
+\textcite{leemann2023when} chứng minh rằng việc khôi phục khái niệm không cần nhãn chỉ đảm bảo được dưới những điều kiện chặt về phân phối của chúng.
+Vấn đề này được phân tích tiếp dưới góc độ học từ điển ở \cref{sec:dictionary_learning}.
+
+\section{Diễn biến của các cách đo độ quan trọng}
+\label{sec:importance_evolution}
+
+Song song với trích xuất, cách chấm điểm khái niệm thay đổi qua bốn bước chính.
+Thứ tự dưới đây theo mức độ thông tin mà điểm số giữ lại, không hoàn toàn theo thời gian.
+\begin{enumerate}
+  \item \textbf{Đếm dấu đạo hàm.}
+    TCAV và ACE tính tỷ lệ ảnh có đạo hàm theo hướng dương, nên bỏ qua độ lớn của ảnh hưởng~\cite{kim2018interpretability,ghorbani2019automatic}.
+  \item \textbf{Trung bình đạo hàm có dấu.}
+    ICE giữ lại cả dấu lẫn độ lớn, nhưng vẫn chỉ là xấp xỉ bậc nhất~\cite{zhang2021invertible}.
+  \item \textbf{Giá trị Shapley của độ đầy đủ.}
+    ConceptSHAP tính tới tương tác giữa các khái niệm, nhưng phân bổ độ chính xác khôi phục được thay vì đầu ra của một mẫu~\cite{yeh2020completeness}.
+  \item \textbf{Chỉ số Sobol toàn phần.}
+    CRAFT đo độ biến thiên của đầu ra khi khái niệm bị che ngẫu nhiên, bao gồm tương tác mọi bậc, đổi lại mất dấu của ảnh hưởng~\cite{fel2023craft}.
+\end{enumerate}
+
+Ngoài chuỗi này còn có ba cách đo khác.
+PACE đo mức giảm xác suất khi một khái niệm bị đặt về không~\cite{kamakshi2021pace}, CDISCO dùng đạo hàm nhân kích hoạt, còn IBD và MCD tính đóng góp cộng tính trực tiếp từ trọng số của bộ phân lớp.
+Như vậy, hầu hết toán tử được phân tích ở \cref{sec:concept_importance} đã có tiền thân ở mức khái niệm trước năm 2023.
+Điều còn thiếu là một phát biểu chung cho phép so sánh chúng và chỉ ra khi nào chúng cho cùng kết quả.
+
+\section{Đối chiếu giải thích hậu kiểm và mô hình diễn giải nội tại}
 \label{sec:antehoc_vs_posthoc}
 
-Song song với trích xuất khái niệm hậu kiểm (\emph{post-hoc}) trên mô hình đã huấn luyện sẵn, lĩnh vực XAI còn phát triển các kiến trúc diễn giải nội tại (\emph{ante-hoc}) như mô hình cổ chai khái niệm (\emph{concept bottleneck models}) và mạng nguyên mẫu (\emph{prototype networks}).
-Các mô hình nội tại ép buộc dòng thông tin đi qua tầng khái niệm ngay trong quá trình huấn luyện nhưng thường đánh đổi chi phí huấn luyện lại, yêu cầu nhãn khái niệm và nguy cơ rò rỉ thông tin (\emph{concept leakage}).
-Ngược lại, cách tiếp cận hậu kiểm giữ nguyên hiệu năng của mô hình gốc và cho phép kiểm toán các hệ thống đã triển khai, song đặt ra thách thức lớn hơn về độ trung thực (\emph{faithfulness}).
+Các phương pháp trên đều hậu kiểm (\emph{post-hoc}), tức giải thích một mô hình đã huấn luyện.
+Nhánh diễn giải nội tại (\emph{ante-hoc}) đi theo hướng ngược lại: đưa khái niệm vào kiến trúc để dự đoán bắt buộc phải đi qua chúng.
 
-\section{Bảng phân loại tổng hợp các hướng tiếp cận giai đoạn đầu}
-\label{sec:taxonomy_table}
+\subsection{Các kiến trúc tiêu biểu}
+\label{sec:antehoc_architectures}
 
-\Cref{tab:pre2023_taxonomy} thiết lập khung phân loại so sánh các nhánh phương pháp giải thích dựa trên khái niệm trước năm 2023 theo mức độ giám sát, cơ chế trích xuất, tính định vị và cách đo độ quan trọng.
-\todo{Điền đầy đủ các công trình tiêu biểu và đối chiếu từ ma trận khảo sát \texttt{assets/data/survey\_matrix.csv}.}
+Mô hình cổ chai khái niệm (\emph{Concept Bottleneck Model}, CBM) dự đoán khái niệm từ ảnh, rồi dự đoán lớp chỉ từ các khái niệm đó~\cite{koh2020concept}.
+Người dùng có thể sửa một khái niệm bị dự đoán sai và quan sát dự đoán thay đổi theo.
+Chi phí về độ chính xác tùy thuộc dữ liệu: trên ảnh X-quang đầu gối, CBM tốt hơn một chút so với mô hình thường, còn trên bộ dữ liệu chim CUB, độ chính xác giảm từ \qty{82.5}{\percent} xuống \qty{80.1}{\percent} ở biến thể tốt nhất và thấp hơn nữa ở các biến thể khác.
+CBM cũng cần nhãn khái niệm cho dữ liệu huấn luyện, gồm \num{112} thuộc tính trong trường hợp CUB\@.
+
+Hai kiến trúc khác không cần nhãn khái niệm.
+SENN học đồng thời khái niệm và trọng số của chúng cho từng mẫu~\cite{alvarezmelis2018towards}.
+ProtoPNet phân lớp bằng cách so các vùng ảnh với những nguyên mẫu lấy từ ảnh huấn luyện, với độ chính xác giảm tối đa \num{3.5} điểm phần trăm so với mạng gốc~\cite{chen2019this}.
+
+Ranh giới giữa hai nhánh không tuyệt đối.
+CW thay một tầng chuẩn hóa của mạng có sẵn để các trục trùng với khái niệm cho trước~\cite{chen2020concept}.
+PCBM~\cite{yuksekgonul2023posthoc} và LF-CBM~\cite{oikarinen2023labelfree} chuyển một mô hình đã huấn luyện thành CBM bằng cách chiếu kích hoạt lên tập khái niệm rồi huấn luyện lại bộ phân lớp.
+Chúng được xây dựng sau huấn luyện, nhưng giải thích mô hình mới tạo ra chứ không giải thích mô hình gốc.
+
+\subsection{Rò rỉ khái niệm và khoảng cách với nhận thức}
+\label{sec:concept_leakage}
+
+Đưa khái niệm vào kiến trúc không đảm bảo mô hình dùng chúng đúng nghĩa.
+Rò rỉ khái niệm (\emph{concept leakage}) xảy ra khi giá trị liên tục của khái niệm mang thêm thông tin về lớp ngoài ý nghĩa của khái niệm đó~\cite{margeloiu2021concept,mahinpei2021promises}.
+Một kết quả của \textcite{havasi2022addressing} trên CUB minh họa rõ hiện tượng này.
+Khi giảm trọng số của nhãn khái niệm, mô hình gần như không bao giờ dự đoán đúng toàn bộ khái niệm của một ảnh (\qty{0.1}{\percent}), nhưng vẫn dự đoán đúng lớp trong \qty{82.1}{\percent} trường hợp.
+Với mô hình bị rò rỉ, \textcite{mahinpei2021promises} cho thấy độ quan trọng của khái niệm không còn khôi phục được đúng.
+
+Mô hình nguyên mẫu gặp vấn đề tương tự về nhận thức.
+\textcite{hoffmann2021this} tạo nhiễu khó nhận thấy làm nguyên mẫu \enquote{đầu chim} khớp với vùng bụng, trong khi dự đoán của mạng vẫn đúng.
+Trong nghiên cứu HIVE, người tham gia vẫn tin \qty{53.6}{\percent} số dự đoán sai khi xem giải thích của ProtoPNet, thấp hơn nhưng không cách xa mức \qty{67.2}{\percent} của Grad-CAM~\cite{kim2022hive}.
+
+\subsection{Lựa chọn giữa hai nhánh}
+\label{sec:antehoc_choice}
+
+\Cref{tab:antehoc_posthoc} tóm tắt sự khác biệt giữa hai nhánh.
+\textcite{rudin2019stop} lập luận rằng với các quyết định quan trọng nên dùng mô hình diễn giải được ngay từ đầu, vì một lời giải thích hậu kiểm không thể hoàn toàn trung thực với mô hình gốc.
+Lập luận này có trọng lượng khi có thể huấn luyện lại mô hình.
+Với mô hình đã triển khai hoặc mô hình nền tiền huấn luyện, phương pháp hậu kiểm thường là lựa chọn duy nhất~\cite{poeta2026conceptbased}.
 
 \begin{table}[htbp]
   \centering
   \small
-  \caption{Khung phân loại so sánh các nhánh phương pháp giải thích dựa trên khái niệm giai đoạn đầu.}
-  \label{tab:pre2023_taxonomy}
-  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}X@{}}
+  \caption{Đối chiếu mô hình diễn giải nội tại và trích xuất hậu kiểm}
+  \label{tab:antehoc_posthoc}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
     \toprule
-    \textbf{Nhánh phương pháp} & \textbf{Giám sát} & \textbf{Cơ chế trích xuất} & \textbf{Ước lượng quan trọng} & \textbf{Hạn chế chính} \\
+    \textbf{Tiêu chí} & \textbf{Diễn giải nội tại} & \textbf{Trích xuất hậu kiểm} \\
     \midrule
-    Kiểm định tuyến tính & Có giám sát & Siêu phẳng tuyến tính & Đạo hàm theo hướng & Chi phí thu thập mẫu khái niệm cao \\
-    Phân cụm vùng ảnh & Không giám sát & Phân cụm tâm cụm & Đạo hàm theo hướng & Thiên lệch phân đoạn, thiếu tổ hợp khái niệm \\
-    Phân tích trực giao & Không giám sát & Phân tích phổ / SVD & Đạo hàm / chiếu tuyến tính & Khó giữ tính dương, dễ tái tạo ngoài phân phối \\
-    Phân tích không âm & Không giám sát & Phân tích ma trận NMF & Đạo hàm / chỉ số phương sai & Phụ thuộc tính không âm của hàm kích hoạt \\
+    Thời điểm đưa khái niệm vào & Khi huấn luyện; dự đoán đi qua khái niệm & Sau khi huấn luyện; mô hình giữ nguyên \\
+    \addlinespace
+    Nhãn khái niệm & Cần với CBM\@; không cần với SENN và ProtoPNet & Không cần \\
+    \addlinespace
+    Độ chính xác của mô hình & Thay đổi theo dữ liệu và kiến trúc & Không đổi \\
+    \addlinespace
+    Độ quan trọng khái niệm & Đọc từ kiến trúc, sai lệch khi có rò rỉ & Phải ước lượng riêng \\
+    \addlinespace
+    Can thiệp khi dự đoán & Trực tiếp, kém hiệu quả khi có rò rỉ & Gián tiếp, qua chỉnh sửa kích hoạt \\
+    \addlinespace
+    Rủi ro chính & Khái niệm không mang đúng nghĩa & Khái niệm không được mô hình dùng \\
     \bottomrule
   \end{tabularx}
 \end{table}
+
+Báo cáo tập trung vào nhánh hậu kiểm không giám sát.
+Hai rủi ro nêu trong bảng của nhánh này tương ứng với hai giai đoạn của bài toán: chất lượng từ điển và độ trung thực của điểm quan trọng.
+
+\section{Bảng phân loại tổng hợp}
+\label{sec:taxonomy_table}
+
+\Cref{tab:pre2023_taxonomy} so sánh các phương pháp hậu kiểm theo đơn vị phân tích, cách biểu diễn khái niệm, cách đo độ quan trọng và hạn chế chính.
+Trong nhóm có giám sát, Network Dissection và Net2Vec chỉ đo mức tương ứng giữa khái niệm và biểu diễn, nên không có điểm quan trọng đối với đầu ra.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Phân loại các phương pháp hậu kiểm giai đoạn 2017--2023}
+  \label{tab:pre2023_taxonomy}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Phương pháp} & \textbf{Đơn vị phân tích} & \textbf{Biểu diễn khái niệm} & \textbf{Độ quan trọng} & \textbf{Hạn chế chính} \\
+    \midrule
+    \multicolumn{5}{@{}l}{\emph{Có giám sát}} \\
+    \addlinespace[2pt]
+    Network Dissection~\cite{bau2017network} & Nơ-ron & Trục tọa độ & Không có & Giới hạn bởi bộ nhãn \\
+    \addlinespace[2pt]
+    Net2Vec~\cite{fong2018net2vec} & Vị trí không gian & Tổ hợp bộ lọc & Không có & Giới hạn ở quan hệ tuyến tính \\
+    \addlinespace[2pt]
+    TCAV~\cite{kim2018interpretability} & Cả ảnh & Pháp tuyến siêu phẳng & Tỷ lệ đạo hàm dương & Cần tập ảnh minh họa \\
+    \addlinespace[2pt]
+    IBD~\cite{zhou2018interpretable} & Vị trí không gian & Cơ sở của trọng số lớp & Đóng góp cộng tính & Phần dư có thể lớn \\
+    \addlinespace[2pt]
+    CAR~\cite{crabbe2022concept} & Cả ảnh & Vùng phi tuyến & Tỷ lệ mẫu thuộc vùng & Không đo ảnh hưởng tới đầu ra \\
+    \midrule
+    \multicolumn{5}{@{}l}{\emph{Không giám sát}} \\
+    \addlinespace[2pt]
+    ACE~\cite{ghorbani2019automatic} & Vùng phân đoạn & Tâm cụm K-Means & Tỷ lệ đạo hàm dương & Thiên lệch do phân đoạn và màu nền \\
+    \addlinespace[2pt]
+    ConceptSHAP~\cite{yeh2020completeness} & Vị trí không gian & Hướng học bằng tối ưu & Shapley của độ đầy đủ & Dùng thêm một mạng phụ \\
+    \addlinespace[2pt]
+    ICE~\cite{zhang2021invertible} & Vị trí không gian & NMF & Trung bình đạo hàm & Xấp xỉ bậc nhất \\
+    \addlinespace[2pt]
+    CRAFT~\cite{fel2023craft} & Mảnh cắt & NMF đệ quy & Sobol toàn phần & Nghiệm không duy nhất, mất dấu \\
+    \addlinespace[2pt]
+    CDISCO~\cite{graziani2023concept} & Cả ảnh & Vector suy biến & Đạo hàm nhân kích hoạt & Không đảm bảo dễ hiểu \\
+    \addlinespace[2pt]
+    MCD~\cite{vielhaben2023multidimensional} & Vị trí không gian & Không gian con & Đóng góp cộng tính & Khó trình bày cho người dùng \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Bảng cho thấy hai xu hướng.
+Thứ nhất, biểu diễn khái niệm trở nên linh hoạt hơn, từ một nơ-ron tới một hướng, một từ điển không âm rồi một không gian con.
+Thứ hai, mỗi phương pháp ghép cố định một cách trích xuất với một cách chấm điểm, dù hai lựa chọn này có thể tách rời.
+Khi hai phương pháp cho kết quả khác nhau, người dùng không biết khác biệt đến từ từ điển hay từ điểm số.
+
+\section{Các tổng quan hiện có và vị trí của báo cáo}
+\label{sec:existing_surveys}
+
+Các tổng quan về giải thích dựa trên khái niệm dùng những trục phân loại khác nhau.
+\textcite{schwalbe2022concept} phân loại hơn \num{30} phương pháp theo không gian phân tích, mức giám sát và việc có sửa đổi mạng hay không.
+\textcite{poeta2026conceptbased} phân loại theo thời điểm đưa khái niệm vào, yêu cầu nhãn và loại khái niệm; bản tiền công bố mà chúng tôi đọc bao gồm các công trình tới tháng 7/2023, trước làn sóng nghiên cứu bộ tự mã hóa thưa (\emph{Sparse Autoencoder}, SAE) trên mô hình thị giác.
+\textcite{yeh2021humancentered} bàn tới cả khám phá lẫn độ quan trọng của khái niệm nhưng không xây dựng hệ phân loại.
+Trong các tổng quan này, độ quan trọng thường được mô tả kèm từng phương pháp hoặc như một thước đo, thay vì như một trục phân loại riêng.
+Một tổng quan mới hơn của \textcite{alharith2026conceptbased} bao quát \num{101} nghiên cứu, nhưng chúng tôi chỉ tiếp cận được phần tóm tắt nên không đưa vào so sánh này.
+
+Báo cáo bổ sung cho các tổng quan trên ở ba điểm.
+Thứ nhất, báo cáo theo cách chia hai giai đoạn của \textcite{fel2023holistic} và phân tích riêng từng lựa chọn, để thấy ảnh hưởng của mỗi lựa chọn tới kết quả.
+Thứ hai, báo cáo mở rộng cách chia này sang SAE và các công trình sau năm 2023.
+Thứ ba, báo cáo đối chiếu đảm bảo lý thuyết với bằng chứng thực nghiệm và bằng chứng phản biện.
+Nền tảng toán học cho phân tích này được trình bày ở \cref{sec:basic_knowledge}.

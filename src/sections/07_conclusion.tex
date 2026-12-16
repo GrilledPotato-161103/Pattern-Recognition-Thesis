@@ -1,17 +1,98 @@
 \chapter{Kết luận và hướng phát triển}
 \label{sec:conclusion}
 
-Chương này tổng kết những đóng góp cốt lõi của quá trình khảo sát, phân tích lý thuyết và đánh giá chuẩn, đồng thời đề xuất lộ trình nghiên cứu ưu tiên dựa trên các thách thức mở đã nhận diện.
+Chương này trả lời bốn câu hỏi nghiên cứu đặt ra ở \cref{sec:report_organization}, nêu các khuyến nghị thực hành rút ra từ khảo sát và giới hạn của báo cáo.
+Phần cuối đề xuất lộ trình nghiên cứu dựa trên các thách thức mở ở \cref{sec:open_challenges}.
 
 \section{Tổng kết các nhận định chính}
 \label{sec:summary}
 
-Việc hình thức hóa đồng bộ bài toán trích xuất khái niệm tự động theo khung học từ điển và bài toán ước lượng độ quan trọng khái niệm theo khung gán đóng góp trong không gian khái niệm đã tạo ra bước chuyển nền tảng cho lĩnh vực giải thích mô hình nhận dạng mẫu.
-Khung thống nhất này không chỉ cho phép xây dựng hệ thống thước đo đánh giá định lượng đa chiều và các đảm bảo tối ưu ở tầng phân lớp tuyến tính, mà còn mở ra khả năng phân tích chiến lược quyết định ở mức từng mẫu đơn lẻ để kiểm định sai sót.
-\todo{Bổ sung tóm tắt các kết luận định lượng chính sau khi hoàn tất khảo sát Chương 2--6 và thực nghiệm chuẩn.}
+\textbf{Câu hỏi thứ nhất: các phương pháp trích xuất có chung một khung toán học hay không?}
+Câu trả lời là có.
+K-Means, PCA, NMF và SAE cùng giải bài toán học từ điển ở \cref{eq:dict_learning} và chỉ khác nhau ở ràng buộc.
+Ràng buộc quyết định loại khái niệm thu được, mức độ dễ tái tạo và tính duy nhất của từ điển, như \cref{tab:constraint_properties} đã đối chiếu.
+Khung chung này cũng cho thấy giới hạn chung: sai số tái tạo thấp không xác định từng khái niệm, và mỗi tiêu chí đánh giá riêng lẻ đều có nghiệm tầm thường.
+
+\textbf{Câu hỏi thứ hai: khi nào điểm độ quan trọng khái niệm đáng tin cậy?}
+Tại tầng kề cuối, \cref{thm:linear_optimality} cho câu trả lời chính xác.
+Phép chèn và phép xóa khái niệm đạt tối ưu khi toán tử bảo toàn thứ tự đóng góp, còn C-$\mu$Fidelity bằng một khi và chỉ khi điểm số là hàm affine tăng của đóng góp.
+Đạo hàm nhân đầu vào thỏa mãn cả hai điều kiện với một lượt lan truyền ngược, nên các phương pháp tốn kém hơn không mang lại thêm độ trung thực ở tầng này.
+Ở các tầng phi tuyến, hiện chỉ có chặn trên cho sai lệch, và lựa chọn toán tử ảnh hưởng tới kết luận.
+
+\textbf{Câu hỏi thứ ba: bằng chứng thực nghiệm ủng hộ lựa chọn nào?}
+Không phương pháp trích xuất nào tốt nhất ở mọi tiêu chí.
+Trên ba mạng tích chập ở \cref{tab:extraction_benchmark}, NMF chỉ có sai số tái tạo cao hơn PCA từ \num{0.02} đến \num{0.03} trong khi vẫn cho biểu diễn thưa.
+Trên DINOv2, ba SAE thông thường đạt $R^2$ từ \qty{83.94}{\percent} đến \qty{89.92}{\percent} nhưng độ ổn định chỉ từ \num{0.539} đến \num{0.710}, thấp hơn hai biến thể NMF ở \cref{tab:sae_tradeoff}.
+Thứ hạng còn thay đổi theo thước đo, và từ điển khởi tạo ngẫu nhiên có thể đạt điểm cao ở một chỉ số riêng lẻ.
+
+\textbf{Câu hỏi thứ tư: các phát triển từ năm 2023 đã giải quyết được gì?}
+Tiến bộ tập trung ở giai đoạn trích xuất, với từ điển lớn hơn, phạm vi áp dụng mở rộng sang ViT và mô hình đa phương thức, cùng các phép can thiệp để kiểm chứng khái niệm.
+Bốn thách thức vẫn chưa được giải quyết: khoảng cách giữa độ trung thực và khả năng hiểu của con người, tính không duy nhất của từ điển, khoảng trống lý thuyết ở tầng phi tuyến, và độ bền vững dưới dịch chuyển phân phối.
+
+\section{Khuyến nghị thực hành}
+\label{sec:recommendations}
+
+Các nhận định trên dẫn tới năm khuyến nghị cho người áp dụng giải thích dựa trên khái niệm:
+\begin{enumerate}
+  \item \textbf{Chọn ràng buộc theo mục đích và theo kiến trúc.}
+    NMF phù hợp với kích hoạt không âm của CNN khi cần ít khái niệm cho mỗi lớp, còn SAE phù hợp với kích hoạt có dấu của ViT và khi cần từ điển lớn dùng chung cho mọi lớp.
+  \item \textbf{Dùng toán tử rẻ nhất đủ điều kiện.}
+    Tại tầng kề cuối, đạo hàm nhân đầu vào là đủ; ở tầng sớm hơn, cần so sánh ít nhất hai toán tử thuộc hai họ khác nhau.
+  \item \textbf{Báo cáo nhiều tiêu chí kèm mốc ngẫu nhiên và nhiều hạt giống.}
+    Năm yêu cầu ở \cref{tab:protocol_requirements} là mức tối thiểu để các kết quả so sánh được với nhau.
+  \item \textbf{Tách đánh giá điểm số khỏi đánh giá từ điển.}
+    Điểm trung thực cao trong không gian khái niệm không xác nhận rằng từ điển có nghĩa, như đã nêu ở \cref{sec:guarantee_scope}.
+  \item \textbf{Xem giải thích là giả thuyết cần kiểm chứng.}
+    Một đường tắt nghi ngờ phải được xác nhận bằng can thiệp hoặc bằng dữ liệu đã khử tương quan giả, theo quy trình ba bước ở \cref{sec:auditing_limits}.
+\end{enumerate}
+
+\section{Giới hạn của báo cáo}
+\label{sec:report_limitations}
+
+Kết quả của báo cáo cần được đọc cùng ba giới hạn.
+Thứ nhất, báo cáo không thực hiện thực nghiệm mới: mọi số liệu ở \cref{sec:benchmark_solution} và \cref{sec:research_dev_and_challenges} lấy từ công trình đã công bố, với mô hình nền, dữ liệu và định nghĩa thước đo khác nhau, nên chỉ so sánh được trong phạm vi từng bảng.
+Thứ hai, tài liệu được chọn theo mức độ liên quan chứ không theo quy trình sàng lọc có đối chứng, nên danh mục có thể bỏ sót công trình; cách thực hiện được mô tả ở \cref{app:survey_reproducibility}.
+Thứ ba, nhiều bằng chứng phản biện về SAE đến từ mô hình ngôn ngữ, và việc chúng có lặp lại trên dữ liệu ảnh hay không vẫn chưa được kiểm chứng đầy đủ.
 
 \section{Lộ trình nghiên cứu tiếp theo}
 \label{sec:future_work}
 
-Trong ngắn hạn, nghiên cứu cần tập trung chuẩn hóa quy trình đánh giá liên kiến trúc (CNN, ViT và mô hình đa phương thức) kết hợp giữa chỉ số trung thực tự động và kiểm định khả năng hiểu của con người.
-Trong dài hạn, các hướng đột phá bao gồm xây dựng lý thuyết học từ điển có tính định danh cho các tầng phi tuyến sâu, phát triển ước lượng độ quan trọng mang tính nhân quả bền vững trước dịch chuyển phân phối và tích hợp trực tiếp cơ chế kiểm soát khái niệm vào vòng đời huấn luyện mô hình.
+\Cref{tab:research_agenda} sắp xếp các hướng nghiên cứu theo thời hạn và nêu dấu hiệu cho biết mỗi hướng đã đạt mục tiêu.
+Các hướng ngắn hạn dùng được mô hình và công cụ hiện có, còn các hướng dài hạn cần kết quả lý thuyết hoặc dữ liệu mới.
+
+Trong các hướng này, việc lặp lại những phép thử về SAE trên dữ liệu ảnh nên được ưu tiên.
+Công việc này không cần lý thuyết mới, và kết quả của nó quyết định mức độ tin cậy của nhiều công trình gần đây.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Lộ trình nghiên cứu đề xuất}
+  \label{tab:research_agenda}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Hướng nghiên cứu} & \textbf{Việc cần làm} & \textbf{Dấu hiệu đạt mục tiêu} \\
+    \midrule
+    \multicolumn{3}{@{}l}{\emph{Ngắn hạn}} \\
+    \addlinespace[2pt]
+    Bộ chuẩn chung cho dữ liệu ảnh & So sánh K-Means, PCA, NMF và SAE với cùng kích thước từ điển, độ thưa và nhiều hạt giống trên cả CNN lẫn ViT & Thứ hạng kèm độ lệch chuẩn và mốc ngẫu nhiên, được nhóm độc lập lặp lại \\
+    \addlinespace
+    Lặp lại các phép thử về SAE trên ảnh & Đo độ chồng lấp giữa các hạt giống, hiện tượng hấp thụ đặc trưng và mốc ngẫu nhiên trên mô hình thị giác & Biết được bệnh lý nào là chung và bệnh lý nào chỉ có ở mô hình ngôn ngữ \\
+    \addlinespace
+    Kiểm chứng định lý tối ưu & Đo các thước đo trung thực đúng theo giả thiết của định lý tại tầng kề cuối & Giải thích được khác biệt giữa lý thuyết và đồ thị đã nêu ở \cref{sec:nonlinear_degradation} \\
+    \midrule
+    \multicolumn{3}{@{}l}{\emph{Dài hạn}} \\
+    \addlinespace[2pt]
+    Đảm bảo cho tầng phi tuyến & Tìm chặn sai lệch chặt hơn chặn theo hằng số Lipschitz hoặc độ cong & Chặn đủ gần sai lệch đo được để chọn toán tử \\
+    \addlinespace
+    Từ điển có tính định danh & Xác định điều kiện dữ liệu hoặc ràng buộc để từ điển được khôi phục duy nhất & Điều kiện kiểm tra được trên kích hoạt thực tế \\
+    \addlinespace
+    Can thiệp trong phân phối & Thay phép xóa khái niệm bằng can thiệp giữ biểu diễn trong phân phối dữ liệu & Kết luận nhân quả giữ nguyên khi dữ liệu dịch chuyển \\
+    \addlinespace
+    Đánh giá với người dùng & Đo riêng độ chính xác và niềm tin của người dùng với khái niệm trích xuất tự động & Giải thích cải thiện quyết định chứ không chỉ tăng niềm tin \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Giải thích dựa trên khái niệm đã chuyển từ các quy trình dựa trên trực giác sang những bài toán có phát biểu toán học, thước đo và điều kiện tối ưu rõ ràng.
+Tuy vậy, một giải thích trung thực theo thước đo chưa chắc đã đúng về nhân quả hay hữu ích với con người.
+Thu hẹp khoảng cách đó là điều kiện để khái niệm trích xuất tự động trở thành công cụ kiểm định đáng tin cậy cho mô hình nhận dạng mẫu.

@@ -1,42 +1,147 @@
 \chapter{Giới thiệu}
 \label{sec:introduction}
 
-Chương này trình bày động lực nghiên cứu, bối cảnh phát triển của Trí tuệ nhân tạo có thể giải thích được (\emph{eXplainable Artificial Intelligence}, XAI), đồng thời hình thức hóa bài toán kép gồm trích xuất khái niệm tự động và ước lượng độ quan trọng khái niệm trong các hệ thống nhận dạng mẫu hiện đại~\cite{bishop2006pattern,lecun2015deep}.
-Qua đó, chúng tôi xác định mục tiêu khảo sát và bố cục tổng thể của báo cáo.
+Chương này trình bày lý do cần giải thích mô hình nhận dạng mẫu ở mức khái niệm thay vì chỉ ở mức điểm ảnh.
+Phần đầu xem xét những gì các phương pháp giải thích mức đầu vào làm được và chưa làm được, phần tiếp theo phát biểu bài toán hai giai đoạn mà báo cáo khảo sát.
+Phần cuối nêu các câu hỏi nghiên cứu và cấu trúc báo cáo.
+
+\section{Nhu cầu kiểm định mô hình nhận dạng mẫu}
+\label{sec:auditing_need}
+
+Mạng nơ-ron sâu học trực tiếp biểu diễn từ dữ liệu và đạt độ chính xác cao trong nhiều bài toán nhận dạng mẫu~\cite{bishop2006pattern,lecun2015deep,vaswani2017attention}.
+Độ chính xác này chưa cho biết mô hình dựa vào bằng chứng nào.
+\textcite{geirhos2020shortcut} gọi các quy tắc quyết định hoạt động tốt trên bộ chuẩn nhưng thất bại trong điều kiện thực tế là đường tắt (\emph{shortcut}).
+
+Ảnh y khoa cho thấy hậu quả cụ thể của hiện tượng này.
+\textcite{zech2018variable} huấn luyện mạng phát hiện viêm phổi trên ảnh X-quang ngực từ nhiều bệnh viện: diện tích dưới đường cong (\emph{Area Under the Curve}, AUC) đạt \num{0.931} trên dữ liệu nội bộ nhưng chỉ còn \num{0.815} trên dữ liệu ngoài.
+Một mạng khác trong cùng nghiên cứu nhận ra đúng hệ thống bệnh viện của \qty{99.95}{\percent} ảnh từ bộ dữ liệu NIH, nghĩa là ảnh chứa dấu hiệu về nguồn gốc mà mô hình có thể lợi dụng.
+Với COVID-19, \textcite{degrave2021ai} ghi nhận các mô hình mất một nửa hiệu năng dự đoán khi chuyển sang dữ liệu ngoài, và chỉ ra rằng chúng dựa vào yếu tố nhiễu thay vì dấu hiệu bệnh lý.
+
+Nhu cầu kiểm định cũng đã đi vào quy định pháp lý.
+Điều 13 của Đạo luật Trí tuệ nhân tạo của Liên minh châu Âu yêu cầu hệ thống rủi ro cao phải đủ minh bạch để bên triển khai diễn giải được đầu ra, còn Điều 86 trao cho người bị ảnh hưởng quyền được giải thích về vai trò của hệ thống trong quyết định~\cite{eu2024aiact}.
+Các yêu cầu đối với hệ thống rủi ro cao, gồm cả Điều 13, đã được lùi thời điểm áp dụng tới tháng 12/2027 hoặc tháng 8/2028 tùy loại hệ thống~\cite{eu2026omnibus}.
+Đạo luật không chỉ định kỹ thuật giải thích nào, nên việc chọn và đánh giá kỹ thuật phù hợp vẫn là câu hỏi khoa học.
 
 \section{Hạn chế của các phương pháp giải thích mức đầu vào}
 \label{sec:input_attribution_limits}
 
-Sự phát triển mạnh mẽ của các mạng nơ-ron nhân tạo (\emph{Artificial Neural Networks}, ANN) và kiến trúc học sâu mang lại độ chính xác vượt trội trong nhiều bài toán nhận dạng mẫu~\cite{lecun2015deep,vaswani2017attention}.
-Tuy nhiên, bản chất \enquote{hộp đen} của các mô hình nhiều tầng cản trở quá trình kiểm định, phát hiện sai sót và triển khai trong các lĩnh vực đòi hỏi tiêu chuẩn an toàn và pháp lý nghiêm ngặt.
+Hướng tiếp cận phổ biến nhất của Trí tuệ nhân tạo có thể giải thích được (\emph{eXplainable Artificial Intelligence}, XAI) là gán đóng góp mức đầu vào (\emph{input-space feature attribution}).
+Các phương pháp dựa trên đạo hàm~\cite{simonyan2013deep}, bản đồ kích hoạt có trọng số~\cite{selvaraju2017gradcam}, mô hình thay thế cục bộ~\cite{ribeiro2016why}, tích phân đạo hàm~\cite{sundararajan2017axiomatic} và giá trị Shapley~\cite{lundberg2017unified} khác nhau về cách tính, nhưng cùng trả về một điểm số cho mỗi điểm ảnh hoặc mỗi vùng ảnh.
+Kết quả thường được hiển thị dưới dạng bản đồ nổi bật (\emph{saliency map}).
+Các bản đồ này hữu ích trong một số trường hợp, nhưng có ba hạn chế đã được ghi nhận.
 
-Trong giai đoạn đầu, các phương pháp gán đóng góp mức đặc trưng đầu vào (\emph{input-space feature attribution}) trở thành công cụ chủ đạo thông qua việc tạo ra các bản đồ nổi bật (\emph{saliency maps}) làm rõ vùng ảnh hoặc đặc trưng nào tác động mạnh đến quyết định dự đoán.
-Mặc dù cung cấp thông tin về \emph{vị trí} (\emph{where}), nhiều nghiên cứu kiểm định lý thuyết và đánh giá người dùng đã chỉ ra rằng bản đồ nổi bật thiếu khả năng diễn giải \emph{nội dung ngữ nghĩa} (\emph{what}), dễ bị nhiễu loạn và chưa đủ tin cậy để hỗ trợ con người dự đoán hành vi của mô hình.
-\todo{Bổ sung các trích dẫn đã kiểm chứng về kiểm tra tính hợp lệ (sanity checks) và nghiên cứu người dùng đối với bản đồ nổi bật theo hướng dẫn Chương 1.}
+\subsection{Độ tin cậy phụ thuộc vào phương pháp}
+\label{sec:saliency_reliability}
 
-\section{Phát biểu bài toán hai giai đoạn về giải thích mức khái niệm}
+Một số bản đồ nổi bật gần như không phụ thuộc vào những gì mô hình đã học.
+Trong phép thử của \textcite{adebayo2018sanity}, trọng số của mô hình được thay dần bằng giá trị ngẫu nhiên.
+Bản đồ đạo hàm và Grad-CAM thay đổi theo như mong đợi, còn Guided Backpropagation và Guided Grad-CAM hầu như không đổi khi các tầng cao bị ngẫu nhiên hóa.
+Kết quả này không có nghĩa mọi bản đồ nổi bật đều sai.
+Bản thân phép thử cũng bị tranh luận: \textcite{binder2023shortcomings} lập luận rằng nó chưa đủ để xếp hạng các phương pháp.
+
+Bản đồ nổi bật còn nhạy với nhiễu nhỏ ở đầu vào.
+\textcite{ghorbani2019interpretation} thêm nhiễu dấu ngẫu nhiên với biên độ $\ell_\infty = 8$ vào \num{512} ảnh ImageNet mà nhãn dự đoán không đổi; trung bình, dưới \qty{30}{\percent} trong số \num{1000} điểm ảnh nổi bật nhất được giữ lại.
+\textcite{dombrowski2019explanations} cho thấy bản đồ có thể bị điều khiển tùy ý bằng những thay đổi khó nhận ra bằng mắt, trong khi đầu ra của mạng gần như giữ nguyên.
+
+\subsection{Lợi ích không đồng đều đối với người dùng}
+\label{sec:saliency_human_utility}
+
+Các nghiên cứu với người dùng cho kết quả phụ thuộc vào nhiệm vụ.
+\textcite{colin2022cannot} đo mức hữu ích bằng tỷ số giữa độ chính xác của người tham gia khi có giải thích và khi không có giải thích, nên giá trị \num{1.0} nghĩa là không có lợi ích.
+Grad-CAM đạt \num{1.34} khi người tham gia cần phát hiện mô hình phân biệt chó husky và sói nhờ nền ảnh.
+Trên cặp lớp cáo mà mô hình thường nhầm lẫn, không phương pháp nào tốt hơn mốc so sánh một cách có ý nghĩa thống kê.
+
+Bản đồ nổi bật cũng có thể tạo ra niềm tin sai chỗ.
+Trong nghiên cứu HIVE, người tham gia chấp nhận \qty{67.2}{\percent} số dự đoán sai trên bộ dữ liệu chim CUB khi được xem bản đồ Grad-CAM~\cite{kim2022hive}.
+\textcite{shen2020useful} ghi nhận độ chính xác khi đoán nhãn sai của mô hình giảm từ \num{0.73} xuống \num{0.63} khi có thêm bản đồ.
+Ngược lại, \textcite{alqaraawi2020evaluating} quan sát một cải thiện nhỏ, từ \qty{55.1}{\percent} lên \qty{60.7}{\percent}, khi người tham gia dự đoán đầu ra của mạng.
+
+\subsection{Cho biết vị trí nhưng không cho biết nội dung}
+\label{sec:where_vs_what}
+
+Hạn chế thứ ba nằm ở chính dạng đầu ra.
+Bản đồ nổi bật chỉ ra mô hình nhìn vào \emph{đâu} (\emph{where}), nhưng không nói mô hình thấy \emph{gì} (\emph{what}) ở vùng đó~\cite{rudin2019stop,fel2023holistic}.
+Một vùng sáng trên đầu con chó có thể ứng với hình dạng tai, màu lông hoặc kết cấu, và ba cách hiểu này dẫn tới ba kết luận khác nhau về mô hình.
+Trong một thí nghiệm có kiểm soát với \num{50} người tham gia, bản đồ nổi bật chỉ truyền đạt đúng khái niệm quan trọng hơn trong \qty{52}{\percent} trường hợp, so với mức ngẫu nhiên \qty{50}{\percent}~\cite{kim2018interpretability}.
+
+Ngoài ra, mỗi bản đồ chỉ nói về một ảnh.
+Để kết luận về cả lớp, người dùng phải tự xem và tổng hợp nhiều bản đồ, và có thể bỏ sót những chiến lược hiếm gặp.
+\textcite{lapuschkin2019unmasking} chỉ tìm ra lỗi dựa vào phần đệm của ảnh máy bay sau khi phân cụm các bản đồ trên toàn bộ dữ liệu, trong khi việc xem từng bản đồ đã không phát hiện được.
+
+\section{Giải thích ở mức khái niệm}
+\label{sec:concept_level_explanation}
+
+Giải thích dựa trên khái niệm (\emph{concept-based explainability}) thay đơn vị giải thích từ điểm ảnh sang khái niệm, tức một thuộc tính mà con người có thể nhận ra và gọi tên, chẳng hạn \enquote{sọc vằn} hay \enquote{nền tuyết}.
+Hiện chưa có định nghĩa thống nhất về khái niệm: tổng quan của \textcite{poeta2026conceptbased} ghi nhận ít nhất bốn cách hiểu, gồm thuộc tính do con người định nghĩa, cụm mẫu tương tự tìm được không giám sát, nguyên mẫu và mô tả bằng văn bản.
+Báo cáo này theo cách hiểu thứ hai ở dạng tổng quát hơn: một khái niệm là một hướng trong không gian kích hoạt, được trích xuất tự động và minh họa bằng các mẫu kích hoạt mạnh nhất theo hướng đó.
+\Cref{tab:input_vs_concept} đối chiếu hai mức giải thích.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Đối chiếu giải thích mức đầu vào và mức khái niệm}
+  \label{tab:input_vs_concept}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Khía cạnh} & \textbf{Mức đầu vào} & \textbf{Mức khái niệm} \\
+    \midrule
+    Đơn vị giải thích & Điểm ảnh hoặc vùng ảnh & Hướng trong không gian kích hoạt \\
+    \addlinespace
+    Câu hỏi trả lời được & Mô hình nhìn vào đâu? & Mô hình nhìn thấy gì, ở đâu và dùng nó ra sao? \\
+    \addlinespace
+    Phạm vi & Từng ảnh & Từng ảnh và cả lớp \\
+    \addlinespace
+    Nguồn sai lệch chính & Phương pháp gán đóng góp & Phương pháp gán đóng góp, từ điển khái niệm và cách gọi tên khái niệm \\
+    \addlinespace
+    Cách đánh giá & Độ trung thực với mô hình & Độ trung thực, chất lượng từ điển và khả năng hiểu của con người \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Bằng chứng ban đầu ủng hộ hướng tiếp cận này nhưng chưa trọn vẹn.
+Với cùng thước đo hữu ích như trên, CRAFT đạt \num{1.53} ở bài toán husky và sói, cao hơn \num{1.34} của bản đồ tốt nhất; trên bài toán phân loại lá cây, chênh lệch chỉ còn \num{1.15} so với \num{1.13}~\cite{fel2023craft}.
+Trên cặp lớp cáo, CRAFT đạt \num{0.87}, tức cũng không giúp ích cho người dùng.
+Như \cref{tab:input_vs_concept} cho thấy, mức khái niệm trả lời được nhiều câu hỏi hơn nhưng cũng có thêm nguồn sai lệch, nên cần được hình thức hóa và đánh giá chặt chẽ hơn.
+
+\section{Phát biểu bài toán hai giai đoạn}
 \label{sec:problem_statement}
 
-Để khắc phục khoảng trống giữa đặc trưng mức thấp và tư duy ngữ nghĩa của con người, hướng tiếp cận giải thích dựa trên khái niệm (\emph{concept-based explainability}) tìm cách khám phá các khái niệm bậc cao ẩn trong không gian kích hoạt trung gian của mô hình.
-Dù các phương pháp cụ thể có cách cài đặt khác nhau, bài toán tổng quát đều quy về hai giai đoạn liên kết chặt chẽ:
+Các phương pháp giải thích dựa trên khái niệm có cách cài đặt khác nhau, nhưng đều quy về hai giai đoạn liên kết với nhau:
 \begin{enumerate}
-  \item \textbf{Trích xuất khái niệm tự động (\emph{automatic concept extraction}):} Biểu diễn ma trận kích hoạt trung gian dưới dạng tập hợp các vector khái niệm cơ sở có cấu trúc rõ ràng, đảm bảo độ tái tạo, độ thưa và tính ổn định.
-  \item \textbf{Ước lượng độ quan trọng khái niệm (\emph{concept importance estimation}):} Định lượng mức độ đóng góp thực sự của từng khái niệm đối với đầu ra dự đoán ở cả mức toàn cục (theo lớp) và mức cục bộ (theo từng mẫu đơn lẻ).
+  \item \textbf{Trích xuất khái niệm tự động (\emph{automatic concept extraction}):} Từ kích hoạt của một tầng trung gian, tìm một tập vector khái niệm sao cho mỗi kích hoạt được biểu diễn bằng tổ hợp của ít khái niệm, với sai số nhỏ và kết quả lặp lại được.
+  \item \textbf{Ước lượng độ quan trọng khái niệm (\emph{concept importance estimation}):} Đo mức đóng góp của từng khái niệm vào đầu ra của mô hình, cho từng mẫu và cho cả lớp.
 \end{enumerate}
 
-Trong thời gian dài, tiến bộ của lĩnh vực này chủ yếu dựa trên trực giác thiết kế mà thiếu khung hình thức thống nhất, gây khó khăn cho việc định nghĩa các tiêu chí đánh giá khách quan và chứng minh tính tối ưu.
-Giai đoạn từ năm 2023 đánh dấu bước chuyển quan trọng khi bài toán được chuẩn hóa trên nền tảng học từ điển (\emph{dictionary learning}) và lý thuyết gán đóng góp trong không gian khái niệm, mở đường cho làn sóng nghiên cứu mở rộng sang kiến trúc quy mô lớn và đa phương thức.
+Hai giai đoạn trả lời hai câu hỏi khác nhau.
+Giai đoạn thứ nhất cho biết biểu diễn của mô hình chứa gì, còn giai đoạn thứ hai cho biết mô hình dùng gì để dự đoán.
+Một khái niệm có thể xuất hiện rõ trong biểu diễn mà không ảnh hưởng tới quyết định, nên không thể bỏ qua giai đoạn thứ hai.
 
-\section{Mục tiêu và cấu trúc báo cáo}
+Trước năm 2023, hai giai đoạn thường được thiết kế riêng cho từng phương pháp.
+\textcite{fel2023holistic} nhận xét rằng tiến bộ khi đó chủ yếu dựa trên trực giác thay vì nền tảng lý thuyết, và đề xuất một khung chung: giai đoạn thứ nhất là bài toán học từ điển (\emph{dictionary learning}), giai đoạn thứ hai là bài toán gán đóng góp trong không gian khái niệm.
+Báo cáo dùng khung này làm trục chính để đối chiếu các phương pháp trước và sau thời điểm đó.
+
+\section{Câu hỏi nghiên cứu và cấu trúc báo cáo}
 \label{sec:report_organization}
 
-Báo cáo hướng tới mục tiêu hệ thống hóa đầy đủ nền tảng lý thuyết, tiêu chuẩn đánh giá thực nghiệm, diễn tiến nghiên cứu từ năm 2023 đến nay và các thách thức mở nhằm tạo cơ sở chung cho nhóm nghiên cứu.
-Cấu trúc các chương tiếp theo được tổ chức như sau:
+Báo cáo tổng hợp và phân tích tài liệu nhằm trả lời bốn câu hỏi:
+\begin{enumerate}
+  \item Các phương pháp trích xuất khái niệm khác nhau ở đâu, và có thể mô tả chúng trong cùng một khung toán học hay không?
+  \item Khi nào điểm độ quan trọng khái niệm đáng tin cậy?
+  \item Bằng chứng thực nghiệm đã công bố ủng hộ lựa chọn nào cho mỗi giai đoạn?
+  \item Các phát triển từ năm 2023 đã giải quyết được gì, và những thách thức nào còn lại?
+\end{enumerate}
+
+Đóng góp của báo cáo gồm ba phần.
+Thứ nhất, báo cáo đối chiếu các phương pháp trước và sau năm 2023 trong cùng một hệ ký hiệu và chỉ ra hệ quả toán học của từng ràng buộc.
+Thứ hai, báo cáo phát biểu lại điều kiện tối ưu của các toán tử gán đóng góp tại tầng kề cuối, kèm chứng minh đầy đủ, ví dụ số và một chặn sai lệch cho trường hợp phi tuyến trơn.
+Thứ ba, báo cáo tập hợp số liệu đã công bố cùng các bằng chứng phản biện, từ đó đề xuất năm yêu cầu cho quy trình đánh giá và một lộ trình nghiên cứu.
+
+Các chương tiếp theo được tổ chức như sau:
 \begin{itemize}
-  \item \Cref{sec:background} tổng quan lịch sử hình thành và phân loại các nhánh phương pháp giải thích dựa trên khái niệm trước bước ngoặt chuẩn hóa.
-  \item \Cref{sec:basic_knowledge} trình bày kiến thức nền tảng về phân rã không gian biểu diễn ẩn, các họ ràng buộc học từ điển và bộ tiêu chí đánh giá chất lượng trích xuất khái niệm.
-  \item \Cref{sec:concept_importance} hình thức hóa ước lượng độ quan trọng dưới góc nhìn gán đóng góp trong không gian khái niệm, các thước đo độ trung thực và điều kiện tối ưu lý thuyết.
-  \item \Cref{sec:benchmark_solution} xây dựng giải pháp chuẩn cho quy trình đánh giá thực nghiệm, phân tích chiến lược quyết định từ cục bộ đến toàn cục và kiểm định lỗi mô hình.
-  \item \Cref{sec:research_dev_and_challenges} khảo sát có hệ thống các phát triển nghiên cứu từ năm 2023 đến nay và phân tích các thách thức mở cốt lõi.
-  \item \Cref{sec:conclusion} tổng kết các nhận định chính và đề xuất lộ trình nghiên cứu tiếp theo.
+  \item \Cref{sec:background} tổng quan và phân loại các phương pháp giải thích dựa trên khái niệm trước khung thống nhất năm 2023.
+  \item \Cref{sec:basic_knowledge} trình bày nền tảng toán học của trích xuất khái niệm và các tiêu chí đánh giá, trả lời câu hỏi thứ nhất.
+  \item \Cref{sec:concept_importance} phân tích các toán tử gán đóng góp, thước đo độ trung thực và điều kiện tối ưu, trả lời câu hỏi thứ hai.
+  \item \Cref{sec:benchmark_solution} tổng hợp số liệu thực nghiệm và đề xuất quy trình đánh giá chuẩn, trả lời câu hỏi thứ ba.
+  \item \Cref{sec:research_dev_and_challenges} khảo sát các phát triển từ năm 2023 và các thách thức mở, trả lời câu hỏi thứ tư.
+  \item \Cref{sec:conclusion} tổng kết, nêu khuyến nghị thực hành và đề xuất lộ trình nghiên cứu.
 \end{itemize}
