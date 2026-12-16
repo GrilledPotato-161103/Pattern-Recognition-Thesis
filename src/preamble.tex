@@ -54,7 +54,9 @@
 \sisetup{
   detect-all,
   per-mode=symbol,
-  group-separator={,},
+  group-separator={.},
+  group-digits=integer,
+  uncertainty-mode=separate,
   group-minimum-digits=4,
   table-number-alignment=center
 }
@@ -150,6 +152,7 @@
 ]{biblatex}
 \DeclareLanguageMapping{vietnamese}{english}
 \addbibresource{src/bibliography/references.bib}
+\AtBeginBibliography{\emergencystretch=3em}
 
 % Hyperlinks & smart cross-references (hyperref then cleveref)
 \usepackage[
