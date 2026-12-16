@@ -1,5 +1,6 @@
 \chapter*{Danh mục ký hiệu và chữ viết tắt}
 \addcontentsline{toc}{chapter}{Danh mục ký hiệu và chữ viết tắt}
+\markboth{Danh mục ký hiệu và chữ viết tắt}{}
 
 \section*{Ký hiệu toán học}
 \noindent
@@ -13,14 +14,21 @@
   $\mat{A} = h(\mat{X}) \in \R^{n \times p}$ & Ma trận kích hoạt trung gian chiều $p$ của tập mẫu \\
   $\mat{V} \in \R^{p \times k}$ & Ma trận từ điển gồm $k$ vector khái niệm cơ sở \\
   $\mat{U} \in \R^{n \times k}$ & Ma trận hệ số biểu diễn trong không gian khái niệm \\
+  $\hat{\vect{a}}_i = \vect{u}_i\mat{V}\T$ & Kích hoạt tái tạo của mẫu thứ $i$ \\
   $\set{K}, \mat{U}_{:m}, \mat{V}_{:m}$ & Tập kích thước của các từ điển lồng nhau và các ma trận gồm $m$ cột đầu của $\mat{U}$, $\mat{V}$ \\
   $\vect{u} \in \R^{k}$ & Vector hệ số khái niệm của một mẫu đơn lẻ \\
+  $\vect{u}_{S}, \vect{u}_{\setminus S}$ & Vector $\vect{u}$ khi chỉ giữ, hoặc khi loại bỏ, các khái niệm thuộc tập $S$ \\
+  $\vect{u}', \vect{m}$ & Điểm cơ sở và mặt nạ ngẫu nhiên trên các khái niệm \\
+  $g_{\mat{V}}(\vect{u}) = g(\vect{u}\mat{V}\T)$ & Điểm dự đoán của lớp quan tâm, xem như hàm của hệ số khái niệm \\
   $\vect{\varphi}(\vect{u}) \in \R^{k}$ & Vector điểm độ quan trọng khái niệm cục bộ \\
+  $w_i = u_i \vect{v}_i\T \mat{W}$ & Đóng góp của khái niệm $i$ vào logit tại tầng kề cuối \\
+  $\mathrm{S}^{\mathrm{tot}}_i$ & Chỉ số Sobol toàn phần của khái niệm $i$ \\
+  $\mu\mathrm{F}_m$ & Tương quan nhiễu động trên các tập gồm $m$ khái niệm \\
   $\set{D}_c, \set{D}_{c,j}$ & Tập mẫu của lớp $c$ và tập con gồm các mẫu có khái niệm $j$ chi phối mạnh nhất \\
   $P_c(j), R_c(j)$ & Độ phổ biến và độ tin cậy của khái niệm $j$ đối với lớp $c$ \\
   $\mat{W}, b$ & Ma trận trọng số và độ lệch ở tầng phân lớp tuyến tính cuối \\
   $\set{W}_1(\mu_a, \mu_u)$ & Khoảng cách 1-Wasserstein giữa phân phối kích hoạt gốc và phân phối tái tạo \\
-  $L_g$ & Hằng số Lipschitz của phần dự đoán $g$ \\
+  $L_g, \beta$ & Hằng số Lipschitz của phần dự đoán $g$ và của đạo hàm $\nabla g_{\mat{V}}$ \\
   $\norm[F]{\cdot}, \norm[2]{\cdot}, \norm[0]{\cdot}$ & Chuẩn Frobenius, chuẩn Euclid ($\ell_2$) và số phần tử khác không ($\ell_0$) \\
   \bottomrule
 \end{tabularx}\par
@@ -34,9 +42,11 @@
   ANN & Mạng nơ-ron nhân tạo (\emph{Artificial Neural Network}) \\
   AUC & Diện tích dưới đường cong (\emph{Area Under the Curve}) \\
   CAV & Vector kích hoạt khái niệm (\emph{Concept Activation Vector}) \\
+  CBM & Mô hình cổ chai khái niệm (\emph{Concept Bottleneck Model}) \\
   CLIP & Tiền huấn luyện tương phản ảnh--văn bản (\emph{Contrastive Language--Image Pre-training}) \\
   CNN & Mạng nơ-ron tích chập (\emph{Convolutional Neural Network}) \\
   FID & Khoảng cách phân phối đặc trưng (\emph{Fréchet / Distributional Distance}) \\
+  HSIC & Tiêu chí độc lập Hilbert--Schmidt (\emph{Hilbert--Schmidt Independence Criterion}) \\
   LLM & Mô hình ngôn ngữ lớn (\emph{Large Language Model}) \\
   LRP & Lan truyền độ liên quan theo tầng (\emph{Layer-wise Relevance Propagation}) \\
   mAP & Trung bình độ chính xác trung bình (\emph{mean Average Precision}) \\
@@ -47,6 +57,7 @@
   OOD & Ngoài phân phối (\emph{Out-of-Distribution}) \\
   PCA & Phân tích thành phần chính (\emph{Principal Component Analysis}) \\
   PR & Nhận dạng mẫu (\emph{Pattern Recognition}) \\
+  RISE & Lấy mẫu đầu vào ngẫu nhiên để giải thích (\emph{Randomized Input Sampling for Explanation}) \\
   SAE & Bộ tự mã hóa thưa (\emph{Sparse Autoencoder}) \\
   SD & Độ lệch chuẩn (\emph{Standard Deviation}) \\
   SpRAy & Phân tích độ liên quan theo phổ (\emph{Spectral Relevance Analysis}) \\
