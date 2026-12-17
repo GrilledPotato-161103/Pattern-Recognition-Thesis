@@ -1,24 +1,21 @@
-\chapter{Chi tiết toán học, chứng minh và quy trình khảo sát}
+\chapter{Chi tiết toán học, chứng minh và bản đồ tổng quan khảo sát}
 \label{app:supplementary}
-
-Phụ lục này lưu trữ các công thức toán học đầy đủ, chứng minh các kết quả lý thuyết và mô tả quy trình khảo sát tài liệu.
 
 \section{Dạng đóng và bộ ước lượng của các toán tử gán đóng góp}
 \label{app:formulas}
 
-Mục này dẫn xuất các dạng đóng ở \cref{tab:closed_forms} và ghi lại các bộ ước lượng dùng khi nhánh suy luận không tuyến tính.
-Giả sử $g_{\mat{V}}(\vect{u}) = b + \sum_j w_j$ với $w_j = u_j \vect{v}_j\T\mat{W}$ và điểm cơ sở bằng không.
+Giả sử $g_{\mat{V}}(\vect{u}) = b + \sum_j w_j$ với $w_j = u_j \vect{v}_j\T\mat{W}$ và điểm cơ sở bằng không, các dạng đóng ở \cref{tab:closed_forms} được dẫn xuất trực tiếp như sau.
 
 \subsection*{Dạng đóng tại tầng kề cuối}
 
 \begin{itemize}
-  \item \textbf{Đạo hàm và SmoothGrad:} $\partial_i g_{\mat{V}}(\vect{u}) = \vect{v}_i\T\mat{W}$ không phụ thuộc $\vect{u}$, nên trung bình của nó dưới nhiễu bất kỳ cũng bằng $\vect{v}_i\T\mat{W}$.
-  \item \textbf{Đạo hàm nhân đầu vào:} $u_i\, \partial_i g_{\mat{V}}(\vect{u}) = u_i \vect{v}_i\T\mat{W} = w_i$.
-  \item \textbf{Tích phân đạo hàm:} Hàm dưới dấu tích phân là hằng số theo $\alpha$, nên $u_i \int_0^1 \vect{v}_i\T\mat{W}\,\mathrm{d}\alpha = w_i$.
+  \item \textbf{Gradient và SmoothGrad:} $\partial_i g_{\mat{V}}(\vect{u}) = \vect{v}_i\T\mat{W}$ không phụ thuộc $\vect{u}$, nên trung bình của nó dưới nhiễu bất kỳ cũng bằng $\vect{v}_i\T\mat{W}$.
+  \item \textbf{Gradient $\times$ Input:} $u_i\, \partial_i g_{\mat{V}}(\vect{u}) = u_i \vect{v}_i\T\mat{W} = w_i$.
+  \item \textbf{Integrated Gradients:} Hàm dưới dấu tích phân là hằng số theo $\alpha$, nên $u_i \int_0^1 \vect{v}_i\T\mat{W}\,\mathrm{d}\alpha = w_i$.
     Kết quả này phù hợp với \cref{eq:path_integral}, vì $\sum_i w_i = g_{\mat{V}}(\vect{u}) - g_{\mat{V}}(\vect{0})$.
     Phụ lục trong phiên bản arXiv của \textcite{fel2023holistic} ghi thêm hệ số $\frac{1}{2}$; hệ số này không ảnh hưởng tới thứ hạng nhưng vi phạm tính đầy đủ.
-  \item \textbf{Che khuất và Shapley:} Với mọi tập $S$ không chứa $i$, $g_{\mat{V}}(\vect{u}_{S \cup \{i\}}) - g_{\mat{V}}(\vect{u}_{S}) = w_i$.
-    Che khuất là trường hợp $S$ gồm mọi khái niệm còn lại, còn Shapley là trung bình có trọng số với tổng trọng số bằng một, nên cả hai bằng $w_i$.
+  \item \textbf{Occlusion và Shapley:} Với mọi tập $S$ không chứa $i$, $g_{\mat{V}}(\vect{u}_{S \cup \{i\}}) - g_{\mat{V}}(\vect{u}_{S}) = w_i$.
+    Occlusion là trường hợp $S$ gồm mọi khái niệm còn lại, còn Shapley là trung bình có trọng số với tổng trọng số bằng một, nên cả hai bằng $w_i$.
   \item \textbf{RISE:} Với các $m_j$ nhị phân độc lập và $\Prob(m_j = 1) = q$, ta có $\E[g_{\mat{V}}(\vect{u} \odot \vect{m}) \mid m_i = 1] = b + w_i + q \sum_{j \ne i} w_j = b + q \sum_j w_j + (1 - q) w_i$.
   \item \textbf{Sobol toàn phần:} Với các $m_j$ độc lập cùng phương sai $\sigma_m^{2} > 0$, hàm $b + \sum_j w_j m_j$ không có tương tác, nên $\E[\Var(Y \mid \vect{m}_{\sim i})] = \sigma_m^{2} w_i^{2}$ và $\mathrm{S}^{\mathrm{tot}}_i = w_i^{2} / \sum_j w_j^{2}$.
 \end{itemize}
@@ -52,6 +49,10 @@ Bộ ước lượng có dạng~\cite{gretton2005measuring,novello2022making}
 
 \subsection*{Chứng minh \cref{prop:near_orthogonal}}
 
+\begin{restated}{Mệnh đề~\ref{prop:near_orthogonal} (Số hướng gần trực giao)}
+  Với mọi $0 < \varepsilon < 1$ và mọi số nguyên $N \le \exp(\varepsilon^{2} p / 4)$, tồn tại $N$ vector đơn vị trong $\R^{p}$ sao cho $\abs{\inner{\vect{v}_i}{\vect{v}_j}} \le \varepsilon$ với mọi $i \ne j$.
+\end{restated}
+
 \begin{proof}
   Lấy $N$ vector độc lập, mỗi tọa độ nhận giá trị $\pm 1/\sqrt{p}$ với xác suất bằng nhau, nên mọi vector đều có chuẩn bằng một.
   Với $i \ne j$, $\inner{\vect{v}_i}{\vect{v}_j}$ là tổng của $p$ biến độc lập, trung bình không, nhận giá trị $\pm 1/p$.
@@ -61,6 +62,16 @@ Bộ ước lượng có dạng~\cite{gretton2005measuring,novello2022making}
 \end{proof}
 
 \subsection*{Chứng minh \cref{prop:wasserstein_bound}}
+
+\begin{restated}{Mệnh đề~\ref{prop:wasserstein_bound} (Sai số tái tạo, khoảng cách phân phối và đầu ra)}
+  Nếu nhánh suy luận vô hướng $g$ liên tục Lipschitz với hằng số $L_g$ theo chuẩn $\ell_2$ thì
+  \begin{equation*}
+    \abs{\frac{1}{n}\sum_{i=1}^{n} g(\vect{a}_i) - \frac{1}{n}\sum_{i=1}^{n} g(\hat{\vect{a}}_i)}
+    \;\le\; L_g\, \set{W}_1(\mu_a, \mu_u)
+    \;\le\; \frac{L_g}{n} \sum_{i=1}^{n} \norm[2]{\vect{a}_i - \hat{\vect{a}}_i}.
+  \end{equation*}
+  Dấu bằng ở bất đẳng thức thứ hai xảy ra khi mỗi $\hat{\vect{a}}_i$ là điểm gần $\vect{a}_i$ nhất trong một tập cố định chứa mọi điểm tái tạo.
+\end{restated}
 
 \begin{proof}
   Với mọi phân phối đồng thời $\gamma \in \Pi(\mu_a, \mu_u)$, tính Lipschitz của $g$ cho
@@ -76,6 +87,16 @@ Bộ ước lượng có dạng~\cite{gretton2005measuring,novello2022making}
 \end{proof}
 
 \subsection*{Chứng minh \cref{thm:linear_optimality}}
+
+\begin{restated}{Định lý~\ref{thm:linear_optimality} (Tính tối ưu tại tầng kề cuối)}
+  Giả sử $g_{\mat{V}}$ có dạng \cref{eq:additive_head} và điểm cơ sở bằng không.
+  \begin{enumerate}
+    \item[(i)] Nếu $\vect{\varphi}$ bảo toàn thứ tự đóng góp theo nghĩa $w_i > w_j \Rightarrow \varphi_i(\vect{u}) > \varphi_j(\vect{u})$ với mọi $i, j$, thì thứ tự theo $\vect{\varphi}$ đạt C-Insertion lớn nhất và C-Deletion nhỏ nhất trong mọi thứ tự khái niệm.
+    \item[(ii)] Nếu cả $\vect{\varphi}(\vect{u})$ và $\vect{w}$ đều có ít nhất hai tọa độ khác nhau, thì với mọi $1 \le m \le k - 1$, $\mu\mathrm{F}_m(\vect{\varphi})$ bằng hệ số tương quan Pearson giữa hai vector $\vect{\varphi}(\vect{u})$ và $\vect{w}$.
+    Do đó $\mu\mathrm{F}_m(\vect{\varphi}) = 1$ khi và chỉ khi $\varphi_i(\vect{u}) = \alpha w_i + \beta_0$ với $\alpha > 0$ và $\beta_0$ không phụ thuộc $i$.
+  \end{enumerate}
+  Gradient $\times$ Input, Integrated Gradients, Occlusion, Shapley và RISE thỏa mãn cả hai điều kiện.
+\end{restated}
 
 \begin{proof}
   \emph{Phần (i).}
@@ -100,10 +121,23 @@ Bộ ước lượng có dạng~\cite{gretton2005measuring,novello2022making}
   Theo điều kiện dấu bằng của bất đẳng thức Cauchy--Schwarz, hệ số này bằng một khi và chỉ khi $\vect{\varphi} - \bar{\varphi}\vect{1} = \alpha(\vect{w} - \bar{w}\vect{1})$ với $\alpha > 0$, tức $\varphi_i = \alpha w_i + \beta_0$.
 
   \emph{Các toán tử cụ thể.}
-  Theo \cref{app:formulas}, đạo hàm nhân đầu vào, tích phân đạo hàm, che khuất và Shapley ứng với $\alpha = 1$, $\beta_0 = 0$, còn RISE ứng với $\alpha = 1 - q$ và $\beta_0 = b + q \sum_j w_j$, trong đó $0 < q < 1$.
+  Theo \cref{app:formulas}, Gradient $\times$ Input, Integrated Gradients, Occlusion và Shapley ứng với $\alpha = 1$, $\beta_0 = 0$, còn RISE ứng với $\alpha = 1 - q$ và $\beta_0 = b + q \sum_j w_j$, trong đó $0 < q < 1$.
 \end{proof}
 
 \subsection*{Chứng minh \cref{prop:smooth_bound}}
+
+\begin{restated}{Mệnh đề~\ref{prop:smooth_bound} (Cận sai lệch khi nhánh suy luận trơn)}
+  Giả sử $g_{\mat{V}}$ có đạo hàm liên tục Lipschitz với hằng số $\beta$ trên hình hộp chứa mọi vector $\vect{u}_{\setminus S}$, và điểm cơ sở bằng không.
+  Ký hiệu $\varphi^{\mathrm{GI}}_i = u_i\, \partial_i g_{\mat{V}}(\vect{u})$, còn $\varphi^{\mathrm{OC}}_i$ và $\varphi^{\mathrm{IG}}_i$ là điểm theo Occlusion và Integrated Gradients.
+  Khi đó:
+  \begin{enumerate}
+    \item[(a)] $\abs{\varphi^{\mathrm{OC}}_i - \varphi^{\mathrm{GI}}_i} \le \frac{\beta}{2} u_i^{2}$ và $\abs{\varphi^{\mathrm{IG}}_i - \varphi^{\mathrm{GI}}_i} \le \frac{\beta}{2} \abs{u_i}\, \norm[2]{\vect{u}}$ với mọi $i$.
+    \item[(b)] Nếu $S_r$ gồm $r$ khái niệm có $\varphi^{\mathrm{GI}}_i$ lớn nhất thì
+    \begin{equation*}
+      g_{\mat{V}}\bigl(\vect{u}_{\setminus S_r}\bigr) - \min_{\abs{S} = r} g_{\mat{V}}\bigl(\vect{u}_{\setminus S}\bigr) \;\le\; \beta \norm[2]{\vect{u}}^{2}.
+    \end{equation*}
+  \end{enumerate}
+\end{restated}
 
 \begin{proof}
   Viết $G = g_{\mat{V}}$.
@@ -115,7 +149,7 @@ Bộ ước lượng có dạng~\cite{gretton2005measuring,novello2022making}
     \abs{R_S} \le \frac{\beta}{2} \norm[2]{\vect{u}_{S}}^{2}.
   \end{equation}
   Chọn $S = \{i\}$ cho bất đẳng thức thứ nhất của (a).
-  Với tích phân đạo hàm,
+  Với Integrated Gradients,
   \begin{equation*}
     \abs{\varphi^{\mathrm{IG}}_i - \varphi^{\mathrm{GI}}_i}
     \le \abs{u_i} \int_0^1 \abs{\partial_i G(\alpha \vect{u}) - \partial_i G(\vect{u})}\,\mathrm{d}\alpha
@@ -134,26 +168,117 @@ Bộ ước lượng có dạng~\cite{gretton2005measuring,novello2022making}
   \end{equation*}
 \end{proof}
 
-\section{Quy trình khảo sát tài liệu}
-\label{app:survey_reproducibility}
+\section{Bản đồ tư duy hệ thống hóa chủ đề và tài liệu khảo sát}
+\label{app:survey_mindmap}
 
-Báo cáo là một tổng quan tường thuật (\emph{narrative review}), không phải tổng quan hệ thống theo chuẩn PRISMA\@.
-Tài liệu được chọn theo mức độ liên quan tới bốn câu hỏi ở \cref{sec:report_organization}, do đó báo cáo không có số liệu về số bài bị loại ở từng bước sàng lọc.
+\Cref{fig:survey_mindmap} hệ thống hóa toàn bộ cấu trúc năm trụ cột nội dung của khảo sát từ \cref{sec:introduction} đến \cref{sec:research_dev_and_challenges}, liên kết trực tiếp từng trục chủ đề với các công trình tiêu biểu đã được phân tích trong báo cáo.
 
-Việc tìm kiếm và chọn lọc gồm bốn bước:
-\begin{enumerate}
-  \item Tìm theo từ khóa trên arXiv, OpenAlex và trang kỷ yếu của các hội nghị, gồm NeurIPS, ICML, ICLR, CVPR và ECCV\@.
-    Năm từ khóa chính được dùng là \enquote{concept extraction}, \enquote{concept discovery}, \enquote{concept-based explanation}, \enquote{concept activation vector} và \enquote{sparse autoencoder}.
-  \item Lần theo tài liệu được trích dẫn trong các công trình tìm thấy, để bổ sung công trình nền tảng và công trình phản biện.
-  \item Ưu tiên công trình có số liệu hoặc chứng minh liên quan trực tiếp tới trích xuất khái niệm, độ quan trọng khái niệm hoặc cách đánh giá chúng.
-    Bằng chứng trái chiều được giữ lại khi có.
-  \item Đối chiếu số liệu với bảng hoặc văn bản của công trình gốc, và kiểm tra thông tin xuất bản qua mã DOI hoặc arXiv.
-\end{enumerate}
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+    rootbox/.style={
+      rectangle, rounded corners=4pt, draw=PrimaryNavy, fill=PrimaryNavy,
+      text=white, thick, text width=20mm, inner xsep=4pt, inner ysep=6pt,
+      align=center, font=\footnotesize\bfseries
+    },
+    pillar/.style={
+      rectangle, rounded corners=3pt, thick, text width=30mm,
+      inner xsep=4pt, inner ysep=4pt, align=center, font=\scriptsize\bfseries
+    },
+    leaf/.style={
+      rectangle, rounded corners=2.5pt, draw=BorderGray, fill=LightSurface,
+      line width=0.5pt, text width=83mm, inner xsep=4pt, inner ysep=3pt,
+      align=left, font=\scriptsize
+    },
+    branch/.style={thick, draw=PrimaryNavy},
+    subbranch/.style={line width=0.7pt}
+  ]
+    % Column 3: Leaf nodes stacked vertically with automatic spacing
+    \node[leaf] (l1a) {\textbf{Kiểm định \& shortcut:} giới hạn độ chính xác i.i.d., bài toán y khoa, EU AI Act~\cite{geirhos2020shortcut,zech2018variable,degrave2021ai,eu2024aiact}};
+    \node[leaf, below=1.6mm of l1a] (l1b) {\textbf{Giới hạn saliency map:} độ nhạy nhiễu, tính hữu ích với con người, \enquote{where} vs.\ \enquote{what}~\cite{adebayo2018sanity,colin2022cannot,kim2022hive,lapuschkin2019unmasking}};
 
-Số liệu xu hướng ở \cref{fig:publication_trend} được lấy từ OpenAlex ngày 16/12/2026 bằng truy vấn trên tiêu đề và tóm tắt.
-Chuỗi thứ nhất đếm công trình chứa \enquote{sparse autoencoder} cùng một trong các từ \enquote{interpretability}, \enquote{interpretable} hoặc \enquote{monosemantic}.
-Chuỗi thứ hai đếm công trình chứa một trong các cụm từ về khái niệm nêu ở bước một, trừ \enquote{sparse autoencoder}, cùng một trong các cụm từ \enquote{neural network}, \enquote{deep learning} hoặc \enquote{vision model}.
-Số đếm theo từ khóa có thể chứa công trình không liên quan, nên chỉ dùng để thấy xu hướng.
+    \node[leaf, below=3.8mm of l1b] (l2a) {\textbf{Có giám sát:} nơ-ron đơn lẻ $\to$ hướng khái niệm (Network Dissection, Net2Vec, TCAV, CAR)~\cite{bau2017network,fong2018net2vec,kim2018interpretability,crabbe2022concept}};
+    \node[leaf, below=1.6mm of l2a] (l2b) {\textbf{Không giám sát:} phân cụm \& NMF (ACE, ConceptSHAP, ICE, CRAFT, MCD)~\cite{ghorbani2019automatic,yeh2020completeness,zhang2021invertible,fel2023craft,vielhaben2023multidimensional}};
+    \node[leaf, below=1.6mm of l2b] (l2c) {\textbf{Mô hình ante-hoc:} CBM, ProtoPNet, concept leakage \& khoảng cách nhận thức~\cite{koh2020concept,chen2019this,havasi2022addressing,hoffmann2021this}};
 
-Báo cáo không huấn luyện mô hình và không chạy lại thí nghiệm của công trình nào.
-Các phép tính do nhóm tự thực hiện chỉ gồm ví dụ số ở \cref{tab:closed_forms} và các giá trị suy ra trực tiếp từ số liệu đã trích dẫn.
+    \node[leaf, below=3.8mm of l2c] (l3a) {\textbf{Học từ điển $f = g \circ h$:} 4 họ ràng buộc (K-Means, PCA, NMF, SAE)~\cite{fel2023holistic,eckart1936approximation,lee1999learning,olshausen1997sparse}};
+    \node[leaf, below=1.6mm of l3a] (l3b) {\textbf{Superposition \& tính duy nhất:} polysemanticity, điều kiện khôi phục từ điển~\cite{elhage2022toy,donoho2003when,fu2019nonnegative,cui2026limits}};
+    \node[leaf, below=1.6mm of l3b] (l3c) {\textbf{Tiêu chí \& hình học tầng:} 5 thước đo trích xuất, Wasserstein, neural collapse~\cite{fel2023holistic,peyre2019computational,papyan2020prevalence,masarczyk2023tunnel}};
+
+    \node[leaf, below=3.8mm of l3c] (l4a) {\textbf{Toán tử \& lý thuyết:} 3 họ gán đóng góp, tối ưu tầng kề cuối, cận phi tuyến~\cite{sundararajan2017axiomatic,lundberg2017unified,fel2021look,kur2026unifying}};
+    \node[leaf, below=1.6mm of l4a] (l4b) {\textbf{Thước đo \& thực nghiệm:} C-Deletion, C-Insertion, $\mu$Fidelity, SURF, CNN/ViT~\cite{bhatt2020evaluating,fel2023holistic,fel2025archetypal,kumar2026measuring,rocchi2025geometric}};
+    \node[leaf, below=1.6mm of l4b] (l4c) {\textbf{Chiến lược \& kiểm định lỗi:} độ phổ biến--tin cậy, phân cụm UMAP/LRP~\cite{fel2023holistic,dreyer2024understanding,adebayo2022posthoc,delzer2026reproducibility}};
+
+    \node[leaf, below=3.8mm of l4c] (l5a) {\textbf{SAE quá hoàn chỉnh:} Gated, TopK, JumpReLU, Matryoshka, Archetypal SAE~\cite{rajamanoharan2024improving,gao2025scaling,rajamanoharan2024jumping,bussmann2025learning,fel2025archetypal}};
+    \node[leaf, below=1.6mm of l5a] (l5b) {\textbf{ViT \& đa phương thức:} USAE, CLIP-Dissect, SpLiCE, đặt tên khái niệm~\cite{stevens2025interpretable,thasarathan2025universal,oikarinen2023clipdissect,bhalla2024interpreting,zaigrajew2025interpreting}};
+    \node[leaf, below=1.6mm of l5b] (l5c) {\textbf{Can thiệp \& ứng dụng:} VCC, circuits, LEACE, AxBench, y sinh, xe tự hành~\cite{kowal2024visual,marks2025sparse,belrose2023leace,wu2025axbench,dasdelen2025cytosae,kenny2026explainable}};
+    \node[leaf, below=1.6mm of l5c] (l5d) {\textbf{4 thách thức mở:} trung thực--con người, bệnh lý từ điển, tầng phi tuyến, OOD~\cite{ramaswamy2023overlooked,paulo2026sparse,chanin2025absorption,korznikov2026sanity,choi2025adaptive}};
+
+    % Column 2: 5 Pillar nodes centered vertically on their leaf groups
+    \coordinate (m1) at ($(l1a.west)!0.5!(l1b.west)$);
+    \coordinate (m2) at ($(l2a.west)!0.5!(l2c.west)$);
+    \coordinate (m3) at ($(l3a.west)!0.5!(l3c.west)$);
+    \coordinate (m4) at ($(l4a.west)!0.5!(l4c.west)$);
+    \coordinate (m5) at ($(l5a.west)!0.5!(l5d.west)$);
+
+    \node[pillar, draw=PrimaryNavy, fill=NoteBlueBg!45, text=PrimaryNavy, left=5.5mm of m1] (p1) {1. Động lực \&\\Giới hạn mức đầu vào\\(\Cref{sec:introduction})};
+    \node[pillar, draw=AccentSlate, fill=LightSurface, text=PrimaryNavy, left=5.5mm of m2] (p2) {2. Phân loại phương\\pháp tiền 2023\\(\Cref{sec:background})};
+    \node[pillar, draw=NoteBlue, fill=NoteBlueBg!55, text=PrimaryNavy, left=5.5mm of m3] (p3) {3. Trích xuất khái niệm\\\& Học từ điển\\(\Cref{sec:basic_knowledge})};
+    \node[pillar, draw=DraftAmber, fill=DraftAmberBg!65, text=PrimaryNavy, left=5.5mm of m4] (p4) {4. Độ quan trọng \&\\Đánh giá thực nghiệm\\(\Cref{sec:concept_importance,sec:benchmark_solution})};
+    \node[pillar, draw=MutedGray, fill=LightSurface, text=PrimaryNavy, left=5.5mm of m5] (p5) {5. Phát triển sau 2023\\\& Thách thức mở\\(\Cref{sec:research_dev_and_challenges})};
+
+    % Column 1: Root node centered vertically across pillars 1..5
+    \coordinate (rmid) at ($(p1.west)!0.5!(p5.west)$);
+    \node[rootbox, left=5.5mm of rmid] (root) {Giải thích dựa trên khái niệm trong nhận dạng mẫu};
+
+    % Connectors: Root -> Pillars
+    \coordinate (rspine) at ($(root.east)+(2.75mm,0)$);
+    \draw[branch] (root.east) -- (rspine);
+    \draw[branch] (rspine |- p1.west) -- (rspine |- p5.west);
+    \foreach \p in {p1,p2,p3,p4,p5} {
+      \draw[branch, -{Latex[length=1.8mm]}] (rspine |- \p.west) -- (\p.west);
+    }
+
+    % Connectors: Pillar 1 -> Leaves
+    \coordinate (s1) at ($(p1.east)+(2.75mm,0)$);
+    \draw[subbranch, draw=PrimaryNavy] (p1.east) -- (s1);
+    \draw[subbranch, draw=PrimaryNavy] (s1 |- l1a.west) -- (s1 |- l1b.west);
+    \foreach \l in {l1a,l1b} {
+      \draw[subbranch, draw=PrimaryNavy, -{Latex[length=1.5mm]}] (s1 |- \l.west) -- (\l.west);
+    }
+
+    % Connectors: Pillar 2 -> Leaves
+    \coordinate (s2) at ($(p2.east)+(2.75mm,0)$);
+    \draw[subbranch, draw=AccentSlate] (p2.east) -- (s2);
+    \draw[subbranch, draw=AccentSlate] (s2 |- l2a.west) -- (s2 |- l2c.west);
+    \foreach \l in {l2a,l2b,l2c} {
+      \draw[subbranch, draw=AccentSlate, -{Latex[length=1.5mm]}] (s2 |- \l.west) -- (\l.west);
+    }
+
+    % Connectors: Pillar 3 -> Leaves
+    \coordinate (s3) at ($(p3.east)+(2.75mm,0)$);
+    \draw[subbranch, draw=NoteBlue] (p3.east) -- (s3);
+    \draw[subbranch, draw=NoteBlue] (s3 |- l3a.west) -- (s3 |- l3c.west);
+    \foreach \l in {l3a,l3b,l3c} {
+      \draw[subbranch, draw=NoteBlue, -{Latex[length=1.5mm]}] (s3 |- \l.west) -- (\l.west);
+    }
+
+    % Connectors: Pillar 4 -> Leaves
+    \coordinate (s4) at ($(p4.east)+(2.75mm,0)$);
+    \draw[subbranch, draw=DraftAmber] (p4.east) -- (s4);
+    \draw[subbranch, draw=DraftAmber] (s4 |- l4a.west) -- (s4 |- l4c.west);
+    \foreach \l in {l4a,l4b,l4c} {
+      \draw[subbranch, draw=DraftAmber, -{Latex[length=1.5mm]}] (s4 |- \l.west) -- (\l.west);
+    }
+
+    % Connectors: Pillar 5 -> Leaves
+    \coordinate (s5) at ($(p5.east)+(2.75mm,0)$);
+    \draw[subbranch, draw=MutedGray] (p5.east) -- (s5);
+    \draw[subbranch, draw=MutedGray] (s5 |- l5a.west) -- (s5 |- l5d.west);
+    \foreach \l in {l5a,l5b,l5c,l5d} {
+      \draw[subbranch, draw=MutedGray, -{Latex[length=1.5mm]}] (s5 |- \l.west) -- (\l.west);
+    }
+  \end{tikzpicture}
+  \caption{Bản đồ tư duy hệ thống hóa năm trụ cột chủ đề và các tài liệu khảo sát chính trong báo cáo}
+  \label{fig:survey_mindmap}
+\end{figure}

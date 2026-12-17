@@ -1,22 +1,16 @@
 \chapter{Giải pháp chuẩn và đánh giá thực nghiệm}
 \label{sec:benchmark_solution}
 
-Chương này xây dựng quy trình đánh giá chuẩn cho cả hai giai đoạn trích xuất và ước lượng độ quan trọng khái niệm, đồng thời mở rộng phân tích từ điểm quan trọng toàn cục sang chiến lược quyết định cục bộ nhằm kiểm định sai sót của mô hình.
-Các kết quả định lượng trong chương được tổng hợp từ những công trình tiêu biểu và được đối chiếu trong phạm vi từng thiết lập thực nghiệm tương ứng, do định nghĩa của một số thước đo trùng tên có thể khác nhau giữa các nghiên cứu.
-Trong các bảng số liệu, mũi tên chỉ chiều tốt hơn của thước đo và chữ đậm biểu thị giá trị tốt nhất.
-
 \section{Quy trình đánh giá chuẩn đa kiến trúc và đa tầng}
 \label{sec:benchmark_protocol}
 
-Mục này xác định năm yêu cầu cốt lõi của một quy trình đánh giá đáng tin cậy, xuất phát từ những hạn chế thực nghiệm đã được ghi nhận trong các nghiên cứu trước.
-
-Khung đánh giá tham chiếu của báo cáo là nghiên cứu của \textcite{fel2023holistic}.
-Nghiên cứu này áp dụng phân tích thành phần chính (\emph{Principal Component Analysis}, PCA), K-Means và NMF lên tầng kề cuối của EfficientNetV2, ResNet-50 và MobileNetV2.
+Khung đánh giá tham chiếu chuẩn là nghiên cứu của \textcite{fel2023holistic}.
+Nghiên cứu này áp dụng PCA, K-Means và NMF lên tầng kề cuối của EfficientNetV2, ResNet-50 và MobileNetV2.
 Các giá trị được lấy trung bình trên \num{10} lớp của ImageNet, với khoảng \num{16000} ảnh cho mỗi lớp.
-Thiết lập này bao phủ năm tiêu chí trích xuất ở \cref{sec:extraction_metrics} và ba thước đo độ trung thực ở \cref{sec:concept_faithfulness}, nhưng mới giới hạn trên mạng nơ-ron tích chập (\emph{Convolutional Neural Network}, CNN) mà chưa mở rộng sang mô hình Transformer thị giác (\emph{Vision Transformer}, ViT), chưa khảo sát bộ tự mã hóa thưa (\emph{Sparse Autoencoder}, SAE) và chưa báo cáo độ lệch chuẩn (\emph{Standard Deviation}, SD).
+Thiết lập này bao phủ năm tiêu chí trích xuất ở \cref{sec:extraction_metrics} và ba thước đo độ trung thực ở \cref{sec:concept_faithfulness}, nhưng mới giới hạn trên CNN mà chưa mở rộng sang ViT, chưa khảo sát SAE và chưa báo cáo độ lệch chuẩn (SD).
 Theo một hướng khác, FunnyBirds~\cite{hesse2023funnybirds} cung cấp dữ liệu ảnh tổng hợp cho phép loại bỏ từng bộ phận của đối tượng, nhờ đó ước lượng được độ quan trọng tham chiếu ở mức bộ phận và đối chiếu \num{24} tổ hợp mô hình--phương pháp giải thích.
 
-\Cref{tab:protocol_requirements} tổng hợp năm yêu cầu mà báo cáo đề xuất, kèm bằng chứng thực nghiệm cho từng yêu cầu.
+\Cref{tab:protocol_requirements} tổng hợp năm yêu cầu cốt lõi của một quy trình đánh giá đáng tin cậy, kèm bằng chứng thực nghiệm cho từng yêu cầu.
 
 \begin{table}[htbp]
   \centering
@@ -41,7 +35,7 @@ Theo một hướng khác, FunnyBirds~\cite{hesse2023funnybirds} cung cấp dữ
 \end{table}
 
 Yêu cầu về mốc so sánh ngẫu nhiên đặc biệt cần thiết, vì một chỉ số đơn lẻ có thể xếp hạng ngược.
-\textcite{rocchi2025geometric} đo mức độ từ điển SAE bao phủ các hướng khái niệm có giám sát của mô hình cổ chai khái niệm, lấy trung bình trên ba hạt giống.
+\textcite{rocchi2025geometric} đo mức độ từ điển SAE bao phủ các hướng khái niệm có giám sát của CBM, lấy trung bình trên ba hạt giống.
 Với ViT trên ImageNet, SAE khởi tạo ngẫu nhiên đạt độ phủ \num{0.914(25)}, trong khi SAE đã huấn luyện chỉ đạt \num{0.0127(3)}.
 Hệ số xác định $R^2$ cho kết quả ngược lại, lần lượt là \num{0.204} và \num{0.763}.
 Do đó, đánh giá chất lượng từ điển chỉ đáng tin cậy khi kết hợp đồng thời nhiều chỉ số bổ trợ nhau.
@@ -55,12 +49,10 @@ Tuy nhiên, kích thước từ điển trong thí nghiệm thứ hai tăng theo
 \section{So sánh định lượng các phương pháp trích xuất và gán đóng góp}
 \label{sec:quantitative_comparison}
 
-Mục này đối chiếu số liệu đã công bố cho từng giai đoạn.
-Phần đầu xét chất lượng trích xuất trên mạng tích chập và trên mô hình Transformer thị giác, phần sau xét độ trung thực của giải thích dựa trên khái niệm.
-
 \subsection{Chất lượng trích xuất trên mạng tích chập}
 \label{sec:extraction_cnn}
 
+Trong các bảng số liệu dưới đây, mũi tên chỉ chiều tốt hơn của thước đo và chữ đậm biểu thị giá trị tốt nhất.
 \Cref{tab:extraction_benchmark} trình bày số liệu của \textcite{fel2023holistic} tại tầng kề cuối, lấy trung bình trên \num{10} lớp ImageNet; chữ đậm được xét riêng trong từng mạng.
 Độ ổn định trong thiết lập này được đo bằng độ lệch giữa các từ điển, nên càng thấp càng tốt.
 Kết quả cho thấy mỗi họ ràng buộc trong \cref{eq:dict_learning} đạt ưu thế ở một nhóm tiêu chí riêng.
@@ -94,12 +86,12 @@ K-Means, cơ chế trích xuất của ACE~\cite{ghorbani2019automatic}, có ưu
 NMF nằm giữa hai cực này, với sai số tái tạo chỉ cao hơn PCA từ \num{0.02} đến \num{0.03} trong khi vẫn giữ được độ thưa từ \num{0.44} đến \num{0.68}.
 Sự cân bằng này là cơ sở để \textcite{fel2023holistic} chọn NMF cho các phân tích tiếp theo, đồng thời giải thích việc ICE~\cite{zhang2021invertible} và CRAFT~\cite{fel2023craft} cùng dựa trên NMF\@.
 
-\subsection{Từ điển quá hoàn chỉnh trên mô hình Transformer thị giác}
+\subsection{Từ điển quá hoàn chỉnh trên ViT}
 \label{sec:extraction_vit}
 
 Việc mở rộng so sánh sang SAE làm lộ rõ sự đánh đổi giữa tái tạo và ổn định.
 \Cref{tab:sae_tradeoff} và \cref{fig:r2_stability_tradeoff} trình bày kết quả trên mô hình DINOv2 với từ điển \num{2000} khái niệm và độ thưa \qty{90}{\percent}~\cite{fel2025archetypal}.
-Khác với \cref{tab:extraction_benchmark}, độ ổn định ở đây là độ tương đồng cô-sin sau ghép cặp Hungary nên càng cao càng tốt.
+Khác với \cref{tab:extraction_benchmark}, độ ổn định ở đây là độ tương đồng cosine sau ghép cặp Hungary nên càng cao càng tốt.
 Vùng mong muốn trên hình vì thế là góc trên bên phải.
 
 \begin{table}[htbp]
@@ -128,7 +120,7 @@ Vùng mong muốn trên hình vì thế là góc trên bên phải.
       width=0.78\textwidth,
       height=6.4cm,
       xlabel={Chất lượng tái tạo $R^2$ (\%)},
-      ylabel={Độ ổn định (cô-sin)},
+      ylabel={Độ ổn định (cosine)},
       xmin=50, xmax=100,
       ymin=0.45, ymax=1.02,
       grid=major,
@@ -168,8 +160,8 @@ Khi thay bằng khởi tạo ngẫu nhiên, nhóm tác giả không còn quan s�
 
 Chất lượng tái tạo cũng chưa phản ánh khả năng khám phá khái niệm có ý nghĩa.
 \Cref{tab:concept_rediscovery} đánh giá trực tiếp khả năng này bằng cách đối chiếu các đặc trưng học từ kích hoạt của DINOv3 ViT-L/16 trên ImageNet-1K với nhãn phân vùng ngữ nghĩa của ADE20K~\cite{beattie2025openended}.
-Sai số bình phương trung bình chuẩn hóa (\emph{Normalized Mean Squared Error}, NMSE) và số hệ số khác không trung bình ($\ell_0$) được đo trên ImageNet-1K\@.
-Khả năng tìm lại khái niệm được đo bằng trung bình độ chính xác trung bình (\emph{mean Average Precision}, mAP) và bằng độ phủ, tức tỷ lệ lớp có đặc trưng khớp nhất đạt độ chính xác trung bình từ \num{0.3} trở lên.
+NMSE và số hệ số khác không trung bình ($\ell_0$) được đo trên ImageNet-1K\@.
+Khả năng tìm lại khái niệm được đo bằng mAP và bằng độ phủ, tức tỷ lệ lớp có đặc trưng khớp nhất đạt độ chính xác trung bình từ \num{0.3} trở lên.
 
 \begin{table}[htbp]
   \centering
@@ -197,17 +189,17 @@ Hai kết quả khác chiều gợi ý rằng thứ hạng giữa SAE và phân 
 \label{sec:importance_faithfulness_results}
 
 Ở giai đoạn thứ hai, bằng chứng thực nghiệm bổ sung cho kết quả lý thuyết ở \cref{sec:optimality_guarantees}.
-Tại tầng kề cuối, \textcite{fel2023holistic} chứng minh rằng tích đạo hàm với đầu vào, tích phân đạo hàm, che khuất và RISE cùng đạt lời giải tối ưu cho các thước đo xóa, chèn khái niệm và tương quan nhiễu động.
-Khi các phương pháp tương đương về độ trung thực, chi phí tính toán trở thành tiêu chí lựa chọn: đạo hàm chỉ cần một lượt lan truyền ngược ($\BigO{1}$), tích phân đạo hàm cần $\BigO{S}$ lượt với $S$ bước tích phân, còn các phương pháp mặt nạ cần $\BigO{M}$ lượt suy luận với $M$ mặt nạ.
-Với chỉ số Sobol, CRAFT cho đường cong xóa và chèn khái niệm tốt hơn điểm số dựa trên đạo hàm theo hướng~\cite{fel2023craft}.
+Tại tầng kề cuối, \textcite{fel2023holistic} chứng minh rằng Gradient $\times$ Input, Integrated Gradients, Occlusion và RISE cùng đạt lời giải tối ưu cho C-Deletion, C-Insertion và C-$\mu$Fidelity.
+Khi các phương pháp tương đương về độ trung thực, chi phí tính toán trở thành tiêu chí lựa chọn: Gradient $\times$ Input chỉ cần một lượt lan truyền ngược ($\BigO{1}$), Integrated Gradients cần $\BigO{S}$ lượt với $S$ bước tích phân, còn các phương pháp mặt nạ cần $\BigO{M}$ lượt suy luận với $M$ mặt nạ.
+Với chỉ số Sobol, CRAFT cho đường cong C-Deletion và C-Insertion tốt hơn điểm số dựa trên đạo hàm theo hướng~\cite{fel2023craft}.
 
 Bản thân các thước đo này cũng cần được kiểm định.
 \textcite{kumar2026measuring} lập luận rằng phép xóa khái niệm có thể đưa biểu diễn ra ngoài phân phối dữ liệu, nơi đầu ra của mô hình phi tuyến không còn phản ánh đúng vai trò của khái niệm.
-Thay vào đó, nhóm tác giả đề xuất thước đo độ trung thực thay thế (\emph{Surrogate Faithfulness}, SURF), trong đó đầu ra được tái tạo bằng tổ hợp tuyến tính của các khái niệm theo điểm quan trọng và sai số được tính trên mọi lớp.
+Thay vào đó, nhóm tác giả đề xuất thước đo SURF (\emph{Surrogate Faithfulness}), trong đó đầu ra được tái tạo bằng tổ hợp tuyến tính của các khái niệm theo điểm quan trọng và sai số được tính trên mọi lớp.
 Phép thử với điểm quan trọng ngẫu nhiên minh họa lý do không nên chỉ dùng độ chính xác Top-1: chỉ số này vẫn đạt \qty{97.5}{\percent}, trong khi tương quan thứ hạng giảm từ \num{1.00} xuống \num{0.13}.
 
 \Cref{tab:importance_benchmark} trình bày kết quả của bảy phương pháp không giám sát trên ResNet-50 tinh chỉnh với Caltech-101~\cite{kumar2026measuring}.
-SURF\textsubscript{MAE} là sai số tuyệt đối trung bình trên logit, còn SURF\textsubscript{EMD} là khoảng cách vận chuyển (\emph{Earth Mover's Distance}) trên xác suất.
+SURF\textsubscript{MAE} là sai số tuyệt đối trung bình trên logit, còn SURF\textsubscript{EMD} là khoảng cách Earth Mover's Distance trên xác suất.
 Các phương pháp dùng \num{5} khái niệm cho mỗi lớp, riêng SAE học chung \num{505} khái niệm cho \num{101} lớp.
 
 \begin{table}[htbp]
@@ -242,7 +234,7 @@ Trong cùng nghiên cứu, ICE và CRAFT không áp dụng trực tiếp đượ
 \label{sec:local_to_global}
 
 Điểm quan trọng toàn cục theo lớp che lấp sự đa dạng trong cách mô hình ra quyết định trên từng nhóm mẫu và không lý giải được các dự đoán sai.
-Mục này hình thức hóa hai đại lượng do \textcite{fel2023holistic} đề xuất để nối vector độ quan trọng cục bộ $\vect{\varphi}(\vect{u})$ với đánh giá ở mức lớp.
+Để nối vector độ quan trọng cục bộ $\vect{\varphi}(\vect{u})$ với đánh giá ở mức lớp, \textcite{fel2023holistic} đề xuất hai đại lượng bổ trợ dựa trên phân hoạch theo khái niệm chi phối.
 
 Gọi $\set{D}_c$ là tập mẫu được xét của lớp $c$, và $\set{D}_{c,j} = \{i \in \set{D}_c : \argmax_{l} \varphi_l(\vect{u}_i) = j\}$ là tập con gồm các mẫu có khái niệm thứ $j$ chi phối mạnh nhất.
 Độ phổ biến $P_c(j)$ và độ tin cậy $R_c(j)$ của khái niệm được xác định như sau:
@@ -264,31 +256,44 @@ Một khái niệm phổ biến nhưng kém tin cậy vì thế gây tổn thấ
 
 Ví dụ trên lớp \enquote{lemon} của ImageNet minh họa sự tách biệt giữa hai đại lượng~\cite{fel2023holistic}.
 Khái niệm kết cấu vỏ chanh chi phối \qty{90}{\percent} số mẫu, trong khi khái niệm \enquote{đống vật thể tròn màu vàng} chỉ đạt độ chính xác trung bình \qty{40}{\percent}.
+Tương tự, \cref{fig:prevalence_reliability_decomp} minh họa cách phân tách điểm quan trọng toàn cục thành độ tin cậy và độ phổ biến cho từng khái niệm trên lớp \enquote{espresso} của ResNet-50.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.60\textwidth]{fel2023_fig5_prevalence_reliability.png}
+  \caption[Phân tách độ quan trọng toàn cục thành độ tin cậy và độ phổ biến]{Phân rã độ quan trọng toàn cục (Global Importance) thành độ tin cậy (Reliability) và độ phổ biến (Prevalence) của các khái niệm trên lớp \enquote{espresso} với ResNet-50 (Nguồn: \textcite{fel2023holistic}).}
+  \label{fig:prevalence_reliability_decomp}
+\end{figure}
 
 Độ phổ biến cao cũng không đồng nghĩa với việc khái niệm mang ý nghĩa đúng.
-Trên lớp \enquote{carton} của ImageNet, \textcite{dreyer2024understanding} phát hiện rằng khái niệm đặc trưng nhất của nguyên mẫu lớp là một hình mờ chữ Trung Quốc, tức một đường tắt (\emph{shortcut}) nằm ngay trong chiến lược điển hình chứ không phải ở các mẫu ngoại lai.
-Độ tin cậy đo trên tập kiểm thử cùng phân phối khó phát hiện loại lỗi này, vì đường tắt vẫn có thể dẫn tới dự đoán đúng trên tập đó.
+Trên lớp \enquote{carton} của ImageNet, \textcite{dreyer2024understanding} phát hiện rằng khái niệm đặc trưng nhất của nguyên mẫu lớp là một hình mờ chữ Trung Quốc, tức một shortcut nằm ngay trong chiến lược điển hình chứ không phải ở các mẫu ngoại lai.
+Độ tin cậy đo trên tập kiểm thử cùng phân phối khó phát hiện loại lỗi này, vì shortcut vẫn có thể dẫn tới dự đoán đúng trên tập đó.
 
 \section{Phân cụm không gian chiến lược và kiểm định lỗi dự đoán}
 \label{sec:strategy_clustering}
 
-Mục này xem xét việc phân cụm các mẫu dựa trên lý do dự đoán trong không gian độ quan trọng thay vì theo độ tương đồng trong không gian biểu diễn nhúng.
-Phần đầu trình bày bằng chứng ủng hộ cách tiếp cận này, phần sau phân tích các giới hạn đã được ghi nhận.
-
 \subsection{Phân cụm theo độ quan trọng và theo không gian nhúng}
 \label{sec:importance_vs_embedding}
 
-Ý tưởng phân cụm giải thích bắt nguồn từ phân tích độ liên quan theo phổ (\emph{Spectral Relevance Analysis}, SpRAy), trong đó các bản đồ đóng góp của nhiều mẫu được phân cụm để phát hiện những chiến lược bất thường của mô hình~\cite{lapuschkin2019unmasking}.
+Ý tưởng phân cụm giải thích bắt nguồn từ SpRAy, trong đó các bản đồ đóng góp của nhiều mẫu được phân cụm để phát hiện những chiến lược bất thường của mô hình~\cite{lapuschkin2019unmasking}.
 \textcite{fel2023holistic} chuyển ý tưởng này sang không gian khái niệm bằng cách dùng phương pháp giảm chiều UMAP~\cite{mcinnes2018umap} trên các vector $\vect{\varphi}(\vect{u})$ và tô màu từng điểm theo khái niệm chi phối.
 Trên đồ thị thu được, các mẫu nằm gần nhau là các mẫu được phân lớp bằng chiến lược tương tự, không nhất thiết có biểu diễn nhúng giống nhau.
-Cách biểu diễn này cũng hỗ trợ truy vết các dự đoán dương tính giả (\emph{false positives}): một quả cam bị nhận nhầm là \enquote{lemon} do có chung kết cấu vỏ, còn một mái nhà thờ bị nhận nhầm do có hình dạng giống múi chanh.
+Cách biểu diễn này cũng hỗ trợ truy vết các dự đoán dương tính giả: một quả cam bị nhận nhầm là \enquote{lemon} do có chung kết cấu vỏ, còn một mái nhà thờ bị nhận nhầm do có hình dạng giống múi chanh.
+\Cref{fig:strategy_umap_clustering} hiển thị đồ thị chiến lược UMAP tương ứng cho lớp \enquote{lemon}, kết hợp độ tin cậy theo từng cụm chiến lược với các trường hợp dương tính giả được truy vết.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{fel2023_fig6_strategic_cluster.png}
+  \caption[Đồ thị phân cụm chiến lược UMAP trong không gian độ quan trọng khái niệm]{Phân cụm chiến lược bằng UMAP trên vector độ quan trọng khái niệm cho lớp \enquote{lemon} (ImageNet, ResNet-50), kèm biểu đồ độ tin cậy theo khái niệm chi phối và chẩn đoán các mẫu dương tính giả (Nguồn: \textcite{fel2023holistic}).}
+  \label{fig:strategy_umap_clustering}
+\end{figure}
 
 Các minh họa trên mang tính định tính.
 Bằng chứng định lượng gần nhất đến từ \textcite{dreyer2024understanding}, với khái niệm là các nơ-ron riêng lẻ thay vì nguyên tử của từ điển học được.
 Nhóm tác giả mô hình hóa mỗi chiến lược bằng một thành phần của mô hình hỗn hợp Gauss, rồi kiểm tra khả năng gán mẫu về đúng chiến lược con đã biết.
-\Cref{tab:strategy_space_comparison} so sánh hai không gian để mô hình hóa chiến lược: độ liên quan của khái niệm, tính bằng lan truyền độ liên quan theo tầng (\emph{Layer-wise Relevance Propagation}, LRP-$\varepsilon$), và kích hoạt trung bình.
+\Cref{tab:strategy_space_comparison} so sánh hai không gian để mô hình hóa chiến lược: độ liên quan của khái niệm, tính bằng LRP-$\varepsilon$, và kích hoạt trung bình.
 Số liệu được đo trên \num{20} lớp ImageNet và lấy trung bình qua các tầng; chữ đậm được xét riêng trong từng mạng.
-Cột ngoại lai là diện tích dưới đường cong (\emph{Area Under the Curve}, AUC) khi phát hiện mẫu ngoại lai.
+Cột ngoại lai là AUC khi phát hiện mẫu ngoại lai.
 
 \begin{table}[htbp]
   \centering
@@ -320,17 +325,17 @@ ExMap~\cite{chakraborty2024exmap} phân cụm bản đồ nhiệt giải thích 
 So với phân cụm đặc trưng ở tầng kề cuối với cùng bước huấn luyện lại, độ chính xác trên nhóm kém nhất tăng từ \qty{91.7(2)}{\percent} lên \qty{92.5(1)}{\percent} trên Waterbirds và từ \qty{83.3(2)}{\percent} lên \qty{84.4(5)}{\percent} trên CelebA, tính trung bình qua \num{5} lần chạy.
 
 Lựa chọn không gian phân cụm còn phụ thuộc vào loại lỗi cần tìm.
-Domino~\cite{eyuboglu2022domino} sử dụng không gian nhúng đa phương thức bên ngoài và cải thiện độ chính xác tại \num{10} mẫu đầu (\emph{precision@10}) gần \num{15} điểm phần trăm so với kích hoạt của chính mô hình được kiểm định.
-Khoảng cách này thu hẹp ở nhóm lỗi do tương quan giả, gợi ý rằng biểu diễn nội tại của mô hình chứa nhiều thông tin về đường tắt hơn so với các loại lỗi khác.
+Domino~\cite{eyuboglu2022domino} sử dụng không gian nhúng đa phương thức bên ngoài và cải thiện precision@10 gần \num{15} điểm phần trăm so với kích hoạt của chính mô hình được kiểm định.
+Khoảng cách này thu hẹp ở nhóm lỗi do tương quan giả, gợi ý rằng biểu diễn nội tại của mô hình chứa nhiều thông tin về shortcut hơn so với các loại lỗi khác.
 Dù vậy, Domino chỉ xác định đúng \qty{36}{\percent} trong \num{1235} thiết lập lỗi, cho thấy phát hiện nhóm lỗi tự động vẫn là bài toán mở.
 
 \subsection{Giới hạn của kiểm định lỗi bằng giải thích}
 \label{sec:auditing_limits}
 
-Giải thích hậu kiểm không đảm bảo phát hiện được những tương quan giả (\emph{spurious correlations}) mà người dùng chưa nghi ngờ.
-\textcite{adebayo2022posthoc} huấn luyện các mô hình phụ thuộc vào tín hiệu giả đã biết, rồi đánh giá giải thích bằng cả kiểm định thống kê và nghiên cứu với \num{200} người tham gia.
-Khi người tham gia không được báo trước về tín hiệu giả, không phương pháp nào giúp họ bác bỏ mô hình lỗi một cách chắc chắn.
-Khi được báo trước, chỉ phương pháp dựa trên vector kích hoạt khái niệm tỏ ra hiệu quả, và chỉ với các tín hiệu nhìn thấy được.
+Giải thích post-hoc không đảm bảo phát hiện được những tương quan giả mà người dùng chưa nghi ngờ.
+\textcite{adebayo2022posthoc} huấn luyện các mô hình phụ thuộc vào tín hiệu giả đã biết, rồi đánh giá giải thích bằng cả kiểm định thống kê và nghiên cứu người dùng với \num{200} tình nguyện viên (con người).
+Khi những người đánh giá này không được báo trước về tín hiệu giả, không phương pháp nào giúp họ bác bỏ mô hình lỗi một cách chắc chắn.
+Khi được báo trước, chỉ phương pháp dựa trên CAV tỏ ra hiệu quả, và chỉ với các tín hiệu nhìn thấy được.
 Nghiên cứu này dùng khái niệm do người dùng định nghĩa, nên chưa trả lời được liệu khái niệm trích xuất tự động có khắc phục được hạn chế trên hay không.
 
 Phân cụm tự động cũng kém tin cậy khi dữ liệu phức tạp.
@@ -348,7 +353,7 @@ Các kết quả tổng hợp trong chương dẫn tới ba nhận định chín
 \begin{enumerate}
   \item Không phương pháp trích xuất nào tối ưu trên mọi tiêu chí: PCA tái tạo tốt, K-Means ổn định, NMF cân bằng trên CNN, còn SAE tái tạo tốt trên DINOv2 nhưng kém ổn định hơn.
   \item Độ trung thực phụ thuộc mạnh vào thước đo, nên thứ hạng giữa các phương pháp chỉ đáng tin cậy khi đi kèm mốc so sánh ngẫu nhiên.
-  \item Phân cụm theo độ liên quan phản ánh chiến lược tốt hơn phân cụm theo kích hoạt, nhưng chưa đủ để phát hiện đường tắt chưa biết trước.
+  \item Phân cụm theo độ liên quan phản ánh chiến lược tốt hơn phân cụm theo kích hoạt, nhưng chưa đủ để phát hiện shortcut chưa biết trước.
 \end{enumerate}
 
 Hiện vẫn thiếu một chuẩn đánh giá thống nhất so sánh đồng thời K-Means, PCA, NMF và SAE với cùng kích thước từ điển, độ thưa, đa hạt giống và đa tầng trên cả CNN lẫn ViT\@; phần lớn số liệu hiện hành cũng do chính nhóm đề xuất công bố và còn ít kết quả tái lập độc lập.

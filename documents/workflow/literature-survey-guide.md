@@ -74,7 +74,8 @@ Log exact counts at each stage in `assets/data/prisma_counts.csv`:
 1. **Sync Bibliography (`skills/bib-and-citation-sync`)**:
    - Add verified BibLaTeX entries into `src/bibliography/references.bib` following `documents/refs/citations-guide.md`.
 2. **Draft Vietnamese Prose (`skills/scientific-writing-style` + `skills/thesis-writing-skill`)**:
-   - Write report sections in formal academic Vietnamese per `documents/refs/writing-style.md` (introducing canonical English technical terms in parentheses on first mention, one sentence per line, `\cref{...}`, `booktabs`, and `siunitx`).
+   - Write report sections in formal academic Vietnamese per `documents/refs/writing-style.md` (concise domain terminology without verbose calques, no chapter descriptions, one sentence per line, `\cref{...}`, `booktabs`, and `siunitx`).
+   - Keep internal query logs, PRISMA screening counts, and author workflow history inside `assets/data/` or `survey/` for internal reproducibility — **do not** include author-process narratives in `src/` report prose.
    - Mirror key tables and takeaways into the corresponding slide file under `presentation/slides/`.
 3. **Compile & Review (`skills/latex-compile-and-verify` + `skills/section-review-workflow`)**:
    - Run `.\config\build.ps1 -Target all` and `.\config\build.ps1 -Target all -Lint`, then complete the review checklist before committing.

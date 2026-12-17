@@ -1,9 +1,5 @@
-\chapter{Kiến thức nền tảng}
+\chapter{Trích xuất khái niệm}
 \label{sec:basic_knowledge}
-
-Chương này xây dựng nền tảng toán học chung cho hai giai đoạn trích xuất và ước lượng độ quan trọng khái niệm.
-Phần đầu phân rã mạng nơ-ron và phát biểu việc trích xuất khái niệm như một bài toán học từ điển (\emph{dictionary learning}), kèm các định lý chi phối từng họ ràng buộc.
-Phần sau hình thức hóa năm tiêu chí đánh giá chất lượng trích xuất, phân tích ảnh hưởng của độ sâu tầng và nhắc lại các công cụ phân tích độ nhạy cần cho \cref{sec:concept_importance}.
 
 \section{Phân rã mạng nơ-ron và biểu diễn không gian kích hoạt}
 \label{sec:network_decomposition}
@@ -16,7 +12,7 @@ Báo cáo dùng quy ước vector hàng: $\vect{a}_i$ và $\vect{u}_i$ là hàng
 
 Mỗi hàng của $\mat{A}$ không nhất thiết ứng với một ảnh.
 ICE phân tích bản đồ đặc trưng trước bước gộp trung bình toàn cục nên mỗi hàng là một vị trí không gian~\cite{zhang2021invertible}, trong khi CRAFT lấy kích hoạt sau bước gộp của các mảnh cắt từ ảnh nên khái niệm không phụ thuộc vị trí~\cite{fel2023craft}.
-Với mô hình Transformer thị giác (\emph{Vision Transformer}, ViT), mỗi hàng thường là kích hoạt của một mảnh ảnh.
+Với ViT (\emph{Vision Transformer}), mỗi hàng thường là kích hoạt của một mảnh ảnh.
 Lựa chọn này quyết định khái niệm được định vị ở mức nào và phải được nêu rõ khi so sánh các phương pháp.
 
 \Cref{fig:unified_pipeline} minh họa luồng xử lý tổng quát gồm hai giai đoạn: trích xuất bộ cơ sở khái niệm $(\mat{U}, \mat{V})$ từ kích hoạt $\mat{A}$, rồi ước lượng độ quan trọng cục bộ $\vect{\varphi}(\vect{u})$ thông qua nhánh suy luận $g$.
@@ -51,6 +47,15 @@ Lựa chọn này quyết định khái niệm được định vị ở mức n
   \label{fig:unified_pipeline}
 \end{figure}
 
+\Cref{fig:latent_space_decomposition} minh họa một hiện thực hóa tiêu biểu của phân rã không gian tiềm ẩn trong CRAFT~\cite{fel2023craft}, nơi ma trận kích hoạt của các mảnh ảnh được tách thành hệ số khái niệm và ngân hàng khái niệm trước khi ước lượng độ quan trọng theo chỉ số Sobol.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{fel2023craft_latent_space.png}
+  \caption[Minh họa phân rã không gian tiềm ẩn thành ngân hàng khái niệm và ước lượng độ quan trọng]{Minh họa cơ chế tách không gian kích hoạt ẩn thành tổ hợp tuyến tính của ngân hàng khái niệm và ước lượng độ quan trọng trong CRAFT (Nguồn: \textcite{fel2023craft}; lưu ý hình gốc dùng ký hiệu $g$, $h$ và $\mat{W}$ lần lượt tương ứng với bộ trích xuất $h$, nhánh suy luận $g$ và từ điển $\mat{V}$ trong hệ ký hiệu của báo cáo).}
+  \label{fig:latent_space_decomposition}
+\end{figure}
+
 \section{Trích xuất khái niệm dưới góc nhìn học từ điển}
 \label{sec:dictionary_learning}
 
@@ -71,7 +76,7 @@ Quan hệ tuyến tính này cho phép đọc mỗi kích hoạt như một tổ
   \end{cases}
 \end{equation}
 trong đó $\vect{e}_j$ là vector cơ sở chính tắc thứ $j$, $\mat{I}$ là ma trận đơn vị, $\psi$ là bộ mã hóa phi tuyến và $K$ là số hệ số khác không tối đa của mỗi mẫu.
-Bốn trường hợp lần lượt ứng với phân cụm K-Means, phân tích thành phần chính (\emph{Principal Component Analysis}, PCA), phân tích ma trận không âm (\emph{Non-negative Matrix Factorization}, NMF) và bộ tự mã hóa thưa (\emph{Sparse Autoencoder}, SAE).
+Bốn trường hợp lần lượt ứng với phân cụm K-Means, PCA, NMF và SAE\@.
 
 \Cref{tab:constraint_properties} đối chiếu bốn họ ràng buộc theo tính chất biểu diễn, tính duy nhất và điều kiện áp dụng; các mục con tiếp theo trình bày cơ sở lý thuyết của những hệ quả này.
 
@@ -125,21 +130,29 @@ Mối liên hệ này thường được diễn đạt thành \enquote{NMF tươ
 Khi giữ điều kiện trực giao trên hệ số, \textcite{pompili2014two} cho thấy NMF tương đương với một biến thể có trọng số của K-Means trên mặt cầu, không phải K-Means thông thường.
 Ví dụ, với ba điểm $(1,0)$, $(3,0)$, $(0,1)$ và $k = 2$, NMF trực giao gộp hai điểm cùng phương và đạt sai số bằng không, trong khi K-Means tối ưu gộp $(1,0)$ với $(0,1)$.
 
-Ràng buộc không âm chỉ cho phép cộng các thành phần, nhờ đó khuyến khích biểu diễn theo bộ phận (\emph{parts-based})~\cite{lee1999learning}.
+Ràng buộc không âm chỉ cho phép cộng các thành phần, nhờ đó khuyến khích biểu diễn theo bộ phận~\cite{lee1999learning}.
 Tính chất này không tự động xảy ra.
-\textcite{donoho2003when} chỉ ra rằng nếu mọi phần tử của dữ liệu đều dương ngặt thì tồn tại nhiều phân tích khác nhau, và các bộ phận chỉ được khôi phục đúng dưới điều kiện tách được (\emph{separability}) cùng giả thiết lấy mẫu đầy đủ.
+\textcite{donoho2003when} chỉ ra rằng nếu mọi phần tử của dữ liệu đều dương ngặt thì tồn tại nhiều phân tích khác nhau, và các bộ phận chỉ được khôi phục đúng dưới điều kiện tách được cùng giả thiết lấy mẫu đầy đủ.
 Các điều kiện yếu hơn, yêu cầu cả hai nhân tử phân tán đủ rộng trong góc phần tư không âm, cũng chỉ đảm bảo tính duy nhất tới hoán vị và tỷ lệ~\cite{fu2019nonnegative}.
 Các giả thiết này khó kiểm tra trên kích hoạt thực tế, nên độ ổn định của từ điển NMF phải được đo thay vì mặc định.
 
-Về phạm vi áp dụng, NMF đòi hỏi $\mat{A} \ge 0$, phù hợp với kích hoạt sau ReLU của mạng tích chập (\emph{Convolutional Neural Network}, CNN).
+Về phạm vi áp dụng, NMF đòi hỏi $\mat{A} \ge 0$, phù hợp với kích hoạt sau ReLU của CNN\@.
 Với kích hoạt có dấu, Semi-NMF bỏ ràng buộc dấu trên $\mat{V}$, còn Convex-NMF buộc mỗi khái niệm là tổ hợp lồi của các điểm dữ liệu~\cite{ding2010convex}.
+\Cref{fig:pca_kmeans_nmf_comparison} đối chiếu trực quan ba khái niệm nổi bật nhất mà bốn họ ràng buộc K-Means, PCA, NMF và SAE trích xuất trên cùng một lớp ảnh ImageNet.
 
-\subsection{Mã hóa thưa quá hoàn chỉnh và chồng chất đặc trưng}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{fel2023_fig2_methods_comparison.png}
+  \caption[So sánh trực quan khái niệm trích xuất bởi K-Means, PCA, NMF và SAE]{Ba khái niệm đứng đầu ($C_1, C_2, C_3$) do K-Means, PCA, NMF và SAE trích xuất từ kích hoạt ResNet-50 trên lớp \enquote{rabbit} của ImageNet, minh họa sự khác biệt giữa biểu diễn rời rạc, trộn lẫn trực giao và biểu diễn theo bộ phận (Nguồn: \textcite{fel2023holistic}).}
+  \label{fig:pca_kmeans_nmf_comparison}
+\end{figure}
+
+\subsection{Mã hóa thưa quá hoàn chỉnh và superposition}
 \label{sec:superposition}
 
 Các họ trên thường dùng $k < p$, trong khi mã hóa thưa với cơ sở quá hoàn chỉnh cho phép $k > p$ để mỗi mẫu chỉ cần một số ít nguyên tử~\cite{olshausen1997sparse}.
-Lý do dùng từ điển lớn cho mạng nơ-ron đến từ giả thuyết chồng chất đặc trưng (\emph{superposition}): mạng có thể biểu diễn nhiều đặc trưng hơn số chiều bằng các hướng gần trực giao, và chấp nhận nhiễu giữa chúng vì các đặc trưng hiếm khi cùng kích hoạt~\cite{elhage2022toy}.
-Hệ quả là một nơ-ron đơn lẻ có thể phản ứng với nhiều khái niệm không liên quan, tức mang tính đa ngữ nghĩa (\emph{polysemanticity}).
+Lý do dùng từ điển lớn cho mạng nơ-ron đến từ giả thuyết superposition: mạng có thể biểu diễn nhiều đặc trưng hơn số chiều bằng các hướng gần trực giao, và chấp nhận nhiễu giữa chúng vì các đặc trưng hiếm khi cùng kích hoạt~\cite{elhage2022toy}.
+Hệ quả là một nơ-ron đơn lẻ có thể phản ứng với nhiều khái niệm không liên quan, tức mang tính polysemanticity.
 Về mặt hình học, không gian ẩn có đủ chỗ cho số lượng lớn hướng như vậy.
 
 \begin{proposition}[Số hướng gần trực giao]
@@ -162,9 +175,8 @@ Với SAE, \textcite{cui2026limits} chứng minh rằng trong mô hình lý thuy
 \section{Hệ thống tiêu chí đánh giá chất lượng trích xuất khái niệm}
 \label{sec:extraction_metrics}
 
-Vì mỗi họ ràng buộc tối ưu một mục tiêu khác nhau, việc so sánh cần nhiều tiêu chí bổ trợ.
-Mục này hình thức hóa năm tiêu chí do \textcite{fel2023holistic} đề xuất và chỉ ra giới hạn của từng tiêu chí.
-Trong công trình gốc, chỉ độ thưa và khoảng cách phân phối có công thức tường minh; ba tiêu chí còn lại được mô tả bằng lời, nên các công thức dưới đây là cách hình thức hóa của báo cáo.
+Vì mỗi họ ràng buộc tối ưu một mục tiêu khác nhau, \textcite{fel2023holistic} đề xuất năm tiêu chí bổ trợ để đánh giá chất lượng trích xuất khái niệm.
+Do công trình gốc chỉ nêu công thức tường minh cho độ thưa và khoảng cách phân phối, dưới đây là dạng hình thức hóa toán học thống nhất cho cả năm tiêu chí dựa trên mô tả trong \textcite{fel2023holistic}.
 
 Ký hiệu $\hat{\vect{a}}_i = \vect{u}_i\mat{V}\T$ là kích hoạt tái tạo của mẫu $i$.
 Hai tiêu chí đầu đo trực tiếp trên từng mẫu:
@@ -174,10 +186,10 @@ Hai tiêu chí đầu đo trực tiếp trên từng mẫu:
   \qquad
   \mathrm{Sparsity} = 1 - \frac{1}{nk} \sum_{i=1}^{n} \norm[0]{\vect{u}_i}.
 \end{equation}
-Sai số tái tạo tương đối (\emph{relative} $\ell_2$) cho biết lượng thông tin bị mất, càng thấp càng tốt.
-Độ thưa (\emph{sparsity}) là tỷ lệ hệ số bằng không, càng cao thì mỗi mẫu càng được mô tả bằng ít khái niệm.
+Sai số tái tạo tương đối (Relative $\ell_2$) cho biết lượng thông tin bị mất, càng thấp càng tốt.
+Độ thưa là tỷ lệ hệ số bằng không, càng cao thì mỗi mẫu càng được mô tả bằng ít khái niệm.
 
-Tiêu chí thứ ba, độ ổn định (\emph{stability}), kiểm tra xem từ điển có lặp lại được khi trích xuất trên các tập con dữ liệu khác nhau hay không.
+Tiêu chí thứ ba, độ ổn định, kiểm tra xem từ điển có lặp lại được khi trích xuất trên các tập con dữ liệu khác nhau hay không.
 Vì thứ tự khái niệm là tùy ý, hai từ điển $\mat{V}$ và $\mat{V}'$ phải được ghép cặp tối ưu bằng thuật toán Hungary~\cite{kuhn1955hungarian} trước khi so sánh:
 \begin{equation}
   \label{eq:stability}
@@ -194,7 +206,7 @@ Hai tiêu chí cuối xét quan hệ giữa điểm tái tạo và phân phối 
 \end{equation}
 trong đó $\Pi(\mu_a, \mu_u)$ là tập các phân phối đồng thời có hai phân phối biên là $\mu_a$ và $\mu_u$~\cite{peyre2019computational}.
 \textcite{fel2023holistic} gọi đại lượng này là FID, nhưng nó khác thước đo cùng tên của \textcite{heusel2017gans}, vốn là khoảng cách 2-Wasserstein bình phương giữa hai phân phối Gauss khớp trên đặc trưng Inception.
-Tính hợp lý trong phân phối (\emph{out-of-distribution plausibility}, OOD) đo khoảng cách từ mỗi điểm tái tạo tới kích hoạt thật gần nhất, dựa trên ý tưởng phát hiện mẫu ngoài phân phối bằng lân cận gần nhất~\cite{sun2022outofdistribution}:
+OOD plausibility (viết tắt là OOD) đo khoảng cách từ mỗi điểm tái tạo tới kích hoạt thật gần nhất, dựa trên ý tưởng phát hiện mẫu ngoài phân phối bằng lân cận gần nhất~\cite{sun2022outofdistribution}:
 \begin{equation}
   \label{eq:ood}
   \mathrm{OOD} = \frac{1}{n} \sum_{i=1}^{n} \min_{1 \le l \le n} \norm[2]{\hat{\vect{a}}_i - \vect{a}_l}.
@@ -254,47 +266,24 @@ Ngoài ra, khoảng cách phân phối và OOD thay đổi theo thang đo của 
 Chất lượng phân rã phụ thuộc vào hình học của tầng được chọn, và hình học này thay đổi có hệ thống theo độ sâu.
 Độ tách tuyến tính giữa các lớp tăng dần theo tầng~\cite{alain2016understanding}, trong khi biến thiên trong lớp so với biến thiên giữa các lớp giảm dần~\cite{rangamani2023feature}.
 
-Trạng thái cực hạn của xu hướng này là hiện tượng sụp đổ nơ-ron (\emph{neural collapse}).
+Trạng thái cực hạn của xu hướng này là hiện tượng neural collapse.
 \textcite{papyan2020prevalence} quan sát rằng khi mạng được huấn luyện tiếp sau thời điểm sai số huấn luyện bằng không, trên dữ liệu cân bằng lớp, kích hoạt ở tầng kề cuối hội tụ về một cấu trúc đơn giản: mọi mẫu của một lớp tiến về trung bình lớp, các trung bình lớp cách đều nhau, trọng số của bộ phân lớp thẳng hàng với các trung bình đó và bộ phân lớp trở thành quy tắc trung bình gần nhất.
 Đây là quan sát thực nghiệm trên tập huấn luyện; \textcite{hui2022limitations} cho thấy hiện tượng này không xảy ra trên tập kiểm thử.
 
-Sụp đổ nơ-ron đặt ra một nghịch lý cho trích xuất khái niệm theo từng lớp.
+Neural collapse đặt ra một nghịch lý cho trích xuất khái niệm theo từng lớp.
 Nếu mọi mẫu của lớp $c$ trùng với trung bình $\vect{\mu}_c$ thì ma trận kích hoạt của lớp có hạng một, một khái niệm duy nhất đã tái tạo hoàn hảo và các khái niệm còn lại không được dữ liệu xác định.
 Nói cách khác, tầng càng sâu thì phân rã trong một lớp càng dễ về mặt tái tạo nhưng càng nghèo nội dung.
-Trong thực tế sự sụp đổ chỉ xảy ra một phần, nên hệ quả phù hợp là trích xuất khái niệm trên dữ liệu không dùng để huấn luyện và báo cáo tỷ lệ giữa phương sai trong lớp và phương sai giữa các lớp.
+Trong thực tế hiện tượng này chỉ xảy ra một phần, nên hệ quả phù hợp là trích xuất khái niệm trên dữ liệu không dùng để huấn luyện và báo cáo tỷ lệ giữa phương sai trong lớp và phương sai giữa các lớp.
 
 Bằng chứng thực nghiệm về chọn tầng cũng không một chiều.
 Trên ResNet-50, \textcite{fel2023holistic} nhận định các thước đo trích xuất có xu hướng ủng hộ khối cuối.
-Tuy vậy, theo đồ thị của chính nghiên cứu này, chỉ độ thưa của NMF tăng đều theo độ sâu; sai số tái tạo tương đối và độ lệch giữa các từ điển ở khối cuối đều cao hơn ở khối đầu.
+Tuy vậy, theo đồ thị trong \cref{fig:fel2023_layer_ablation} của chính nghiên cứu này, chỉ độ thưa của NMF tăng đều theo độ sâu; sai số tái tạo tương đối và độ lệch giữa các từ điển ở khối cuối đều cao hơn ở khối đầu.
 Ngoài ra, các tầng cuối có thể chỉ còn nén biểu diễn và làm giảm khả năng tổng quát hóa ngoài phân phối~\cite{masarczyk2023tunnel}.
 Lý do thuyết phục hơn để chọn tầng kề cuối nằm ở giai đoạn ước lượng độ quan trọng: tại đó nhánh suy luận $g$ là tuyến tính và cho phép chứng minh tính tối ưu, như trình bày ở \cref{sec:optimality_guarantees}.
 
-\section{Cơ sở phân tích độ nhạy}
-\label{sec:sensitivity_prelims}
-
-Phân tích độ nhạy (\emph{sensitivity analysis}) đo mức thay đổi của đầu ra khi đầu vào bị nhiễu động, và là nguồn gốc của mọi toán tử gán đóng góp ở \cref{sec:concept_importance}.
-Mục này nhắc lại hai kết quả cần dùng cho một hàm vô hướng $G : \R^{k} \to \R$.
-
-Kết quả thứ nhất liên hệ đạo hàm với thay đổi hữu hạn của đầu ra.
-Nếu $G$ khả vi liên tục, tích phân đạo hàm dọc đoạn thẳng nối điểm cơ sở $\vect{u}'$ với $\vect{u}$ cho
-\begin{equation}
-  \label{eq:path_integral}
-  G(\vect{u}) - G(\vect{u}') = \sum_{i=1}^{k} (u_i - u'_i) \int_{0}^{1} \frac{\partial G}{\partial u_i}\bigl(\vect{u}' + \alpha(\vect{u} - \vect{u}')\bigr) \,\mathrm{d}\alpha.
-\end{equation}
-Đẳng thức này phân bổ chính xác toàn bộ thay đổi của đầu ra cho từng tọa độ, trong khi đạo hàm tại một điểm chỉ mô tả lân cận của điểm đó.
-
-Kết quả thứ hai phân rã phương sai thay vì phân rã giá trị.
-Giả sử các biến ngẫu nhiên $m_1, \dots, m_k$ độc lập và $Y = G(m_1, \dots, m_k)$ có phương sai hữu hạn.
-Khi đó phân rã Sobol--Hoeffding viết $Y$ một cách duy nhất thành tổng các thành phần trực giao $G_S$ chỉ phụ thuộc các biến có chỉ số trong $S$, kéo theo~\cite{sobol2001global,chastaing2012generalized}
-\begin{equation}
-  \label{eq:sobol_decomposition}
-  \Var(Y) = \sum_{\emptyset \ne S \subseteq \{1, \dots, k\}} \Var(G_S),
-  \qquad
-  \mathrm{S}^{\mathrm{tot}}_i = \frac{\sum_{S \ni i} \Var(G_S)}{\Var(Y)} = \frac{\E\bigl[\Var(Y \mid \vect{m}_{\sim i})\bigr]}{\Var(Y)},
-\end{equation}
-trong đó $\vect{m}_{\sim i}$ gồm mọi biến trừ $m_i$.
-Chỉ số Sobol toàn phần $\mathrm{S}^{\mathrm{tot}}_i$~\cite{homma1996importance} gộp ảnh hưởng riêng của biến $i$ và mọi tương tác có biến này tham gia.
-Giả thiết độc lập là thiết yếu: khi các biến phụ thuộc nhau, phương sai chứa thêm các số hạng hiệp phương sai và chỉ số mất cách diễn giải trên~\cite{chastaing2012generalized}.
-
-Hai kết quả này tương ứng với hai cách hiểu về \enquote{quan trọng}: phân bổ giá trị của một dự đoán cụ thể, hoặc phân bổ độ biến thiên của dự đoán khi khái niệm bị nhiễu động.
-\Cref{sec:concept_importance} cho thấy hai cách hiểu này có thể xếp hạng khái niệm khác nhau ngay cả khi nhánh suy luận là tuyến tính.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{fel2023_fig3_layer_ablation.png}
+  \caption[Biến thiên năm tiêu chí trích xuất khái niệm theo độ sâu tầng trên ResNet-50]{Ảnh hưởng của lựa chọn khối tầng (từ B2 đến B5 trên ResNet-50) tới năm tiêu chí trích xuất gồm độ thưa (Sparsity), sai số tái tạo (Relative $\ell_2$), OOD, FID và độ ổn định đối với PCA, NMF và K-Means (Nguồn: \textcite{fel2023holistic}).}
+  \label{fig:fel2023_layer_ablation}
+\end{figure}

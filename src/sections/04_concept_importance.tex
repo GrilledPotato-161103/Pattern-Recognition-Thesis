@@ -1,16 +1,12 @@
 \chapter{Ước lượng độ quan trọng khái niệm và các đảm bảo lý thuyết}
 \label{sec:concept_importance}
 
-Chương này phát triển giai đoạn thứ hai của bài toán: xác định khái niệm nào thực sự chi phối dự đoán của mô hình.
-Chương bắt đầu bằng việc tách tính tái tạo khỏi tầm quan trọng dự đoán, sau đó hình thức hóa ước lượng độ quan trọng thành bài toán gán đóng góp trong không gian khái niệm và định nghĩa các thước đo độ trung thực tương ứng.
-Phần cuối chứng minh khi nào các toán tử gán đóng góp đạt tối ưu tại tầng kề cuối và phân tích mức suy giảm của đảm bảo này khi nhánh suy luận phi tuyến.
-
 \section{Phân biệt tính tái tạo và tầm quan trọng dự đoán}
 \label{sec:recon_vs_importance}
 
 Một từ điển có sai số tái tạo thấp chỉ cho biết các khái niệm mô tả tốt kích hoạt, không cho biết mô hình có dùng chúng để dự đoán hay không.
 \textcite{fel2023holistic} minh họa bằng khái niệm \enquote{cỏ} trong ảnh chó St.\ Bernard: khái niệm này có thể cần thiết để mô tả kích hoạt nhưng không nhất thiết quyết định lớp được dự đoán.
-Chọn khái niệm theo cường độ kích hoạt vì thế dễ dẫn tới thiên lệch xác nhận (\emph{confirmation bias}), khi người dùng thấy một khái niệm quen thuộc và cho rằng mô hình dựa vào nó.
+Chọn khái niệm theo cường độ kích hoạt vì thế dễ dẫn tới thiên lệch xác nhận, khi người dùng thấy một khái niệm quen thuộc và cho rằng mô hình dựa vào nó.
 
 Sự tách biệt này thể hiện rõ nhất ở tầng kề cuối.
 Tại đó, khái niệm $i$ đóng góp thành phần $u_i \vect{v}_i\T$ vào kích hoạt tái tạo, nhưng chỉ thay đổi logit của lớp quan tâm một lượng
@@ -24,6 +20,36 @@ Nếu $\vect{v}_i$ trực giao với $\mat{W}$ thì $w_i = 0$ dù khái niệm x
 
 Do đó, cần một cơ chế riêng để đo ảnh hưởng của hệ số khái niệm $\vect{u}$ lên đầu ra $g(\vect{u}\mat{V}\T)$.
 
+\section{Cơ sở phân tích độ nhạy}
+\label{sec:sensitivity_prelims}
+
+Phân tích độ nhạy đo mức thay đổi của đầu ra khi đầu vào bị nhiễu động và là cơ sở toán học của các toán tử gán đóng góp khái niệm ở \cref{sec:concept_attribution}.
+Với một hàm vô hướng $G : \R^{k} \to \R$, hai kết quả nền tảng dưới đây liên hệ biến thiên đầu vào với thay đổi của đầu ra.
+
+Kết quả thứ nhất liên hệ đạo hàm với thay đổi hữu hạn của đầu ra.
+Nếu $G$ khả vi liên tục, tích phân đạo hàm dọc đoạn thẳng nối điểm cơ sở $\vect{u}'$ với $\vect{u}$ cho
+\begin{equation}
+  \label{eq:path_integral}
+  G(\vect{u}) - G(\vect{u}') = \sum_{i=1}^{k} (u_i - u'_i) \int_{0}^{1} \frac{\partial G}{\partial u_i}\bigl(\vect{u}' + \alpha(\vect{u} - \vect{u}')\bigr) \,\mathrm{d}\alpha.
+\end{equation}
+Đẳng thức này phân bổ chính xác toàn bộ thay đổi của đầu ra cho từng tọa độ, trong khi đạo hàm tại một điểm chỉ mô tả lân cận của điểm đó.
+
+Kết quả thứ hai phân rã phương sai thay vì phân rã giá trị.
+Giả sử các biến ngẫu nhiên $m_1, \dots, m_k$ độc lập và $Y = G(m_1, \dots, m_k)$ có phương sai hữu hạn.
+Khi đó phân rã Sobol--Hoeffding viết $Y$ một cách duy nhất thành tổng các thành phần trực giao $G_S$ chỉ phụ thuộc các biến có chỉ số trong $S$, kéo theo~\cite{sobol2001global,chastaing2012generalized}
+\begin{equation}
+  \label{eq:sobol_decomposition}
+  \Var(Y) = \sum_{\emptyset \ne S \subseteq \{1, \dots, k\}} \Var(G_S),
+  \qquad
+  \mathrm{S}^{\mathrm{tot}}_i = \frac{\sum_{S \ni i} \Var(G_S)}{\Var(Y)} = \frac{\E\bigl[\Var(Y \mid \vect{m}_{\sim i})\bigr]}{\Var(Y)},
+\end{equation}
+trong đó $\vect{m}_{\sim i}$ gồm mọi biến trừ $m_i$.
+Chỉ số Sobol toàn phần $\mathrm{S}^{\mathrm{tot}}_i$~\cite{homma1996importance} gộp ảnh hưởng riêng của biến $i$ và mọi tương tác có biến này tham gia.
+Giả thiết độc lập là thiết yếu: khi các biến phụ thuộc nhau, phương sai chứa thêm các số hạng hiệp phương sai và chỉ số mất cách diễn giải trên~\cite{chastaing2012generalized}.
+
+Hai kết quả này tương ứng với hai cách hiểu về \enquote{quan trọng}: phân bổ giá trị của một dự đoán cụ thể, hoặc phân bổ độ biến thiên của dự đoán khi khái niệm bị nhiễu động.
+\Cref{sec:optimality_guarantees} cho thấy hai cách hiểu này có thể xếp hạng khái niệm khác nhau ngay cả khi nhánh suy luận là tuyến tính.
+
 \section{Hình thức hóa bài toán gán đóng góp trong không gian khái niệm}
 \label{sec:concept_attribution}
 
@@ -31,7 +57,7 @@ Với từ điển $\mat{V}$ cố định, ký hiệu $g_{\mat{V}}(\vect{u}) \co
 Toán tử gán đóng góp khái niệm là ánh xạ $\vect{\varphi} : \R^{k} \to \R^{k}$ gán cho mỗi khái niệm $i$ một điểm số $\varphi_i(\vect{u})$.
 Cách phát biểu này của \textcite{fel2023holistic} cho phép dùng lại mọi phương pháp gán đóng góp vốn được thiết kế cho điểm ảnh, chỉ cần thay điểm ảnh bằng hệ số khái niệm.
 
-Một số toán tử so sánh $\vect{u}$ với điểm cơ sở (\emph{baseline}) $\vect{u}'$ đại diện cho trạng thái không có khái niệm; báo cáo lấy $\vect{u}' = \vect{0}$ nếu không nêu khác.
+Một số toán tử so sánh $\vect{u}$ với điểm cơ sở $\vect{u}'$ đại diện cho trạng thái không có khái niệm; báo cáo lấy $\vect{u}' = \vect{0}$ nếu không nêu khác.
 Với tập chỉ số $S \subseteq \{1, \dots, k\}$, ký hiệu $\vect{u}_{S}$ là vector giữ các tọa độ thuộc $S$ và đặt các tọa độ còn lại bằng không, còn $\vect{u}_{\setminus S}$ là vector đặt các tọa độ thuộc $S$ bằng không.
 \Cref{tab:attribution_operators} đối chiếu các toán tử chính theo ba họ.
 Chi phí được tính cho một mẫu, với $T$ là số bước tích phân và $N$ là số mẫu nhiễu hoặc số mặt nạ.
@@ -48,17 +74,17 @@ Cột tương tác cho biết điểm số có phản ánh tương tác giữa c
     \midrule
     \multicolumn{5}{@{}l}{\emph{Họ đạo hàm và tích phân đường dẫn}} \\
     \addlinespace[2pt]
-    Đạo hàm~\cite{simonyan2013deep} & $\partial_i g_{\mat{V}}(\vect{u})$ & 1 lượt ngược & Không & Không \\
+    Gradient~\cite{simonyan2013deep} & $\partial_i g_{\mat{V}}(\vect{u})$ & 1 lượt ngược & Không & Không \\
     \addlinespace
-    Đạo hàm $\times$ đầu vào~\cite{shrikumar2017learning} & $u_i\, \partial_i g_{\mat{V}}(\vect{u})$ & 1 lượt ngược & Không & Không \\
+    Gradient $\times$ Input~\cite{shrikumar2017learning} & $u_i\, \partial_i g_{\mat{V}}(\vect{u})$ & 1 lượt ngược & Không & Không \\
     \addlinespace
     SmoothGrad~\cite{smilkov2017smoothgrad} & $\E_{\vect{\delta}}\bigl[\partial_i g_{\mat{V}}(\vect{u} + \vect{\delta})\bigr]$ & $N$ lượt ngược & Không & Không \\
     \addlinespace
-    Tích phân đạo hàm~\cite{sundararajan2017axiomatic} & $(u_i - u'_i) \int_{0}^{1} \partial_i g_{\mat{V}}(\vect{u}' + \alpha(\vect{u} - \vect{u}'))\,\mathrm{d}\alpha$ & $T$ lượt ngược & Có, gộp chung & Có \\
+    Integrated Gradients~\cite{sundararajan2017axiomatic} & $(u_i - u'_i) \int_{0}^{1} \partial_i g_{\mat{V}}(\vect{u}' + \alpha(\vect{u} - \vect{u}'))\,\mathrm{d}\alpha$ & $T$ lượt ngược & Có, gộp chung & Có \\
     \midrule
     \multicolumn{5}{@{}l}{\emph{Họ nhiễu động và che khuất}} \\
     \addlinespace[2pt]
-    Che khuất~\cite{zeiler2014visualizing} & $g_{\mat{V}}(\vect{u}) - g_{\mat{V}}(\vect{u}_{\setminus \{i\}})$ & $k + 1$ lượt xuôi & Một phần & Không \\
+    Occlusion~\cite{zeiler2014visualizing} & $g_{\mat{V}}(\vect{u}) - g_{\mat{V}}(\vect{u}_{\setminus \{i\}})$ & $k + 1$ lượt xuôi & Một phần & Không \\
     \addlinespace
     RISE~\cite{petsiuk2018rise} & $\E_{\vect{m}}\bigl[g_{\mat{V}}(\vect{u} \odot \vect{m}) \mid m_i = 1\bigr]$ & $N$ lượt xuôi & Có, lấy trung bình & Không \\
     \addlinespace
@@ -77,7 +103,7 @@ Cột tương tác cho biết điểm số có phản ánh tương tác giữa c
 \label{sec:operator_families}
 
 Họ thứ nhất dựa trên đạo hàm.
-Đạo hàm $\partial_i g_{\mat{V}}(\vect{u}) = \nabla g(\vect{u}\mat{V}\T) \cdot \vect{v}_i$ chính là đạo hàm theo hướng khái niệm, đại lượng được kiểm định bằng vector kích hoạt khái niệm (\emph{Testing with Concept Activation Vectors}, TCAV) sử dụng~\cite{kim2018interpretability}.
+Đạo hàm $\partial_i g_{\mat{V}}(\vect{u}) = \nabla g(\vect{u}\mat{V}\T) \cdot \vect{v}_i$ chính là đạo hàm theo hướng khái niệm, đại lượng được TCAV sử dụng~\cite{kim2018interpretability}.
 Điểm TCAV của lớp $c$ chỉ giữ lại dấu của đạo hàm này:
 \begin{equation}
   \label{eq:tcav}
@@ -90,9 +116,9 @@ Khác biệt này quan trọng ở tầng kề cuối: khi $g$ tuyến tính, $\
 Nhân đạo hàm với $u_i$ loại bỏ sự phụ thuộc này, và tích phân dọc đường dẫn theo \cref{eq:path_integral} bảo đảm thêm rằng tổng điểm bằng đúng thay đổi của đầu ra.
 
 Họ thứ hai can thiệp trực tiếp lên hệ số khái niệm và chỉ cần các lượt suy luận xuôi.
-Che khuất loại bỏ từng khái niệm khi mọi khái niệm khác vẫn có mặt, nên có thể bỏ sót hai khái niệm dư thừa thay thế được cho nhau.
+Occlusion loại bỏ từng khái niệm khi mọi khái niệm khác vẫn có mặt, nên có thể bỏ sót hai khái niệm dư thừa thay thế được cho nhau.
 RISE và Shapley khắc phục điều này bằng cách lấy trung bình trên nhiều ngữ cảnh.
-ConceptSHAP cũng dùng giá trị Shapley nhưng cho một đại lượng khác: hàm được phân bổ là điểm đầy đủ (\emph{completeness score}) của tập khái niệm chứ không phải logit của một mẫu~\cite{yeh2020completeness}.
+ConceptSHAP cũng dùng giá trị Shapley nhưng cho một đại lượng khác: hàm được phân bổ là điểm đầy đủ của tập khái niệm chứ không phải logit của một mẫu~\cite{yeh2020completeness}.
 
 Họ thứ ba đo độ biến thiên của đầu ra dưới mặt nạ ngẫu nhiên $\vect{m}$.
 CRAFT dùng chỉ số Sobol toàn phần với các $m_i$ độc lập, phân phối đều trên $[0, 1]$, ước lượng bằng công thức của \textcite{jansen1999analysis}~\cite{fel2023craft}.
@@ -105,16 +131,16 @@ Cả hai chỉ số đều không âm nên không phân biệt được khái ni
 \label{sec:axioms_limits}
 
 Các tiên đề giúp lựa chọn toán tử có cơ sở hơn là dựa vào trực giác.
-Tích phân đạo hàm thỏa mãn tính đầy đủ, tuyến tính, bất biến với cách cài đặt và độ nhạy~\cite{sundararajan2017axiomatic}.
-Đạo hàm đơn thuần vi phạm tiên đề độ nhạy: với $f(x) = 1 - \mathrm{ReLU}(1 - x)$, đầu ra thay đổi từ \num{0} lên \num{1} khi $x$ đi từ \num{0} đến \num{2}, nhưng đạo hàm tại $x = 2$ bằng không.
-Khẳng định rằng tích phân đạo hàm là phương pháp \emph{duy nhất} thỏa mãn các tiên đề cần được hiểu thận trọng, vì \textcite{lundstrom2022rigorous} chỉ ra rằng chứng minh ban đầu không áp dụng cho mạng sâu nếu thiếu một giả thiết bổ sung về tính đơn điệu.
+Integrated Gradients thỏa mãn tính đầy đủ, tuyến tính, bất biến với cách cài đặt và độ nhạy~\cite{sundararajan2017axiomatic}.
+Gradient đơn thuần vi phạm tiên đề độ nhạy: với $f(x) = 1 - \mathrm{ReLU}(1 - x)$, đầu ra thay đổi từ \num{0} lên \num{1} khi $x$ đi từ \num{0} đến \num{2}, nhưng đạo hàm tại $x = 2$ bằng không.
+Khẳng định rằng Integrated Gradients là phương pháp \emph{duy nhất} thỏa mãn các tiên đề cần được hiểu thận trọng, vì \textcite{lundstrom2022rigorous} chỉ ra rằng chứng minh ban đầu không áp dụng cho mạng sâu nếu thiếu một giả thiết bổ sung về tính đơn điệu.
 
 Các toán tử trên cũng chỉ trùng nhau trong những điều kiện hẹp.
-\textcite{ancona2018towards} chứng minh rằng các phương pháp dựa trên đạo hàm và che khuất cùng dự báo đúng thay đổi đầu ra cho mọi tập con đặc trưng bị xóa khi và chỉ khi mô hình tuyến tính.
-Với mạng ReLU, đạo hàm nhân đầu vào trùng với tích phân đạo hàm nếu mạng không có độ lệch~\cite{hesse2021fast}; độ lệch ở các tầng ẩn phá vỡ đẳng thức này.
+\textcite{ancona2018towards} chứng minh rằng các phương pháp dựa trên đạo hàm và Occlusion cùng dự báo đúng thay đổi đầu ra cho mọi tập con đặc trưng bị xóa khi và chỉ khi mô hình tuyến tính.
+Với mạng ReLU, Gradient $\times$ Input trùng với Integrated Gradients nếu mạng không có độ lệch~\cite{hesse2021fast}; độ lệch ở các tầng ẩn phá vỡ đẳng thức này.
 
 Ngoài mô hình tuyến tính, tính đầy đủ không đảm bảo giải thích đúng hành vi cục bộ.
-\textcite{bilodeau2024impossibility} chứng minh rằng với lớp mô hình đủ phong phú, mọi phương pháp đầy đủ và cộng tính, gồm cả tích phân đạo hàm và Shapley, có thể không tốt hơn đoán ngẫu nhiên khi dùng để suy luận mô hình phản ứng ra sao quanh một mẫu.
+\textcite{bilodeau2024impossibility} chứng minh rằng với lớp mô hình đủ phong phú, mọi phương pháp đầy đủ và cộng tính, gồm cả Integrated Gradients và Shapley, có thể không tốt hơn đoán ngẫu nhiên khi dùng để suy luận mô hình phản ứng ra sao quanh một mẫu.
 Kết quả này không áp dụng cho nhánh suy luận tuyến tính, nhưng là lời cảnh báo khi phân rã ở các tầng sớm hơn.
 Các toán tử nhân với đầu vào còn có một rủi ro khác: \textcite{adebayo2018sanity} cho thấy trên điểm ảnh, cấu trúc của đầu vào có thể lấn át đạo hàm, nhất là khi đầu vào thưa.
 Hệ số khái niệm thường thưa, nên cần kiểm tra xem điểm số có thực sự thay đổi khi tham số mô hình bị ngẫu nhiên hóa hay không.
@@ -125,11 +151,11 @@ Trong không gian khái niệm, điểm cơ sở bằng không có ý nghĩa t�
 \label{sec:concept_faithfulness}
 
 Nhiều toán tử cho kết quả khác nhau trên cùng một mẫu, nên cần tiêu chí để đánh giá chúng.
-Độ trung thực (\emph{faithfulness}) đo mức phù hợp giữa điểm quan trọng và thay đổi thực tế của đầu ra khi khái niệm bị can thiệp.
+Độ trung thực đo mức phù hợp giữa điểm quan trọng và thay đổi thực tế của đầu ra khi khái niệm bị can thiệp.
 \textcite{fel2023holistic} chuyển ba thước đo quen thuộc từ điểm ảnh sang không gian khái niệm.
 
 Gọi $\pi$ là thứ tự sắp xếp các khái niệm theo $\varphi_i(\vect{u})$ giảm dần, và $S_r = \{\pi(1), \dots, \pi(r)\}$ là tập $r$ khái niệm đứng đầu, với $S_0 = \emptyset$.
-Phép xóa khái niệm (\emph{Concept Deletion}, C-Deletion) lần lượt đặt các hệ số về không, còn phép chèn khái niệm (\emph{Concept Insertion}, C-Insertion) xuất phát từ vector không và khôi phục dần các hệ số, cả hai đều bắt đầu từ khái niệm quan trọng nhất:
+C-Deletion (xóa dần khái niệm) lần lượt đặt các hệ số về không, còn C-Insertion (chèn dần khái niệm) xuất phát từ vector không và khôi phục dần các hệ số, cả hai đều bắt đầu từ khái niệm quan trọng nhất:
 \begin{equation}
   \label{eq:deletion_insertion}
   \mathrm{CDel}(\vect{\varphi}) = \frac{1}{k + 1} \sum_{r=0}^{k} g_{\mat{V}}\bigl(\vect{u}_{\setminus S_r}\bigr),
@@ -140,7 +166,7 @@ Hai đại lượng này là diện tích dưới đường cong điểm dự đ
 Giá trị xóa càng thấp và giá trị chèn càng cao thì thứ tự khái niệm càng trung thực.
 
 Hai thước đo trên chỉ phụ thuộc vào thứ tự của điểm số.
-Tương quan nhiễu động (\emph{Perturbation Fidelity}, C-$\mu$Fidelity), phát triển từ thước đo của \textcite{bhatt2020evaluating}, xét thêm độ lớn tương đối bằng hệ số tương quan Pearson $\rho$ trên các tập con $S$ có cùng kích thước $m$:
+C-$\mu$Fidelity, phát triển từ thước đo tương quan nhiễu động của \textcite{bhatt2020evaluating}, xét thêm độ lớn tương đối bằng hệ số tương quan Pearson $\rho$ trên các tập con $S$ có cùng kích thước $m$:
 \begin{equation}
   \label{eq:mu_fidelity}
   \mu\mathrm{F}_m(\vect{\varphi}) = \underset{\abs{S} = m}{\rho}\Bigl( \sum_{i \in S} \varphi_i(\vect{u}),\; g_{\mat{V}}(\vect{u}) - g_{\mat{V}}\bigl(\vect{u}_{\setminus S}\bigr) \Bigr),
@@ -158,8 +184,7 @@ Vì vậy nên báo cáo đồng thời nhiều thước đo và nêu rõ đầu
 \section{Điều kiện đảm bảo tối ưu lý thuyết tại tầng tuyến tính cuối}
 \label{sec:optimality_guarantees}
 
-Mục này chỉ ra rằng khi phân rã tại tầng kề cuối, câu hỏi \enquote{toán tử nào trung thực nhất} có câu trả lời chính xác.
-Tại tầng này $y = \vect{a}\mat{W} + b$, nên theo \cref{eq:logit_contribution} điểm dự đoán là tổng các đóng góp riêng lẻ:
+Khi phân rã tại tầng kề cuối, nhánh suy luận có dạng tuyến tính $y = \vect{a}\mat{W} + b$, nên theo \cref{eq:logit_contribution} điểm dự đoán là tổng các đóng góp riêng lẻ:
 \begin{equation}
   \label{eq:additive_head}
   g_{\mat{V}}(\vect{u}) = \vect{u}\mat{V}\T\mat{W} + b = b + \sum_{i=1}^{k} w_i.
@@ -170,8 +195,8 @@ Tại tầng này $y = \vect{a}\mat{W} + b$, nên theo \cref{eq:logit_contributi
 
 Thay \cref{eq:additive_head} vào các định nghĩa ở \cref{tab:attribution_operators}, với điểm cơ sở bằng không, cho các dạng đóng trong \cref{tab:closed_forms}; phần dẫn xuất nằm ở \cref{app:formulas}.
 Các toán tử chia thành ba nhóm.
-Đạo hàm nhân đầu vào, tích phân đạo hàm, che khuất và Shapley cùng bằng đúng $w_i$, còn RISE là hàm affine tăng của $w_i$.
-Đạo hàm và SmoothGrad bằng $\vect{v}_i\T\mat{W}$, bỏ qua mức hiện diện $u_i$ nên cho cùng kết quả với mọi ảnh.
+Gradient $\times$ Input, Integrated Gradients, Occlusion và Shapley cùng bằng đúng $w_i$, còn RISE là hàm affine tăng của $w_i$.
+Gradient và SmoothGrad bằng $\vect{v}_i\T\mat{W}$, bỏ qua mức hiện diện $u_i$ nên cho cùng kết quả với mọi ảnh.
 Chỉ số Sobol tỷ lệ với $w_i^{2}$ nên xếp hạng theo $\abs{w_i}$, mất dấu.
 
 Bảng này kèm một ví dụ số với $k = 4$, $\vect{u} = (3;\, 2;\, 1;\, 1{,}5)$, $\mat{V}\T\mat{W} = (0{,}1;\, 1;\, 1{,}5;\, {-1{,}2})$ và $b = 0$, suy ra $\vect{w} = (0{,}3;\, 2;\, 1{,}5;\, {-1{,}8})$.
@@ -187,12 +212,12 @@ Chữ đậm biểu thị giá trị tối ưu.
     \toprule
     \textbf{Toán tử} & \textbf{Dạng đóng của $\varphi_i$} & \textbf{Thứ tự} & {$\mathrm{CIns} \uparrow$} & {$\mathrm{CDel} \downarrow$} & {$\mu\mathrm{F}_m \uparrow$} \\
     \midrule
-    Đạo hàm $\times$ đầu vào & $w_i$ & 2, 3, 1, 4 & \bfseries 2.26 & \bfseries -0.26 & \bfseries 1.00 \\
-    Tích phân đạo hàm & $w_i$ & 2, 3, 1, 4 & \bfseries 2.26 & \bfseries -0.26 & \bfseries 1.00 \\
-    Che khuất, Shapley & $w_i$ & 2, 3, 1, 4 & \bfseries 2.26 & \bfseries -0.26 & \bfseries 1.00 \\
+    Gradient $\times$ Input & $w_i$ & 2, 3, 1, 4 & \bfseries 2.26 & \bfseries -0.26 & \bfseries 1.00 \\
+    Integrated Gradients & $w_i$ & 2, 3, 1, 4 & \bfseries 2.26 & \bfseries -0.26 & \bfseries 1.00 \\
+    Occlusion, Shapley & $w_i$ & 2, 3, 1, 4 & \bfseries 2.26 & \bfseries -0.26 & \bfseries 1.00 \\
     RISE & $b + q \sum_j w_j + (1 - q) w_i$ & 2, 3, 1, 4 & \bfseries 2.26 & \bfseries -0.26 & \bfseries 1.00 \\
     \addlinespace
-    Đạo hàm, SmoothGrad & $\vect{v}_i\T\mat{W}$ & 3, 2, 1, 4 & 2.16 & -0.16 & 0.96 \\
+    Gradient, SmoothGrad & $\vect{v}_i\T\mat{W}$ & 3, 2, 1, 4 & 2.16 & -0.16 & 0.96 \\
     Sobol toàn phần & $w_i^{2} / \sum_j w_j^{2}$ & 2, 4, 3, 1 & 1.18 & 0.82 & 0.09 \\
     \addlinespace
     Hệ số kích hoạt & $u_i$ & 1, 2, 4, 3 & 1.02 & 0.98 & -0.01 \\
@@ -283,7 +308,7 @@ Nhận xét này, cùng với tính cộng tính của \cref{eq:additive_head}, 
     \item[(ii)] Nếu cả $\vect{\varphi}(\vect{u})$ và $\vect{w}$ đều có ít nhất hai tọa độ khác nhau, thì với mọi $1 \le m \le k - 1$, $\mu\mathrm{F}_m(\vect{\varphi})$ bằng hệ số tương quan Pearson giữa hai vector $\vect{\varphi}(\vect{u})$ và $\vect{w}$.
     Do đó $\mu\mathrm{F}_m(\vect{\varphi}) = 1$ khi và chỉ khi $\varphi_i(\vect{u}) = \alpha w_i + \beta_0$ với $\alpha > 0$ và $\beta_0$ không phụ thuộc $i$.
   \end{enumerate}
-  Đạo hàm nhân đầu vào, tích phân đạo hàm, che khuất, Shapley và RISE thỏa mãn cả hai điều kiện.
+  Gradient $\times$ Input, Integrated Gradients, Occlusion, Shapley và RISE thỏa mãn cả hai điều kiện.
 \end{theorem}
 
 Định lý phát triển từ kết quả của \textcite{fel2023holistic}, chứng minh đầy đủ nằm ở \cref{app:proofs} và cấu trúc lập luận được tóm tắt ở \cref{fig:proof_structure}.
@@ -328,7 +353,7 @@ Chỉ số Sobol thỏa mãn phần (i) khi mọi $w_i \ge 0$, nhưng mất đ�
 \subsection{Ý nghĩa và phạm vi của đảm bảo}
 \label{sec:guarantee_scope}
 
-Định lý cho phép chọn toán tử theo chi phí tại tầng kề cuối: đạo hàm nhân đầu vào chỉ cần một lượt lan truyền ngược mà vẫn đạt cùng độ trung thực với các phương pháp tốn kém hơn.
+Định lý cho phép chọn toán tử theo chi phí tại tầng kề cuối: Gradient $\times$ Input chỉ cần một lượt lan truyền ngược mà vẫn đạt cùng độ trung thực với các phương pháp tốn kém hơn.
 Tuy nhiên, có ba giới hạn cần nêu rõ.
 
 Thứ nhất, đảm bảo áp dụng cho logit.
@@ -350,7 +375,7 @@ Mức suy giảm có thể được chặn theo độ cong của $g_{\mat{V}}$.
 \begin{proposition}[Cận sai lệch khi nhánh suy luận trơn]
   \label{prop:smooth_bound}
   Giả sử $g_{\mat{V}}$ có đạo hàm liên tục Lipschitz với hằng số $\beta$ trên hình hộp chứa mọi vector $\vect{u}_{\setminus S}$, và điểm cơ sở bằng không.
-  Ký hiệu $\varphi^{\mathrm{GI}}_i = u_i\, \partial_i g_{\mat{V}}(\vect{u})$, còn $\varphi^{\mathrm{OC}}_i$ và $\varphi^{\mathrm{IG}}_i$ là điểm theo che khuất và tích phân đạo hàm.
+  Ký hiệu $\varphi^{\mathrm{GI}}_i = u_i\, \partial_i g_{\mat{V}}(\vect{u})$, còn $\varphi^{\mathrm{OC}}_i$ và $\varphi^{\mathrm{IG}}_i$ là điểm theo Occlusion và Integrated Gradients.
   Khi đó:
   \begin{enumerate}
     \item[(a)] $\abs{\varphi^{\mathrm{OC}}_i - \varphi^{\mathrm{GI}}_i} \le \frac{\beta}{2} u_i^{2}$ và $\abs{\varphi^{\mathrm{IG}}_i - \varphi^{\mathrm{GI}}_i} \le \frac{\beta}{2} \abs{u_i}\, \norm[2]{\vect{u}}$ với mọi $i$.
@@ -373,7 +398,7 @@ Các kết quả của \textcite{ancona2018towards} và \textcite{bilodeau2024im
 Quan sát thực nghiệm phù hợp một phần với phân tích này.
 Trên ResNet-50, \textcite{fel2023holistic} báo cáo C-Deletion và C-$\mu$Fidelity trung bình của tám toán tử tốt dần về phía các khối cuối.
 Tuy nhiên, theo đồ thị của nghiên cứu này, C-Insertion trung bình đạt đỉnh ở khối áp chót rồi giảm nhẹ ở khối cuối.
-Cũng tại khối cuối, C-$\mu$Fidelity của che khuất chỉ khoảng \num{0.66}, trong khi tích phân đạo hàm gần bằng \num{1}, dù \cref{thm:linear_optimality} dự báo hai giá trị này bằng nhau.
+Cũng tại khối cuối, C-$\mu$Fidelity của Occlusion chỉ khoảng \num{0.66}, trong khi Integrated Gradients gần bằng \num{1}, dù \cref{thm:linear_optimality} dự báo hai giá trị này bằng nhau.
 Công trình gốc không giải thích khác biệt này; nó có thể đến từ việc thiết lập đo không trùng khớp với giả thiết của định lý, nên đồ thị chưa thể được xem là bằng chứng thực nghiệm cho định lý.
 
 Tóm lại, tại tầng kề cuối, việc chọn toán tử có lời giải chính xác và rẻ, còn câu hỏi đáng quan tâm chuyển sang chất lượng của từ điển.

@@ -1,17 +1,13 @@
 \chapter{Phát triển nghiên cứu và các thách thức mở}
 \label{sec:research_dev_and_challenges}
 
-Từ năm 2023, bài toán trích xuất khái niệm và ước lượng độ quan trọng khái niệm mở rộng mạnh mẽ từ mạng tích chập sang mô hình Transformer thị giác, mô hình đa phương thức và mô hình ngôn ngữ lớn.
-Chương này gồm hai phần chính: \cref{sec:post2023_developments} hệ thống hóa các hướng phát triển nghiên cứu từ năm 2023 đến nay, còn \cref{sec:open_challenges} phân tích bốn nhóm thách thức mở cốt lõi cùng các bằng chứng phản biện tương ứng.
-
 \section{Các phát triển nghiên cứu từ năm 2023 đến nay}
 \label{sec:post2023_developments}
 
 \Cref{fig:publication_trend} cho thấy số công trình liên quan tăng ở cả hai chủ đề, nhưng với tốc độ khác nhau.
 Số công trình về giải thích dựa trên khái niệm và trích xuất khái niệm tăng từ \num{46} năm 2023 lên \num{63} năm 2025.
-Trong cùng giai đoạn, số công trình nghiên cứu khả năng diễn giải của bộ tự mã hóa thưa (SAE) tăng từ \num{10} lên \num{260}, gấp \num{26} lần sau hai năm.
-Số liệu được thống kê theo từ khóa trên tiêu đề và tóm tắt trong cơ sở dữ liệu OpenAlex, truy vấn ngày 16/12/2026, nên năm 2026 (đánh dấu *) chưa đầy đủ.
-Thống kê gồm cả mô hình ngôn ngữ lẫn thị giác máy tính, do đó chỉ phản ánh tốc độ phát triển tương đối giữa hai nhánh nghiên cứu.
+Trong cùng giai đoạn, số công trình nghiên cứu khả năng diễn giải của SAE tăng từ \num{10} lên \num{260}, gấp \num{26} lần sau hai năm.
+Số liệu được thống kê theo nhóm từ khóa chuyên ngành trên tiêu đề và tóm tắt trong cơ sở dữ liệu OpenAlex (bao gồm cả mô hình ngôn ngữ lẫn thị giác máy tính, trong đó dữ liệu năm 2026 đánh dấu * chưa đầy đủ), phản ánh tốc độ phát triển tương đối giữa hai nhánh nghiên cứu.
 
 \begin{figure}[htbp]
   \centering
@@ -68,7 +64,7 @@ Do nhiều kết quả về SAE hiện mới được kiểm chứng trên mô h
     \addlinespace
     Đặt tên khái niệm & CLIP-Dissect~\cite{oikarinen2023clipdissect}, SpLiCE~\cite{bhalla2024interpreting}, \textcite{zaigrajew2025interpreting} & Gán nhãn bằng không gian CLIP mà không cần dữ liệu khái niệm có nhãn & Phụ thuộc bộ từ vựng và mô hình đặt tên \\
     \addlinespace
-    Cấu trúc xuyên tầng & VCC~\cite{kowal2024visual}, mạch đặc trưng thưa$^\dagger$~\cite{marks2025sparse} & Nối khái niệm giữa các tầng thành đồ thị & Chi phí cao, còn phần sai số chưa được từ điển giải thích \\
+    Cấu trúc xuyên tầng & VCC~\cite{kowal2024visual}, sparse feature circuits$^\dagger$~\cite{marks2025sparse} & Nối khái niệm giữa các tầng thành đồ thị & Chi phí cao, còn phần sai số chưa được từ điển giải thích \\
     \addlinespace
     Xóa và điều hướng khái niệm & LEACE$^\dagger$~\cite{belrose2023leace}, \textcite{joseph2025steering}, \textcite{pach2025sparse}, AxBench$^\dagger$~\cite{wu2025axbench} & Kiểm chứng vai trò của khái niệm bằng can thiệp & Phần lớn đặc trưng không điều hướng được \\
     \addlinespace
@@ -80,16 +76,16 @@ Do nhiều kết quả về SAE hiện mới được kiểm chứng trên mô h
 \subsection{Học từ điển thưa quá hoàn chỉnh ở quy mô lớn}
 \label{sec:overcomplete_sae}
 
-Động lực chính của hướng này là giả thuyết chồng chất đặc trưng (\emph{superposition}), theo đó mạng có thể biểu diễn nhiều đặc trưng thưa hơn số chiều của không gian ẩn~\cite{elhage2022toy}.
+Động lực chính của hướng này là giả thuyết superposition, theo đó mạng có thể biểu diễn nhiều đặc trưng thưa hơn số chiều của không gian ẩn~\cite{elhage2022toy}.
 Khi đó một nơ-ron riêng lẻ kích hoạt trong nhiều ngữ cảnh không liên quan, và từ điển quá hoàn chỉnh ($k > p$) trở thành lựa chọn tự nhiên để tách các đặc trưng.
 \textcite{cunningham2024sparse} cho thấy SAE huấn luyện trên kích hoạt của mô hình ngôn ngữ tạo ra các đặc trưng dễ diễn giải hơn so với các hướng tìm bằng những phương pháp khác.
 
 Các biến thể sau đó khác nhau chủ yếu ở cách áp đặt ràng buộc thưa trong \cref{eq:dict_learning}:
 \begin{itemize}
-  \item \textbf{SAE có cổng (\emph{Gated SAE}):} Tách việc chọn đặc trưng khỏi việc ước lượng độ lớn, nhờ đó khắc phục hiện tượng co rút (\emph{shrinkage}) do điều chuẩn $\ell_1$ và chỉ cần khoảng một nửa số đặc trưng kích hoạt để đạt chất lượng tái tạo tương đương~\cite{rajamanoharan2024improving}.
+  \item \textbf{Gated SAE:} Tách việc chọn đặc trưng khỏi việc ước lượng độ lớn, nhờ đó khắc phục hiện tượng co rút hệ số do điều chuẩn $\ell_1$ và chỉ cần khoảng một nửa số đặc trưng kích hoạt để đạt chất lượng tái tạo tương đương~\cite{rajamanoharan2024improving}.
   \item \textbf{TopK SAE:} Chỉ giữ $K$ hệ số lớn nhất của mỗi mẫu nên kiểm soát trực tiếp độ thưa.
     \textcite{gao2025scaling} huấn luyện từ điển \num{16} triệu nguyên tử trên kích hoạt của GPT-4 với \num{40} tỷ token.
-  \item \textbf{JumpReLU SAE:} Dùng ngưỡng kích hoạt riêng cho từng đặc trưng và tối ưu trực tiếp chuẩn $\ell_0$ bằng ước lượng đạo hàm xuyên qua (\emph{straight-through estimator})~\cite{rajamanoharan2024jumping}.
+  \item \textbf{JumpReLU SAE:} Dùng ngưỡng kích hoạt riêng cho từng đặc trưng và tối ưu trực tiếp chuẩn $\ell_0$ bằng straight-through estimator~\cite{rajamanoharan2024jumping}.
   \item \textbf{Matryoshka SAE:} Huấn luyện đồng thời nhiều từ điển lồng nhau để giữ cả khái niệm tổng quát lẫn khái niệm chi tiết~\cite{bussmann2025learning}.
 \end{itemize}
 
@@ -102,7 +98,7 @@ Theo ký hiệu của \cref{sec:dictionary_learning}, và lược bỏ độ l�
 \end{equation}
 trong đó $\set{K} = \{k_1 < \cdots < k_L = k\}$ là tập các kích thước từ điển lồng nhau, còn $\mat{U}_{:m}$ và $\mat{V}_{:m}$ gồm $m$ cột đầu của $\mat{U}$ và $\mat{V}$.
 Do $k_1$ nguyên tử đầu phải tự tái tạo được dữ liệu, chúng có xu hướng giữ các khái niệm tổng quát.
-Trên mô hình ngôn ngữ, cách huấn luyện này giảm hiện tượng hấp thụ đặc trưng và cải thiện việc xóa khái niệm có mục tiêu, đổi lại chất lượng tái tạo giảm nhẹ~\cite{bussmann2025learning}.
+Trên mô hình ngôn ngữ, cách huấn luyện này giảm hiện tượng feature absorption và cải thiện việc xóa khái niệm có mục tiêu, đổi lại chất lượng tái tạo giảm nhẹ~\cite{bussmann2025learning}.
 
 So với phân cụm và NMF, SAE khác ở ba điểm.
 Thứ nhất, từ điển được học chung cho mọi lớp thay vì riêng từng lớp như cách dùng phổ biến của ICE và CRAFT\@.
@@ -118,18 +114,38 @@ Kết quả này một lần nữa cho thấy sai số tái tạo không dự b�
 \subsection{Mở rộng sang kiến trúc phi tích chập và mô hình đa phương thức}
 \label{sec:multimodal_vit}
 
-Trên mô hình Transformer thị giác (ViT), khái niệm được học từ kích hoạt của từng mảnh ảnh.
+Trên ViT, khái niệm được học từ kích hoạt của từng mảnh ảnh.
 \textcite{stevens2025interpretable} huấn luyện SAE trên ViT đã đóng băng và chỉnh sửa khái niệm tại từng mảnh ảnh để quan sát thay đổi ở cả phân lớp lẫn phân vùng ngữ nghĩa.
 Các minh họa này mang tính định tính, và chính nhóm tác giả lưu ý rằng việc chọn đặc trưng bằng mắt có nguy cơ thiên vị.
 Từ điển cũng có thể được học chung cho nhiều mô hình.
-SAE phổ quát (\emph{Universal SAE}, USAE) xây dựng một không gian khái niệm dùng chung cho SigLIP, DINOv2 và ViT~\cite{thasarathan2025universal}.
-Khi đối chiếu với từ điển huấn luyện riêng cho từng mô hình, chỉ \qty{38}{\percent} khái niệm của ViT, \qty{26}{\percent} của DINOv2 và \qty{23}{\percent} của SigLIP có khái niệm tương ứng với độ tương đồng cô-sin trên \num{0.5}.
+USAE (\emph{Universal SAE}) xây dựng một không gian khái niệm dùng chung cho SigLIP, DINOv2 và ViT~\cite{thasarathan2025universal}.
+Khi đối chiếu với từ điển huấn luyện riêng cho từng mô hình, chỉ \qty{38}{\percent} khái niệm của ViT, \qty{26}{\percent} của DINOv2 và \qty{23}{\percent} của SigLIP có khái niệm tương ứng với độ tương đồng cosine trên \num{0.5}.
 Điều này cho thấy tập khái niệm thu được chịu chi phối mạnh bởi cả mục tiêu tiền huấn luyện của mô hình nền lẫn cơ chế huấn luyện liên mô hình của từ điển.
 
-Không gian nhúng ảnh--văn bản của CLIP (\emph{Contrastive Language--Image Pre-training}) cho phép đặt tên khái niệm mà không cần dữ liệu khái niệm có nhãn.
+Không gian nhúng ảnh--văn bản của CLIP cho phép đặt tên khái niệm mà không cần dữ liệu khái niệm có nhãn.
 CLIP-Dissect gán nhãn cho toàn bộ nơ-ron ở năm tầng của ResNet-50 trong \num{4} phút, nhanh hơn trên \num{10} lần so với các phương pháp trước đó~\cite{oikarinen2023clipdissect}.
 SpLiCE bỏ qua bước học từ điển: mỗi vector nhúng CLIP được phân rã thưa trên một bộ từ vựng cố định, nên mọi khái niệm đều có tên ngay từ đầu~\cite{bhalla2024interpreting}.
 Đổi lại, các khái niệm nằm ngoài bộ từ vựng cố định gồm cụm một đến hai từ này không thể được phát hiện.
+\Cref{fig:clip_based_methods} so sánh hai cơ chế khai thác không gian nhúng đa phương thức CLIP trong CLIP-Dissect và SpLiCE\@.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.86\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{oikarinen2023_clip_dissect.png}
+    \caption{Quy trình ba bước của CLIP-Dissect đối chiếu ma trận kích hoạt nơ-ron với ma trận tương đồng ảnh--văn bản từ CLIP để gán nhãn khái niệm tự động~\cite{oikarinen2023clipdissect}.}
+    \label{fig:clip_dissect_pipeline}
+  \end{subfigure}
+  \par\medskip
+  \begin{subfigure}[b]{0.95\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{bhalla2024_splice.png}
+    \caption{SpLiCE phân rã tuyến tính thưa và không âm vector nhúng CLIP dày đặc trên một tập khái niệm văn bản quá hoàn chỉnh đã biết tên~\cite{bhalla2024interpreting}.}
+    \label{fig:splice_pipeline}
+  \end{subfigure}
+  \caption[Các phương pháp gắn nhãn và phân rã khái niệm dựa trên không gian CLIP]{Hai cách tiếp cận tiêu biểu khai thác mô hình đa phương thức CLIP\@: (a) gán nhãn nơ-ron không cần dữ liệu khái niệm có nhãn trong CLIP-Dissect (Nguồn: \textcite{oikarinen2023clipdissect}) và (b) phân rã thưa trực tiếp trên từ điển văn bản trong SpLiCE (Nguồn: \textcite{bhalla2024interpreting}).}
+  \label{fig:clip_based_methods}
+\end{figure}
 
 Với từ điển học được, bước đặt tên vẫn là điểm yếu.
 \textcite{zaigrajew2025interpreting} áp dụng đồng thời các tiêu chí kiểm tra tên khái niệm cho SAE trên CLIP với \num{6144} nguyên tử.
@@ -137,28 +153,28 @@ Cấu hình TopK với $K = 64$ chỉ có \num{238} nguyên tử thỏa mãn m�
 Phần lớn từ điển vì thế chưa có tên đáng tin cậy, dù vẫn đóng góp vào tái tạo.
 
 Khái niệm trích xuất từ bộ mã hóa ảnh còn tác động được tới mô hình ngôn ngữ phía sau.
-\textcite{pach2025sparse} đề xuất điểm đơn ngữ nghĩa (\emph{MonoSemanticity score}) phù hợp với lựa chọn của người tham gia trong \qty{82.8}{\percent} trường hợp, và cho thấy việc can thiệp lên một nguyên tử SAE của CLIP làm thay đổi câu trả lời của LLaVA\@.
-Với mô hình sinh ảnh, ConceptAttention dùng tầng chú ý của Transformer khuếch tán để định vị khái niệm văn bản, đạt trung bình tỷ lệ giao trên hợp (\emph{mean Intersection over Union}, mIoU) là \num{71.04} trên ImageNet-Segmentation so với \num{59.90} của bản đồ chú ý chéo trên cùng mô hình Flux~\cite{helbling2025conceptattention}.
+\textcite{pach2025sparse} đề xuất MonoSemanticity score phù hợp với lựa chọn của người đánh giá (con người) trong \qty{82.8}{\percent} trường hợp, và cho thấy việc can thiệp lên một nguyên tử SAE của CLIP làm thay đổi câu trả lời của LLaVA\@.
+Với mô hình sinh ảnh, ConceptAttention dùng tầng chú ý của Transformer khuếch tán để định vị khái niệm văn bản, đạt mIoU là \num{71.04} trên ImageNet-Segmentation so với \num{59.90} của bản đồ chú ý chéo trên cùng mô hình Flux~\cite{helbling2025conceptattention}.
 Phương pháp này định vị các khái niệm do người dùng cung cấp chứ không tự trích xuất khái niệm mới.
 
 \subsection{Hướng tới độ quan trọng đa tầng và can thiệp nhân quả}
 \label{sec:causal_multilayer}
 
 Các phương pháp ở \cref{sec:concept_importance} chấm điểm khái niệm tại một tầng.
-Đồ thị kết nối khái niệm thị giác (\emph{Visual Concept Connectome}, VCC) mở rộng việc này bằng cách trích xuất khái niệm ở nhiều tầng và dùng một biến thể liên tầng của kiểm định bằng vector kích hoạt khái niệm (\emph{Testing with Concept Activation Vectors}, TCAV) để ước lượng trọng số giữa chúng~\cite{kowal2024visual}.
+VCC mở rộng việc này bằng cách trích xuất khái niệm ở nhiều tầng và dùng một biến thể liên tầng của TCAV để ước lượng trọng số giữa chúng~\cite{kowal2024visual}.
 Trên các mô hình được khảo sát, số khái niệm hội tụ về khoảng hai tại tầng cuối, thường tương ứng với tiền cảnh và hậu cảnh.
 Quan sát này gợi ý rằng phân tích riêng tầng cuối có thể bỏ sót cấu trúc hợp thành ở các tầng trước.
 
-Trên mô hình ngôn ngữ, \textcite{marks2025sparse} xây dựng mạch đặc trưng thưa (\emph{sparse feature circuits}) và dùng chúng để loại bỏ tương quan giả.
+Trên mô hình ngôn ngữ, \textcite{marks2025sparse} xây dựng sparse feature circuits và dùng chúng để loại bỏ tương quan giả.
 Trong quy trình SHIFT, con người đánh giá từng đặc trưng của mạch rồi xóa những đặc trưng không liên quan tới nhiệm vụ.
 Độ chính xác trên nhóm kém nhất tăng từ \qty{24.4}{\percent} lên \qty{76.0}{\percent} với Pythia-70M và từ \qty{18.2}{\percent} lên \qty{50.0}{\percent} với Gemma-2-2B\@; khi huấn luyện lại bộ phân lớp sau bước xóa, hai giá trị này đạt \qty{89.0}{\percent} và \qty{92.9}{\percent}.
 Trên Gemma-2-2B, kết quả trước khi huấn luyện lại vẫn thấp hơn \qty{86.7}{\percent} của một phương pháp đối chứng dùng tập khái niệm cho trước.
 
-Xóa khái niệm (\emph{concept erasure}) còn có lời giải lý thuyết trong trường hợp tuyến tính.
+Xóa khái niệm còn có lời giải lý thuyết trong trường hợp tuyến tính.
 LEACE cung cấp phép biến đổi dạng đóng làm cho mọi bộ phân lớp tuyến tính không còn nhận ra khái niệm, đồng thời thay đổi biểu diễn ít nhất có thể~\cite{belrose2023leace}.
 Đảm bảo này không bao gồm các bộ phân lớp phi tuyến.
 
-Điều hướng khái niệm (\emph{concept steering}) đặt ra yêu cầu cao hơn, vì đặc trưng phải vừa phát hiện được khái niệm vừa thay đổi được đầu ra.
+Điều hướng khái niệm đặt ra yêu cầu cao hơn, vì đặc trưng phải vừa phát hiện được khái niệm vừa thay đổi được đầu ra.
 \Cref{tab:steering_benchmark} trình bày kết quả của AxBench trên mô hình ngôn ngữ Gemma-2, lấy trung bình trên bốn cấu hình mô hình--tầng, trong đó hai khả năng này tách rời nhau~\cite{wu2025axbench}.
 Khả năng phát hiện đo bằng AUC, còn khả năng điều hướng đo bằng điểm tổng hợp từ \num{0} đến \num{2} do mô hình ngôn ngữ chấm.
 SAE-A là SAE có chọn đặc trưng theo nhãn, và chữ đậm biểu thị giá trị tốt nhất.
@@ -172,7 +188,7 @@ SAE-A là SAE có chọn đặc trưng theo nhãn, và chữ đậm biểu thị
     \toprule
     \textbf{Phương pháp} & \textbf{Giám sát} & {\textbf{Phát hiện (AUC) $\uparrow$}} & {\textbf{Điều hướng $\uparrow$}} \\
     \midrule
-    Câu lệnh (\emph{prompting})     & Mô tả khái niệm & 0.929 & \bfseries 0.894 \\
+    Prompting     & Mô tả khái niệm & 0.929 & \bfseries 0.894 \\
     Hiệu trung bình (DiffMean)      & Có nhãn         & \bfseries 0.942 & 0.239 \\
     SAE-A                           & Có nhãn         & 0.917 & 0.157 \\
     SAE                             & Không           & 0.695 & 0.165 \\
@@ -186,7 +202,7 @@ Phép so sánh này đặt phương pháp không giám sát cạnh phương phá
 
 Trên dữ liệu ảnh, bằng chứng cho thấy điều hướng khả thi nhưng không phổ quát.
 Với SAE trên CLIP, \num{1322} trong \num{12000} đặc trưng được khảo sát vượt ngưỡng điều hướng~\cite{joseph2025steering}, tương đương khoảng \qty{11}{\percent}.
-\textcite{pach2025sparse} cũng ghi nhận rằng nguyên tử có điểm đơn ngữ nghĩa cao không phải lúc nào cũng tạo ra tác động chính xác khi điều hướng.
+\textcite{pach2025sparse} cũng ghi nhận rằng nguyên tử có MonoSemanticity score cao không phải lúc nào cũng tạo ra tác động chính xác khi điều hướng.
 Với SpLiCE, loại bỏ các khái niệm về nền đất liền nâng độ chính xác của nhóm chim nước trên nền đất liền từ \num{0.48} lên \num{0.60}, trong khi nhóm chim cạn trên nền đất liền chỉ giảm từ \num{0.98} xuống \num{0.97}~\cite{bhalla2024interpreting}.
 
 \subsection{Ứng dụng thực tiễn và đánh giá hướng con người}
@@ -194,39 +210,72 @@ Với SpLiCE, loại bỏ các khái niệm về nền đất liền nâng độ
 
 Trong số các ứng dụng được khảo sát, ảnh y sinh chiếm đa số.
 CytoSAE học từ hơn \num{40000} ảnh tế bào máu và đối chiếu các khái niệm về hình thái với đánh giá của chuyên gia~\cite{dasdelen2025cytosae}.
-Mammo-SAE can thiệp lên các nguyên tử của từ điển và phát hiện rằng mô hình chẩn đoán ung thư vú đôi khi dựa vào các yếu tố nhiễu loạn (\emph{confounding features})~\cite{nakka2025mammosae}.
+Mammo-SAE can thiệp lên các nguyên tử của từ điển và phát hiện rằng mô hình chẩn đoán ung thư vú đôi khi dựa vào các yếu tố nhiễu loạn~\cite{nakka2025mammosae}.
 Trên \num{909873} lát cắt CT và MRI, \textcite{wesp2026sparse} khôi phục được tới \qty{87.8}{\percent} hiệu năng của tác vụ phía sau khi chỉ dùng \num{10} đặc trưng.
 Tên khái niệm trong nghiên cứu này do mô hình ngôn ngữ sinh và kiểm tra, còn đánh giá với chuyên gia được để lại cho bước tiếp theo.
 
 Ở các miền khác, bằng chứng chủ yếu đến từ khái niệm định nghĩa trước.
 Trong viễn thám, \textcite{obadic2024contrastive} dùng TCAV để phân tích mô hình dự đoán thu nhập và chất lượng sống từ ảnh chụp từ trên cao.
 Với xe tự hành, CW-Net gắn quyết định của mô-đun lập kế hoạch quỹ đạo với các khái niệm cho trước và được thử nghiệm trên xe thật, giúp người lái dự đoán hành vi của xe tốt hơn~\cite{kenny2026explainable}.
+\Cref{fig:real_world_applications_survey} tổng hợp trực quan bốn triển khai tiêu biểu trên ba miền ứng dụng này: chẩn đoán tế bào máu, nhũ ảnh ung thư vú, viễn thám kinh tế--xã hội và xe tự hành.
+
+\begin{figure}[p]
+  \centering
+  \begin{subfigure}[b]{0.78\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{app_cytosae.png}
+    \caption{CytoSAE trích xuất khái niệm hình thái tế bào máu và tổng hợp mã vạch khái niệm cấp bệnh nhân trên ảnh huyết học~\cite{dasdelen2025cytosae}.}
+    \label{fig:app_cytosae}
+  \end{subfigure}
+  \par\smallskip
+  \begin{subfigure}[b]{0.68\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{app_mammosae.png}
+    \caption{Mammo-SAE định vị các đặc trưng thưa trên khối u nhũ ảnh nhằm kiểm định yếu tố quyết định và phát hiện nhiễu loạn~\cite{nakka2025mammosae}.}
+    \label{fig:app_mammosae}
+  \end{subfigure}
+  \par\smallskip
+  \begin{subfigure}[b]{0.74\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{app_obadic_remotesensing.png}
+    \caption{Kiểm định khái niệm trên ảnh vệ tinh và ảnh chụp từ trên cao cho bài toán dự đoán thu nhập và chất lượng sống~\cite{obadic2024contrastive}.}
+    \label{fig:app_remotesensing}
+  \end{subfigure}
+  \par\smallskip
+  \begin{subfigure}[b]{0.40\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{app_kenny_cwnet.png}
+    \caption{CW-Net gắn quyết định lập kế hoạch quỹ đạo xe tự hành với các khái niệm giao thông diễn giải được~\cite{kenny2026explainable}.}
+    \label{fig:app_cwnet}
+  \end{subfigure}
+  \caption[Tổng hợp các ứng dụng thực tiễn của giải thích dựa trên khái niệm]{Các ứng dụng thực tiễn tiêu biểu của giải thích dựa trên khái niệm từ năm 2024 đến năm 2026: (a) huyết học với CytoSAE (Nguồn: \textcite{dasdelen2025cytosae}), (b) nhũ ảnh với Mammo-SAE (Nguồn: \textcite{nakka2025mammosae}), (c) ảnh viễn thám (Nguồn: \textcite{obadic2024contrastive}) và (d) lập kế hoạch quỹ đạo xe tự hành với CW-Net (Nguồn: \textcite{kenny2026explainable}).}
+  \label{fig:real_world_applications_survey}
+\end{figure}
 
 Đánh giá với con người cho kết quả không đồng nhất.
-Trong nghiên cứu chẩn đoán u hắc tố của \textcite{chanda2024dermatologistlike}, độ chính xác cân bằng của bác sĩ là \qty{72.3}{\percent} khi chỉ có dự đoán của mô hình và \qty{73.2}{\percent} khi có thêm giải thích; chênh lệch này không có ý nghĩa thống kê ($p = \num{0.34}$, \num{116} người tham gia).
+Trong nghiên cứu chẩn đoán u hắc tố của \textcite{chanda2024dermatologistlike}, độ chính xác cân bằng của bác sĩ là \qty{72.3}{\percent} khi chỉ có dự đoán của mô hình và \qty{73.2}{\percent} khi có thêm giải thích; chênh lệch này không có ý nghĩa thống kê ($p = \num{0.34}$, với \num{116} bác sĩ da liễu tham gia thực nghiệm).
 Ngược lại, mức tin tưởng của bác sĩ tăng trung bình \qty{17.52}{\percent} ($p < \num{0.0001}$).
 Giải thích như vậy có thể làm tăng niềm tin mà không cải thiện độ chính xác chẩn đoán, cho thấy hai đại lượng này cần được đo lường tách biệt.
 
-Do nghiên cứu với con người tốn kém, ConSim thay người tham gia bằng mô hình ngôn ngữ lớn (\emph{Large Language Model}, LLM) để đo khả năng mô phỏng (\emph{simulatability}), tức mức độ giải thích giúp dự đoán đầu ra của mô hình~\cite{poche2025consim}.
+Do nghiên cứu người dùng với con người tốn kém, ConSim thay người đánh giá bằng LLM để đo khả năng mô phỏng (\emph{simulatability}), tức mức độ giải thích giúp dự đoán đầu ra của mô hình~\cite{poche2025consim}.
 Tuy nhiên, một nghiên cứu tiếp theo chỉ ra giới hạn của cách tiếp cận này: LLM có thể tự giải bài toán phân lớp mà không cần giải thích, còn khi ẩn tên lớp thì điểm số lại ưu ái những giải thích làm lộ ánh xạ nhãn~\cite{poche2026limitations}.
 
 \section{Các thách thức mở và giới hạn cốt lõi}
 \label{sec:open_challenges}
 
-Các công trình trên đồng thời làm lộ rõ bốn nhóm thách thức.
-Mỗi mục dưới đây trình bày một nhóm kèm bằng chứng phản biện, sau đó \cref{tab:open_challenges_matrix} tổng hợp nguyên nhân và hướng nghiên cứu tương ứng.
+Các công trình trên làm lộ rõ bốn nhóm thách thức mở, được tổng hợp cùng nguyên nhân gốc rễ, bằng chứng phản biện và hướng nghiên cứu tương ứng trong \cref{tab:open_challenges_matrix}.
 Trong bảng, dấu $\dagger$ ký hiệu bằng chứng trên mô hình ngôn ngữ, còn dấu $\ddagger$ ký hiệu bằng chứng trên giải thích hình ảnh không dựa trên khái niệm trích xuất tự động.
 
 \subsection{Khoảng cách giữa độ trung thực toán học và khả năng hiểu của con người}
 \label{sec:faithfulness_human_gap}
 
 Điểm trung thực cao không đảm bảo rằng giải thích hữu ích cho người dùng.
-Trong thí nghiệm với \num{1150} người tham gia của \textcite{colin2022cannot}, không thước đo trung thực nào dự báo được mức hữu ích thực tế của giải thích.
+Trong thực nghiệm người dùng với \num{1150} tình nguyện viên (con người) của \textcite{colin2022cannot}, không thước đo trung thực nào dự báo được mức hữu ích thực tế của giải thích.
 Nghiên cứu này khảo sát các phương pháp gán đóng góp trên điểm ảnh, nên mới là bằng chứng gián tiếp cho khái niệm.
-HIVE ghi nhận hiện tượng tương tự với bốn phương pháp giải thích hình ảnh: giải thích làm tăng niềm tin ngay cả khi dự đoán sai, và người tham gia chỉ đạt độ chính xác \qty{40}{\percent} khi chọn dự đoán đúng trong bốn phương án~\cite{kim2022hive}.
+HIVE ghi nhận hiện tượng tương tự với bốn phương pháp giải thích hình ảnh: giải thích làm tăng niềm tin ngay cả khi dự đoán sai, và người đánh giá (con người) chỉ đạt độ chính xác \qty{40}{\percent} khi chọn dự đoán đúng trong bốn phương án~\cite{kim2022hive}.
 
 Với khái niệm, số lượng và cách đặt tên là hai rào cản trực tiếp.
-\textcite{ramaswamy2023overlooked} cho thấy tỷ lệ khái niệm được người tham gia nhận ra giảm từ \qty{71.7}{\percent} với \num{8} khái niệm xuống \qty{56.8}{\percent} với \num{32} khái niệm, trong khi từ điển SAE có thể chứa hàng nghìn nguyên tử.
+\textcite{ramaswamy2023overlooked} cho thấy tỷ lệ khái niệm được tình nguyện viên đánh giá nhận ra giảm từ \qty{71.7}{\percent} với \num{8} khái niệm xuống \qty{56.8}{\percent} với \num{32} khái niệm, trong khi từ điển SAE có thể chứa hàng nghìn nguyên tử.
 Độ chính xác khi dự đoán đầu ra của mô hình là \qty{64.8 \pm 23.9}{\percent} với giải thích gồm \num{8} khái niệm, so với \qty{60.0 \pm 30.2}{\percent} với giải thích bằng ví dụ.
 Khi thay tập dữ liệu thăm dò, \num{60} trong \num{123} nơ-ron nhận nhãn khái niệm khác hẳn.
 
@@ -237,7 +286,7 @@ Một tên gọi nghe hợp lý vì thế chưa phải là bằng chứng rằng
 \subsection{Tính không duy nhất, bất ổn và các bệnh lý của học từ điển}
 \label{sec:dictionary_pathologies}
 
-Học từ điển thiếu đảm bảo về tính định danh (\emph{identifiability}): nhiều từ điển khác nhau có thể tái tạo dữ liệu tốt như nhau.
+Học từ điển thiếu đảm bảo về tính định danh: nhiều từ điển khác nhau có thể tái tạo dữ liệu tốt như nhau.
 \textcite{paulo2026sparse} huấn luyện hai SAE có \num{131} nghìn nguyên tử trên cùng dữ liệu kích hoạt của Llama 3 8B và chỉ thay đổi hạt giống; hai từ điển chỉ chia sẻ \qty{30}{\percent} số đặc trưng.
 Trong nghiên cứu này, SAE dùng hàm ReLU ổn định hơn TopK SAE, cùng chiều với kết quả trên DINOv2 ở \cref{tab:sae_tradeoff}.
 \textcite{song2025position} phản biện rằng mức nhất quán \num{0.80} vẫn đạt được với TopK SAE nếu chọn kiến trúc và cách huấn luyện phù hợp.
@@ -246,11 +295,11 @@ Hai nghiên cứu dùng thước đo và cấu hình khác nhau, nên chưa th�
 Ngay cả khi ổn định, các nguyên tử cũng chưa chắc là đơn vị khái niệm cơ bản.
 Ba dạng bệnh lý đã được ghi nhận, chủ yếu trên mô hình ngôn ngữ:
 \begin{itemize}
-  \item \textbf{Phân mảnh khái niệm (\emph{feature splitting}):} Từ điển lớn hơn tách một khái niệm thành nhiều nguyên tử, và các nguyên tử này vẫn phân rã được tiếp.
+  \item \textbf{Feature splitting:} Từ điển lớn hơn tách một khái niệm thành nhiều nguyên tử, và các nguyên tử này vẫn phân rã được tiếp.
     Chẳng hạn, đặc trưng \enquote{Einstein} phân rã thành \enquote{nhà khoa học}, \enquote{nước Đức} và \enquote{người nổi tiếng}~\cite{leask2025sparse}.
-  \item \textbf{Hấp thụ đặc trưng (\emph{feature absorption}):} Một nguyên tử tổng quát ngừng kích hoạt ở những trường hợp đã có nguyên tử chuyên biệt hơn.
+  \item \textbf{Feature absorption:} Một nguyên tử tổng quát ngừng kích hoạt ở những trường hợp đã có nguyên tử chuyên biệt hơn.
     Hiện tượng xuất hiện ở mọi SAE được \textcite{chanin2025absorption} khảo sát, và việc thay đổi kích thước hay độ thưa không đủ để khắc phục.
-  \item \textbf{Nguyên tử chết (\emph{dead atoms}):} Nhiều nguyên tử ngừng kích hoạt hoàn toàn trong quá trình huấn luyện.
+  \item \textbf{Dead atoms:} Nhiều nguyên tử ngừng kích hoạt hoàn toàn trong quá trình huấn luyện.
     Tỷ lệ này có thể lên tới \qty{90}{\percent} nếu không có biện pháp giảm thiểu~\cite{gao2025scaling}.
 \end{itemize}
 
@@ -269,7 +318,7 @@ Một số công trình đã nới lỏng từng giả thiết.
 Với giả thiết thứ nhất, Concept Gradient thay vector khái niệm bằng hàm khái niệm phi tuyến và cho kết quả trùng với CAV, sai khác một hệ số tỷ lệ, khi hàm này là tuyến tính~\cite{bai2023concept}.
 Phương pháp này cần nhãn khái niệm, nên chưa áp dụng trực tiếp được cho trích xuất không giám sát.
 Với giả thiết thứ hai, \textcite{kur2026unifying} chứng minh rằng nếu $g$ liên tục Lipschitz với hằng số $L_g$ thì sai số trung thực bị chặn trên bởi $L_g$ lần sai số tái tạo.
-Khi nhánh dự đoán sau giải mã là hàm affine, ba cách gán đóng góp là chèn, che khuất và tích đạo hàm với đầu vào cho cùng kết quả; khi không affine, chúng có thể khác nhau và chỉ có chặn trên cho phần sai lệch.
+Khi nhánh dự đoán sau giải mã là hàm affine, ba toán tử gán đóng góp là chèn khái niệm, Occlusion và Gradient $\times$ Input cho cùng kết quả; khi không affine, chúng có thể khác nhau và chỉ có chặn trên cho phần sai lệch.
 
 Tuy vậy, hiện vẫn chưa có định lý nào mở rộng đảm bảo tối ưu của \cref{thm:linear_optimality} cho nhánh suy luận $g$ phi tuyến tổng quát.
 Ở mức xuyên tầng, khoảng trống còn lớn hơn.
@@ -278,7 +327,7 @@ Các đồ thị khái niệm hiện được kiểm chứng bằng thực nghi�
 \subsection{Tính nhân quả dưới dịch chuyển phân phối và khả năng mở rộng}
 \label{sec:causal_scalability_gap}
 
-Dịch chuyển phân phối (\emph{distribution shift}) có thể làm hỏng giải thích ngay cả khi dự đoán vẫn đúng.
+Dịch chuyển phân phối có thể làm hỏng giải thích ngay cả khi dự đoán vẫn đúng.
 \textcite{li2023datadriven} ghi nhận độ trung thực của giải thích giảm từ \qty{15.0}{\percent} đến \qty{24.9}{\percent} trên dữ liệu ngoài phân phối của Terra Incognita, kể cả với hai phương pháp huấn luyện hướng tới tính bền vững.
 Phép đo này thực hiện trên bản đồ đóng góp của điểm ảnh, không phải trên khái niệm.
 Ở mức khái niệm, \textcite{choi2025adaptive} chỉ ra rằng tập khái niệm xây dựng từ miền nguồn có thể không đủ cho miền đích, và việc thích nghi tập này nâng độ chính xác sau triển khai thêm tối đa \qty{28}{\percent}.
@@ -307,7 +356,7 @@ Trên dữ liệu ảnh, mỗi nghiên cứu vẫn dùng mô hình nền, kích 
     \midrule
     Trung thực và dễ hiểu & Mục tiêu tái tạo tách rời tiêu chí nhận thức & Thước đo trung thực không dự báo mức hữu ích$^\ddagger$~\cite{colin2022cannot}; nhãn đổi theo tập thăm dò$^\ddagger$~\cite{ramaswamy2023overlooked}; điểm diễn giải tự động không phân biệt mô hình ngẫu nhiên$^\dagger$~\cite{heap2026automated} & Đo riêng độ chính xác và niềm tin của người dùng; giới hạn số khái niệm hiển thị \\
     \addlinespace
-    Bệnh lý từ điển & Nghiệm không duy nhất; ràng buộc thưa ưu tiên nguyên tử chuyên biệt & Hai hạt giống chia sẻ \qty{30}{\percent} đặc trưng$^\dagger$~\cite{paulo2026sparse}; hấp thụ ở mọi SAE được thử$^\dagger$~\cite{chanin2025absorption}; mốc ngẫu nhiên đạt điểm gần tương đương$^\dagger$~\cite{korznikov2026sanity} & Từ điển phân cấp; báo cáo nhiều hạt giống và mốc ngẫu nhiên; lặp lại các phép thử trên dữ liệu ảnh \\
+    Bệnh lý từ điển & Nghiệm không duy nhất; ràng buộc thưa ưu tiên nguyên tử chuyên biệt & Hai hạt giống chia sẻ \qty{30}{\percent} đặc trưng$^\dagger$~\cite{paulo2026sparse}; feature absorption ở mọi SAE được thử$^\dagger$~\cite{chanin2025absorption}; mốc ngẫu nhiên đạt điểm gần tương đương$^\dagger$~\cite{korznikov2026sanity} & Từ điển phân cấp; báo cáo nhiều hạt giống và mốc ngẫu nhiên; lặp lại các phép thử trên dữ liệu ảnh \\
     \addlinespace
     Tầng sâu phi tuyến & Khái niệm không tuyến tính; đóng góp không cộng tính & Hàm khái niệm phi tuyến cho kết quả tốt hơn CAV trên dữ liệu thật$^\ddagger$~\cite{bai2023concept}; chặn trên phụ thuộc hằng số Lipschitz~\cite{kur2026unifying}; phần sai số mang hành vi quan trọng$^\dagger$~\cite{marks2025sparse} & Chặn sai số chặt hơn theo tầng; đưa sai số tái tạo vào mạch khái niệm \\
     \addlinespace

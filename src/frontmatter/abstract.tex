@@ -5,17 +5,17 @@ Các phương pháp giải thích mức đầu vào cho biết mô hình nhận 
 Giải thích dựa trên khái niệm khắc phục hạn chế này qua hai giai đoạn: \emph{trích xuất khái niệm tự động} từ kích hoạt của mô hình và \emph{ước lượng độ quan trọng khái niệm} đối với dự đoán.
 Báo cáo khảo sát cả hai giai đoạn trong một khung thống nhất, trong đó trích xuất là bài toán học từ điển và ước lượng độ quan trọng là bài toán gán đóng góp trong không gian khái niệm.
 
-Về lý thuyết, báo cáo đối chiếu bốn họ ràng buộc gồm phân cụm, phân tích thành phần chính, phân tích ma trận không âm và bộ tự mã hóa thưa.
+Về lý thuyết, báo cáo đối chiếu bốn họ ràng buộc gồm phân cụm, PCA, NMF và SAE\@.
 Báo cáo cũng phát biểu và chứng minh điều kiện để một toán tử gán đóng góp đạt độ trung thực tối ưu tại tầng kề cuối.
-Theo đó, đạo hàm nhân đầu vào đã đạt tối ưu với một lượt lan truyền ngược, còn ở các tầng phi tuyến hiện chỉ có chặn trên cho sai lệch.
+Theo đó, Gradient $\times$ Input đã đạt tối ưu với một lượt lan truyền ngược, còn ở các tầng phi tuyến hiện chỉ có chặn trên cho sai lệch.
 
 Về thực nghiệm, số liệu đã công bố cho thấy không phương pháp trích xuất nào tốt nhất ở mọi tiêu chí.
-Trên mạng tích chập, phân tích ma trận không âm có sai số tái tạo chỉ cao hơn phân tích thành phần chính từ \num{0.02} đến \num{0.03} mà vẫn cho biểu diễn thưa.
-Trên mô hình DINOv2, các bộ tự mã hóa thưa thông thường tái tạo tốt hơn những biến thể của phân tích ma trận không âm nhưng kém ổn định hơn rõ rệt.
+Trên mạng tích chập, NMF có sai số tái tạo chỉ cao hơn PCA từ \num{0.02} đến \num{0.03} mà vẫn cho biểu diễn thưa.
+Trên mô hình DINOv2, các SAE thông thường tái tạo tốt hơn những biến thể của NMF nhưng kém ổn định hơn rõ rệt.
 Từ các kết quả này và những bằng chứng phản biện, báo cáo đề xuất năm yêu cầu cho quy trình đánh giá chuẩn.
 
 Phần cuối tổng hợp các phát triển từ năm 2023 và bốn thách thức mở: khoảng cách giữa độ trung thực và khả năng hiểu của con người, tính không duy nhất của từ điển, khoảng trống lý thuyết ở tầng phi tuyến, và độ bền vững dưới dịch chuyển phân phối.
-Lộ trình nghiên cứu được đề xuất ưu tiên việc kiểm chứng trên dữ liệu ảnh những hạn chế của bộ tự mã hóa thưa đã được phát hiện ở mô hình ngôn ngữ.
+Các phân tích tổng hợp nhấn mạnh rằng độ trung thực toán học chưa tự động bảo đảm giá trị thực tiễn cho người dùng, đặc biệt khi mở rộng SAE sang dữ liệu ảnh và bối cảnh triển khai thực tế.
 
 \vspace{1em}
-\noindent\textbf{Từ khóa:} nhận dạng mẫu, trí tuệ nhân tạo có thể giải thích được, trích xuất khái niệm tự động, độ quan trọng khái niệm, học từ điển, độ trung thực của giải thích.
+\noindent\textbf{Từ khóa:} nhận dạng mẫu, XAI, trích xuất khái niệm tự động, độ quan trọng khái niệm, học từ điển, độ trung thực của giải thích.

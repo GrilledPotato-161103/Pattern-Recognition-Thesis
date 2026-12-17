@@ -23,7 +23,7 @@
   $\vect{\varphi}(\vect{u}) \in \R^{k}$ & Vector điểm độ quan trọng khái niệm cục bộ \\
   $w_i = u_i \vect{v}_i\T \mat{W}$ & Đóng góp của khái niệm $i$ vào logit tại tầng kề cuối \\
   $\mathrm{S}^{\mathrm{tot}}_i$ & Chỉ số Sobol toàn phần của khái niệm $i$ \\
-  $\mu\mathrm{F}_m$ & Tương quan nhiễu động trên các tập gồm $m$ khái niệm \\
+  $\mu\mathrm{F}_m$ & Tương quan nhiễu động ($\mu$Fidelity) trên các tập gồm $m$ khái niệm \\
   $\set{D}_c, \set{D}_{c,j}$ & Tập mẫu của lớp $c$ và tập con gồm các mẫu có khái niệm $j$ chi phối mạnh nhất \\
   $P_c(j), R_c(j)$ & Độ phổ biến và độ tin cậy của khái niệm $j$ đối với lớp $c$ \\
   $\mat{W}, b$ & Ma trận trọng số và độ lệch ở tầng phân lớp tuyến tính cuối \\
@@ -39,35 +39,35 @@
   \toprule
   \textbf{Chữ viết tắt} & \textbf{Giải nghĩa} \\
   \midrule
-  ANN & Mạng nơ-ron nhân tạo (\emph{Artificial Neural Network}) \\
-  AUC & Diện tích dưới đường cong (\emph{Area Under the Curve}) \\
-  CAV & Vector kích hoạt khái niệm (\emph{Concept Activation Vector}) \\
-  CBM & Mô hình cổ chai khái niệm (\emph{Concept Bottleneck Model}) \\
-  CLIP & Tiền huấn luyện tương phản ảnh--văn bản (\emph{Contrastive Language--Image Pre-training}) \\
-  CNN & Mạng nơ-ron tích chập (\emph{Convolutional Neural Network}) \\
-  FID & Khoảng cách phân phối đặc trưng (\emph{Fréchet / Distributional Distance}) \\
-  HSIC & Tiêu chí độc lập Hilbert--Schmidt (\emph{Hilbert--Schmidt Independence Criterion}) \\
-  LLM & Mô hình ngôn ngữ lớn (\emph{Large Language Model}) \\
-  LRP & Lan truyền độ liên quan theo tầng (\emph{Layer-wise Relevance Propagation}) \\
-  mAP & Trung bình độ chính xác trung bình (\emph{mean Average Precision}) \\
-  mIoU & Trung bình tỷ lệ giao trên hợp (\emph{mean Intersection over Union}) \\
-  ML & Học máy (\emph{Machine Learning}) \\
-  NMF & Phân tích ma trận không âm (\emph{Non-negative Matrix Factorization}) \\
-  NMSE & Sai số bình phương trung bình chuẩn hóa (\emph{Normalized Mean Squared Error}) \\
-  OOD & Ngoài phân phối (\emph{Out-of-Distribution}) \\
-  PCA & Phân tích thành phần chính (\emph{Principal Component Analysis}) \\
-  PR & Nhận dạng mẫu (\emph{Pattern Recognition}) \\
-  RISE & Lấy mẫu đầu vào ngẫu nhiên để giải thích (\emph{Randomized Input Sampling for Explanation}) \\
-  SAE & Bộ tự mã hóa thưa (\emph{Sparse Autoencoder}) \\
-  SD & Độ lệch chuẩn (\emph{Standard Deviation}) \\
-  SpRAy & Phân tích độ liên quan theo phổ (\emph{Spectral Relevance Analysis}) \\
-  SURF & Thước đo độ trung thực thay thế (\emph{Surrogate Faithfulness}) \\
-  SVD & Phân tích giá trị suy biến (\emph{Singular Value Decomposition}) \\
-  TCAV & Kiểm định bằng vector kích hoạt khái niệm (\emph{Testing with Concept Activation Vectors}) \\
-  UMAP & Xấp xỉ và chiếu đa tạp đồng nhất (\emph{Uniform Manifold Approximation and Projection}) \\
-  USAE & Bộ tự mã hóa thưa phổ quát (\emph{Universal Sparse Autoencoder}) \\
-  VCC & Đồ thị kết nối khái niệm thị giác (\emph{Visual Concept Connectome}) \\
-  ViT & Mô hình Transformer thị giác (\emph{Vision Transformer}) \\
-  XAI & Trí tuệ nhân tạo có thể giải thích được (\emph{eXplainable Artificial Intelligence}) \\
+  ANN & \emph{Artificial Neural Network} (Mạng nơ-ron nhân tạo) \\
+  AUC & \emph{Area Under the Curve} (Diện tích dưới đường cong ROC) \\
+  CAV & \emph{Concept Activation Vector} (Vector hướng khái niệm trong không gian kích hoạt) \\
+  CBM & \emph{Concept Bottleneck Model} (Mô hình phân lớp qua tầng khái niệm trung gian) \\
+  CLIP & \emph{Contrastive Language--Image Pre-training} (Mô hình tiền huấn luyện tương phản ảnh--văn bản) \\
+  CNN & \emph{Convolutional Neural Network} (Mạng nơ-ron tích chập) \\
+  FID & \emph{Fréchet / Distributional Distance} (Khoảng cách phân phối đặc trưng) \\
+  HSIC & \emph{Hilbert--Schmidt Independence Criterion} (Tiêu chí độc lập Hilbert--Schmidt) \\
+  LLM & \emph{Large Language Model} (Mô hình ngôn ngữ lớn) \\
+  LRP & \emph{Layer-wise Relevance Propagation} (Phương pháp lan truyền độ liên quan theo tầng) \\
+  mAP & \emph{mean Average Precision} (Độ chính xác trung bình trên các lớp) \\
+  mIoU & \emph{mean Intersection over Union} (Tỷ lệ giao trên hợp trung bình) \\
+  ML & \emph{Machine Learning} (Học máy) \\
+  NMF & \emph{Non-negative Matrix Factorization} (Phân tích ma trận không âm) \\
+  NMSE & \emph{Normalized Mean Squared Error} (Sai số bình phương trung bình chuẩn hóa) \\
+  OOD & \emph{Out-of-Distribution} (Ngoài phân phối huấn luyện) \\
+  PCA & \emph{Principal Component Analysis} (Phân tích thành phần chính) \\
+  PR & \emph{Pattern Recognition} (Nhận dạng mẫu) \\
+  RISE & \emph{Randomized Input Sampling for Explanation} (Gán đóng góp bằng lấy mẫu mặt nạ ngẫu nhiên) \\
+  SAE & \emph{Sparse Autoencoder} (Bộ tự mã hóa thưa) \\
+  SD & \emph{Standard Deviation} (Độ lệch chuẩn) \\
+  SpRAy & \emph{Spectral Relevance Analysis} (Phân cụm phổ các bản đồ giải thích) \\
+  SURF & \emph{Surrogate Faithfulness} (Thước đo độ trung thực qua mô hình thay thế) \\
+  SVD & \emph{Singular Value Decomposition} (Phân tích giá trị suy biến) \\
+  TCAV & \emph{Testing with Concept Activation Vectors} (Kiểm định độ nhạy khái niệm bằng CAV) \\
+  UMAP & \emph{Uniform Manifold Approximation and Projection} (Phép chiếu giảm chiều bảo toàn cấu trúc đa tạp) \\
+  USAE & \emph{Universal Sparse Autoencoder} (SAE phổ quát liên mô hình) \\
+  VCC & \emph{Visual Concept Connectome} (Đồ thị kết nối khái niệm giữa các tầng) \\
+  ViT & \emph{Vision Transformer} (Kiến trúc Transformer cho thị giác máy tính) \\
+  XAI & \emph{Explainable Artificial Intelligence} (AI có thể giải thích) \\
   \bottomrule
 \end{tabularx}\par

@@ -73,6 +73,7 @@
 \usepackage[font=small,labelfont={bf,color=PrimaryNavy},justification=justified]{caption}
 \usepackage{subcaption}
 \usepackage{float}
+\usepackage{pdflscape}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
 \usepackage{pgfplots}
@@ -141,7 +142,7 @@
 \usepackage[
   backend=biber,
   style=ieee,
-  sorting=nyt,
+  sorting=none,
   language=english,
   autolang=none,
   maxbibnames=6,
@@ -204,3 +205,6 @@
 \newtheorem{definition}{Định nghĩa}[chapter]
 \theoremstyle{remark}
 \newtheorem{remark}{Nhận xét}[chapter]
+
+% Restated theorem/proposition block for Appendix proofs (preserves original chapter numbers)
+\newenvironment{restated}[1]{\par\medskip\noindent\textbf{#1.}\ \begin{em}}{\end{em}\par\medskip}

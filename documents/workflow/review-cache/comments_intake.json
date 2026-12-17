@@ -1,0 +1,675 @@
+{
+  "metadata": {
+    "source_db": "e:\\FIT\\Pattern-Recognition-Thesis\\review-ui\\data\\review.sqlite3",
+    "workspace_id": "pattern-recognition-thesis",
+    "doc": "report.pdf",
+    "ordering": "page ASC, created_at ASC",
+    "total_threads_in_db": 30,
+    "active_threads_count": 27,
+    "erased_threads_count": 3,
+    "active_replies_count": 4,
+    "erased_replies_count": 0,
+    "scope_counts": {
+      "global_rule": 3,
+      "content_edit": 9,
+      "citation_bib": 2,
+      "figure_request": 12,
+      "appendix_proof": 1
+    }
+  },
+  "erased_threads": [
+    {
+      "thread_id": "thr_mxqbqa5g_m5hqsn",
+      "thread_code": "reviewer-528f:p8-y18:2026-12-16T16:07:29Z",
+      "doc": "report.pdf",
+      "page": 8,
+      "author": "reviewer-528f",
+      "created_at": "2026-12-16T16:07:29Z",
+      "updated_at": "2026-12-16T16:07:40Z",
+      "resolved": false,
+      "quote_text": "Chương này trình bày động lực nghiên cứu, bối cảnh phát triển của Trí tuệ nhân tạo có thể giải thích được (eXplainable Artificial Intelligence, XAI), đồng thời hình thức hóa bài toán kép gồm trích xuất khái niệm tự động và ước lượng độ",
+      "content": "Hey",
+      "note": "Thread thử nghiệm đã xóa"
+    },
+    {
+      "thread_id": "thr_mxr57luf_bm1jx9",
+      "thread_code": "reviewer-d030:p14-y12:2026-12-17T05:52:46Z",
+      "doc": "report.pdf",
+      "page": 14,
+      "author": "reviewer-d030",
+      "created_at": "2026-12-17T05:52:46Z",
+      "updated_at": "2026-12-17T06:23:48Z",
+      "resolved": true,
+      "quote_text": "Tổng quan tài liệu và phân loại",
+      "content": "Đổi tên chương thành Khai phá và trích xuất khái niệm, sử dụng thuật ngữ này cho các đoạn văn về sau",
+      "note": "Reviewer đã xóa lúc 06:23:48Z trước khi tạo C15 (06:24:17Z, đổi tên Chương 3 thành 'Trích xuất khái niệm')"
+    },
+    {
+      "thread_id": "thr_mxr5osl6_n6otne",
+      "thread_code": "reviewer-d030:p16-y17:2026-12-17T06:06:08Z",
+      "doc": "report.pdf",
+      "page": 16,
+      "author": "reviewer-d030",
+      "created_at": "2026-12-17T06:06:08Z",
+      "updated_at": "2026-12-17T06:06:43Z",
+      "resolved": false,
+      "quote_text": "hê bình",
+      "content": "đánh giá",
+      "note": "Reviewer đã xóa lúc 06:06:43Z trước khi tạo C12 (06:06:59Z)"
+    }
+  ],
+  "comments": [
+    {
+      "id": "C01",
+      "thread_id": "thr_mxr3c6a7_932s14",
+      "thread_code": "reviewer-e907:p2-y59:2026-12-17T05:00:20Z",
+      "position_code": "p2-y59",
+      "doc": "report.pdf",
+      "page": 2,
+      "author": "reviewer-e907",
+      "created_at": "2026-12-17T05:00:20Z",
+      "updated_at": "2026-12-17T05:00:23Z",
+      "color": "yellow",
+      "resolved": false,
+      "quote_text": "trí tuệ nhân tạo có thể giải thích được",
+      "content": "Các thuật ngữ nên viết đúng tên gọi, ngắn gọn thay vì tường thuật, dịch nghĩa, nếu không tồn tại thì giữ lại thuật ngữ tiếng Anh",
+      "replies": [
+        {
+          "id": "cmt_mxr3deuq_rp1cvh",
+          "author": "reviewer-e907",
+          "created_at": "2026-12-17T05:01:18Z",
+          "content": "Áp dụng cho tất cả các thuật ngữ xuyên suốt báo cáo"
+        }
+      ],
+      "scope": "global_rule",
+      "chapter_hint": "Toàn báo cáo (neo tại Phần mở đầu — Tóm tắt / Từ khóa, src/frontmatter/abstract.tex; ảnh hưởng toàn bộ src/ và quy ước thuật ngữ)",
+      "extracted_requirements": [
+        "Viết các thuật ngữ chuyên ngành đúng tên gọi chuẩn, ngắn gọn và súc tích thay vì dịch diễn giải/tường thuật dài dòng (ví dụ: xem xét lại cách dịch tường thuật như 'trí tuệ nhân tạo có thể giải thích được').",
+        "Nếu thuật ngữ chưa có tên gọi tiếng Việt chuẩn xác và ngắn gọn tương đương thì giữ nguyên thuật ngữ tiếng Anh gốc.",
+        "Chỉ đạo bổ sung từ reply: Áp dụng đồng bộ cho tất cả các thuật ngữ chuyên ngành xuyên suốt toàn bộ báo cáo (bao gồm frontmatter, danh mục ký hiệu/viết tắt, các chương 1–7, phụ lục và tài liệu quy ước)."
+      ]
+    },
+    {
+      "id": "C02",
+      "thread_id": "thr_mxr39jni_3n9t5a",
+      "thread_code": "reviewer-e907:p10-y17:2026-12-17T04:58:18Z",
+      "position_code": "p10-y17",
+      "doc": "report.pdf",
+      "page": 10,
+      "author": "reviewer-e907",
+      "created_at": "2026-12-17T04:58:18Z",
+      "updated_at": "2026-12-17T05:06:46Z",
+      "color": "yellow",
+      "resolved": false,
+      "quote_text": "Chương này trình bày lý do cần giải thích mô hình nhận dạng mẫu ở mức khái niệm thay vì chỉ ở mức điểm ảnh. Phần đầu xem xét những gì các phương pháp giải thích mức đầu vào làm được và chưa làm được, phần tiếp theo phát biểu bài toán hai giai đoạn mà báo cáo khảo sát. Phần cuối nêu các câu hỏi nghiên cứu và cấu trúc báo cáo",
+      "content": "Từ nay về sau không cần chapter description",
+      "replies": [],
+      "scope": "global_rule",
+      "chapter_hint": "Toàn báo cáo — Phần mở đầu mỗi chương (neo tại Chương 1: Giới thiệu, src/sections/01_introduction.tex; áp dụng cho tất cả các chương)",
+      "extracted_requirements": [
+        "Loại bỏ đoạn giới thiệu/mô tả cấu trúc chương (chapter description / chapter overview paragraph) đặt ngay sau tiêu đề \\chapter{...} ở đầu Chương 1.",
+        "Áp dụng quy tắc không viết đoạn chapter description cho tất cả các chương còn lại trong toàn bộ báo cáo (Chương 1–7 và Phụ lục), đi thẳng vào mục đầu tiên hoặc nội dung học thuật."
+      ]
+    },
+    {
+      "id": "C03",
+      "thread_id": "thr_mxr3pfxx_h9p2v5",
+      "thread_code": "reviewer-d030:p10-y27:2026-12-17T05:10:39Z",
+      "position_code": "p10-y27",
+      "doc": "report.pdf",
+      "page": 10,
+      "author": "reviewer-d030",
+      "created_at": "2026-12-17T05:10:39Z",
+      "updated_at": "2026-12-17T05:10:42Z",
+      "color": "yellow",
+      "resolved": false,
+      "quote_text": "Nhu cầu kiểm định mô hình nhận dạng mẫu",
+      "content": "Section này cần được triển khai rõ hơn",
+      "replies": [],
+      "scope": "content_edit",
+      "chapter_hint": "Chương 1: Giới thiệu — Mục 1.1 Nhu cầu kiểm định mô hình nhận dạng mẫu (src/sections/01_introduction.tex)",
+      "extracted_requirements": [
+        "Triển khai và mở rộng sâu sắc, rõ ràng hơn nội dung Mục 1.1 ('Nhu cầu kiểm định mô hình nhận dạng mẫu').",
+        "Làm rõ bối cảnh ứng dụng rủi ro cao, nguyên nhân mô hình học sâu dễ học đường tắt/nhiễu nền (spurious correlations / Clever Hans) và lý do thực tiễn cũng như học thuật đòi hỏi phải kiểm định cơ chế ra quyết định bên trong mô hình nhận dạng mẫu."
+      ]
+    },
+    {
+      "id": "C04",
+      "thread_id": "thr_mxr3r8wn_p70ux1",
+      "thread_code": "reviewer-d030:p10-y71:2026-12-17T05:12:04Z",
+      "position_code": "p10-y71",
+      "doc": "report.pdf",
+      "page": 10,
+      "author": "reviewer-d030",
+      "created_at": "2026-12-17T05:12:04Z",
+      "updated_at": "2026-12-17T05:12:07Z",
+      "color": "yellow",
+      "resolved": false,
+      "quote_text": "Hướng tiếp cận phổ biến nhất của Trí tuệ nhân tạo có thể giải thích được (eXplainable Artificial Intelligence, XAI) là gán đóng góp mức đầu vào (input-space feature attribution)",
+      "content": "Cần có citation và nhận định của các nhà khoa học về nhận định này",
+      "replies": [],
+      "scope": "citation_bib",
+      "chapter_hint": "Chương 1: Giới thiệu — Mục 1.2 Hạn chế của các phương pháp giải thích mức đầu vào (src/sections/01_introduction.tex)",
+      "extracted_requirements": [
+        "Bổ sung trích dẫn học thuật (citation) uy tín cho nhận định rằng gán đóng góp mức đầu vào (input-space feature attribution) là hướng tiếp cận phổ biến nhất của XAI.",
+        "Trình bày rõ nhận định/đánh giá của các nhà khoa học trong các bài khảo sát hoặc công trình nền tảng về vị thế phổ biến của nhóm phương pháp giải thích mức đầu vào này."
+      ]
+    },
+    {
+      "id": "C05",
+      "thread_id": "thr_mxr47epz_yfxm35",
+      "thread_code": "reviewer-d030:p11-y09:2026-12-17T05:24:38Z",
+      "position_code": "p11-y09",
+      "doc": "report.pdf",
+      "page": 11,
+      "author": "reviewer-d030",
+      "created_at": "2026-12-17T05:24:38Z",
+      "updated_at": "2026-12-17T05:24:41Z",
+      "color": "yellow",
+      "resolved": false,
+      "quote_text": "Độ tin cậy phụ thuộc vào phương pháp",
+      "content": "Các mục 1.2.1, 1.2.2 và 1.2.3 cần có figure bổ trợ thông tin",
+      "replies": [
+        {
+          "id": "cmt_mxr4b02r_mylnlw",
+          "author": "reviewer-d030",
+          "created_at": "2026-12-17T05:27:25Z",
+          "content": "nhất là 1.2.3"
+        }
+      ],
+      "scope": "figure_request",
+      "chapter_hint": "Chương 1: Giới thiệu — Các mục 1.2.1, 1.2.2 và 1.2.3 (src/sections/01_introduction.tex)",
+      "extracted_requirements": [
+        "Bổ sung hình minh họa (figure) bổ trợ thông tin cho ba tiểu mục hạn chế của giải thích mức đầu vào: 1.2.1 ('Độ tin cậy phụ thuộc vào phương pháp'), 1.2.2 ('Lợi ích không đồng đều đối với người dùng'), và 1.2.3 ('Cho biết vị trí nhưng không cho biết nội dung').",
+        "Chỉ đạo nhấn mạnh từ reply ('nhất là 1.2.3'): Đặc biệt ưu tiên và đầu tư trực quan hóa thật rõ cho Mục 1.2.3 (minh họa giới hạn của bản đồ nhiệt/saliency map chỉ khoanh vùng 'ở đâu' trên điểm ảnh nhưng không giải thích được 'nội dung/khái niệm gì' thúc đẩy dự đoán)."
+      ]
+    },
+    {
+      "id": "C06",
+      "thread_id": "thr_mxr4agb2_v9dv5o",
+      "thread_code": "reviewer-d030:p11-y55:2026-12-17T05:27:00Z",
+      "position_code": "p11-y55",
+      "doc": "report.pdf",
+      "page": 11,
+      "author": "reviewer-d030",
+      "created_at": "2026-12-17T05:27:00Z",
+      "updated_at": "2026-12-17T05:27:03Z",
+      "color": "yellow",
+      "resolved": false,
+      "quote_text": "người tham gia",
+      "content": "chủ thể người tham gia là gì, là model hay là người gán nhãn ?",
+      "replies": [],
+      "scope": "content_edit",
+      "chapter_hint": "Chương 1: Giới thiệu — Mục 1.2.2 Lợi ích không đồng đều đối với người dùng (src/sections/01_introduction.tex)",
+      "extracted_requirements": [
+        "Làm rõ chủ thể của cụm từ 'người tham gia' trong thí nghiệm người dùng được trích dẫn (xác định rõ đối tượng tham gia thực nghiệm là con người thực hiện tác vụ/đánh giá, người gán nhãn hay mô hình, trình độ/vai trò cụ thể trong nghiên cứu gốc).",
+        "Diễn đạt lại câu văn tường minh để người đọc không bị nhầm lẫn giữa chủ thể con người và mô hình."
+      ]
+    },
+    {
+      "id": "C07",
+      "thread_id": "thr_mxr4csfx_vrdioe",
+      "thread_code": "reviewer-d030:p11-y75:2026-12-17T05:28:49Z",
+      "position_code": "p11-y75",
+      "doc": "report.pdf",
+      "page": 11,
+      "author": "reviewer-d030",
+      "created_at": "2026-12-17T05:28:49Z",
+      "updated_at": "2026-12-17T05:28:52Z",
+      "color": "yellow",
+      "resolved": false,
+      "quote_text": "Lapuschkin et al. [85]",
+      "content": "Các công trình chỉ ra sai sót cần có giới thiệu qua về bài toán xử lý trước khi phát biểu claim của tác giả",
+      "replies": [],
+      "scope": "content_edit",
+      "chapter_hint": "Chương 1: Giới thiệu — Mục 1.2.2 / 1.2.3 đoạn trích dẫn Lapuschkin et al. (src/sections/01_introduction.tex)",
+      "extracted_requirements": [
+        "Trước khi nêu nhận định/kết luận phê phán (claim) của Lapuschkin et al. (và các công trình chỉ ra sai sót của mô hình tương tự trong đoạn), cần giới thiệu ngắn gọn về bài toán, tập dữ liệu hoặc thiết lập tác vụ mà công trình đó xử lý.",
+        "Đảm bảo mạch lập luận: bối cảnh bài toán/tác vụ xử lý -> hiện tượng sai sót/đường tắt phát hiện được -> nhận định học thuật của tác giả."
+      ]
+    },
+    {
+      "id": "C08",
+      "thread_id": "thr_mxr51u0a_968uxw",
+      "thread_code": "reviewer-d030:p13-y26:2026-12-17T05:48:17Z",
+      "position_code": "p13-y26",
+      "doc": "report.pdf",
+      "page": 13,
+      "author": "reviewer-d030",
+      "created_at": "2026-12-17T05:48:17Z",
+      "updated_at": "2026-12-17T05:48:20Z",
+      "color": "yellow",
+      "resolved": false,
+      "quote_text": "ác phát triển từ năm 2023 đã giải quyết được gì, và những thách thức nào còn lại?",
+      "content": "Hỏi câu hỏi hàn lâm hơn, bài toán nghiên cứu này được giới học thuật đón nhận và phát triển như nào, còn những thách thức nào ?",
+      "replies": [],
+      "scope": "content_edit",
+      "chapter_hint": "Chương 1: Giới thiệu — Mục 1.5 Câu hỏi nghiên cứu và cấu trúc báo cáo (src/sections/01_introduction.tex)",
+      "extracted_requirements": [
+        "Viết lại câu hỏi nghiên cứu cuối (hiện là 'Các phát triển từ năm 2023 đã giải quyết được gì, và những thách thức nào còn lại?') theo văn phong hàn lâm, chuẩn mực học thuật hơn.",
+        "Định hình nội dung câu hỏi theo hướng: bài toán nghiên cứu này được giới học thuật đón nhận và phát triển như thế nào, đạt được những tiến triển gì và còn tồn đọng những thách thức mở nào."
+      ]
+    },
+    {
+      "id": "C09",
+      "thread_id": "thr_mxr5c2gr_8nk6l5",
+      "thread_code": "reviewer-d030:p14-y77:2026-12-17T05:56:15Z",
+      "position_code": "p14-y77",
+      "doc": "report.pdf",
+      "page": 14,
+      "author": "reviewer-d030",
+      "created_at": "2026-12-17T05:56:15Z",
+      "updated_at": "2026-12-17T05:56:18Z",
+      "color": "yellow",
+      "resolved": false,
+      "quote_text": "Network Dissection gán nhãn cho từng nơ-ron bằng cách so vùng kích hoạt mạnh nhất của nó với nhãn phân vùng của 1.197 khái niệm thị giác",
+      "content": "? Không hiểu ?",
+      "replies": [],
+      "scope": "content_edit",
+      "chapter_hint": "Chương 2: Tổng quan tài liệu và phân loại — Mục 2.1.1 Từ nơ-ron đơn lẻ tới hướng trong không gian kích hoạt (src/sections/02_background.tex)",
+      "extracted_requirements": [
+        "Viết lại và giải thích rõ cơ chế hoạt động của Network Dissection thay cho câu tóm tắt quá cô đọng gây khó hiểu ('Network Dissection gán nhãn cho từng nơ-ron bằng cách so vùng kích hoạt mạnh nhất của nó với nhãn phân vùng của 1.197 khái niệm thị giác').",
+        "Trình bày tuần tự, dễ theo dõi: (1) bộ dữ liệu có nhãn phân vùng mức điểm ảnh cho các khái niệm thị giác (Broden), (2) cách ngưỡng hóa và phóng chiếu bản đồ kích hoạt của từng đơn vị tích chập (nơ-ron/kênh) lên kích thước ảnh gốc, và (3) cách đo độ trùng khớp không gian (IoU) giữa vùng kích hoạt mạnh với mặt nạ phân vùng để gán nhãn khái niệm cho nơ-ron."
+      ]
+    },
+    {
+      "id": "C10",
+      "thread_id": "thr_mxr5diq5_z2nnao",
+      "thread_code": "reviewer-d030:p14-y74:2026-12-17T05:57:22Z",
+      "position_code": "p14-y74",
+      "doc": "report.pdf",
+      "page": 14,
+      "author": "reviewer-d030",
+      "created_at": "2026-12-17T05:57:22Z",
+      "updated_at": "2026-12-17T05:57:25Z",
+      "color": "yellow",
+      "resolved": false,
+      "quote_text": "Từ nơ-ron đơn lẻ tới hướng trong không gian kích hoạt",
+      "content": "Cần figure để giải thích hiện tượng này",
+      "replies": [],
+      "scope": "figure_request",
+      "chapter_hint": "Chương 2: Tổng quan tài liệu và phân loại — Mục 2.1.1 Từ nơ-ron đơn lẻ tới hướng trong không gian kích hoạt (src/sections/02_background.tex)",
+      "extracted_requirements": [
+        "Bổ sung hình minh họa (figure) cho Mục 2.1.1 để giải thích trực quan bước chuyển dịch từ việc căn chỉnh khái niệm với từng trục nơ-ron đơn lẻ (axis-aligned individual neurons, như Network Dissection) sang biểu diễn khái niệm bằng một hướng tuyến tính bất kỳ trong không gian kích hoạt (linear direction / CAV) cùng hiện tượng đa ngữ nghĩa (polysemanticity)."
+      ]
+    },
+    {
+      "id": "C11",
+      "thread_id": "thr_mxr5f6j9_42ztto",
+      "thread_code": "reviewer-d030:p15-y09:2026-12-17T05:58:40Z",
+      "position_code": "p15-y09",
+      "doc": "report.pdf",
+      "page": 15,
+      "author": "reviewer-d030",
+      "created_at": "2026-12-17T05:58:40Z",
+      "updated_at": "2026-12-17T05:58:43Z",
+      "color": "yellow",
+      "resolved": false,
+      "quote_text": "Kiểm định bằng vector kích hoạt khái niệm (Testing with Concept Activation Vectors, TCAV) biến ý tưởng đó thành một công cụ kiểm định giả thuyết [77]. Người dùng cung cấp khoảng 30 ảnh minh họa cho khái niệm và một tập ảnh ngẫu nhiên. Một bộ phân lớp tuyến tính tách hai tập này, và pháp tuyến của nó là vector kích hoạt khái niệm (Concept Activation Vector, CAV). Điểm TCAV của một lớp là tỷ lệ ảnh",
+      "content": "Cung cấp thông tin kỹ hơn về cách triển khai của TCAV, qua figure hoặc khai triển luồng tính toán",
+      "replies": [],
+      "scope": "content_edit",
+      "chapter_hint": "Chương 2: Tổng quan tài liệu và phân loại — Mục 2.1.1 Từ nơ-ron đơn lẻ tới hướng trong không gian kích hoạt, đoạn TCAV (src/sections/02_background.tex)",
+      "extracted_requirements": [
+        "Trình bày chi tiết hơn về cách triển khai của TCAV (Testing with Concept Activation Vectors).",
+        "Bổ sung sơ đồ minh họa (figure) và/hoặc khai triển rõ luồng tính toán toán học từng bước của TCAV: thu thập tập mẫu khái niệm và tập ngẫu nhiên -> trích xuất kích hoạt tại tầng ẩn l -> huấn luyện bộ phân lớp tuyến tính lấy vector pháp tuyến CAV v_C^l -> tính đạo hàm có hướng (directional derivative / conceptual sensitivity) của logit lớp k theo hướng CAV -> tổng hợp tỷ lệ mẫu có độ nhạy dương thành điểm TCAV và kiểm định ý nghĩa thống kê."
+      ]
+    },
+    {
+      "id": "C12",
+      "thread_id": "thr_mxr5pw1v_nygf6y",
+      "thread_code": "reviewer-d030:p16-y27:2026-12-17T06:06:59Z",
+      "position_code": "p16-y27",
+      "doc": "report.pdf",
+      "page": 16,
+      "author": "reviewer-d030",
+      "created_at": "2026-12-17T06:06:59Z",
+      "updated_at": "2026-12-17T06:07:02Z",
+      "color": "yellow",
+      "resolved": false,
+      "quote_text": "và chúng tôi không tìm thấy nghiên cứu nào đo riêng ảnh hưởng của từng lựa chọn",
+      "content": "Bỏ đoạn này",
+      "replies": [],
+      "scope": "content_edit",
+      "chapter_hint": "Chương 2: Tổng quan tài liệu và phân loại — Mục 2.2.1 Phân cụm vùng ảnh (src/sections/02_background.tex)",
+      "extracted_requirements": [
+        "Loại bỏ mệnh đề/đoạn mang tính chủ quan của người viết: 'và chúng tôi không tìm thấy nghiên cứu nào đo riêng ảnh hưởng của từng lựa chọn' (chỉnh sửa lại câu văn liền mạch, khách quan)."
+      ]
+    },
+    {
+      "id": "C13",
+      "thread_id": "thr_mxr5wihd_ctt644",
+      "thread_code": "reviewer-d030:p16-y49:2026-12-17T06:12:08Z",
+      "position_code": "p16-y49",
+      "doc": "report.pdf",
+      "page": 16,
+      "author": "reviewer-d030",
+      "created_at": "2026-12-17T06:12:08Z",
+      "updated_at": "2026-12-17T06:12:11Z",
+      "color": "yellow",
+      "resolved": false,
+      "quote_text": "hương pháp áp dụng NMF lên bản đồ đặc trưng trước tầng gộp trung bình toàn cục, nhờ đó vừa định vị được khái niệm trên ảnh vừa tái tạo được kích hoạt để đưa trở lại mô hình.",
+      "content": "Bổ sung figure về NMF",
+      "replies": [],
+      "scope": "figure_request",
+      "chapter_hint": "Chương 2: Tổng quan tài liệu và phân loại — Mục 2.2.2 Tính đầy đủ và phân tích ma trận (src/sections/02_background.tex)",
+      "extracted_requirements": [
+        "Bổ sung hình minh họa (figure) mô tả cơ chế áp dụng phân tích ma trận không âm (NMF, ví dụ trong CRAFT) lên bản đồ đặc trưng (feature maps) trước tầng gộp trung bình toàn cục (GAP), thể hiện rõ cách phương pháp vừa định vị khái niệm trên không gian ảnh vừa phân rã/tái tạo kích hoạt để đưa trở lại mô hình."
+      ]
+    },
+    {
+      "id": "C14",
+      "thread_id": "thr_mxr6aky6_detjzh",
+      "thread_code": "reviewer-d030:p18-y20:2026-12-17T06:23:05Z",
+      "position_code": "p18-y20",
+      "doc": "report.pdf",
+      "page": 18,
+      "author": "reviewer-d030",
+      "created_at": "2026-12-17T06:23:05Z",
+      "updated_at": "2026-12-17T06:23:08Z",
+      "color": "yellow",
+      "resolved": false,
+      "quote_text": "Rò rỉ khái niệm và khoảng cách với nhận thức",
+      "content": "Thiếu hình minh họa",
+      "replies": [],
+      "scope": "figure_request",
+      "chapter_hint": "Chương 2: Tổng quan tài liệu và phân loại — Mục 2.4.2 Rò rỉ khái niệm và khoảng cách với nhận thức (src/sections/02_background.tex)",
+      "extracted_requirements": [
+        "Bổ sung hình minh họa cho Mục 2.4.2 ('Rò rỉ khái niệm và khoảng cách với nhận thức') để trực quan hóa hiện tượng rò rỉ thông tin ngoài khái niệm (concept leakage) trong nút cổ chai khái niệm (CBM) và sự sai lệch giữa vector khái niệm mô hình học được với nhận thức của con người."
+      ]
+    },
+    {
+      "id": "C15",
+      "thread_id": "thr_mxr6c4mn_unqub1",
+      "thread_code": "reviewer-d030:p21-y12:2026-12-17T06:24:17Z",
+      "position_code": "p21-y12",
+      "doc": "report.pdf",
+      "page": 21,
+      "author": "reviewer-d030",
+      "created_at": "2026-12-17T06:24:17Z",
+      "updated_at": "2026-12-17T06:24:20Z",
+      "color": "yellow",
+      "resolved": false,
+      "quote_text": "Kiến thức nền tảng",
+      "content": "Đổi tên chương thành \"Trích xuất khái niệm\"",
+      "replies": [],
+      "scope": "content_edit",
+      "chapter_hint": "Chương 3: Kiến thức nền tảng (src/sections/03_basic_knowledge.tex và các tham chiếu liên quan)",
+      "extracted_requirements": [
+        "Đổi tên Chương 3 từ 'Kiến thức nền tảng' thành 'Trích xuất khái niệm'.",
+        "Kiểm tra và đồng bộ các chỗ nhắc tới tên Chương 3 trong phần giới thiệu cấu trúc báo cáo (nếu còn) hoặc tham chiếu chéo liên quan."
+      ]
+    },
+    {
+      "id": "C16",
+      "thread_id": "thr_mxr7qmpe_gpy0tl",
+      "thread_code": "reviewer-d030:p21-y33:2026-12-17T07:03:33Z",
+      "position_code": "p21-y33",
+      "doc": "report.pdf",
+      "page": 21,
+      "author": "reviewer-d030",
+      "created_at": "2026-12-17T07:03:33Z",
+      "updated_at": "2026-12-17T07:03:36Z",
+      "color": "yellow",
+      "resolved": false,
+      "quote_text": "Giải thích dựa trên khái niệm không làm việc trực tiếp với điểm ảnh mà với biểu diễn trung gian của mô hình, nên bước đầu tiên là tách mô hình tại một tầng ẩn. Xét bộ phân lớp f : X → Y ánh xạ từ không gian đầu vào X ⊆ Rd sang không gian đầu ra Y ⊆ Rc. Tại một tầng có không gian biểu diễn ẩn H ⊆ Rp, mô hình được phân rã thành f (x) = (g ◦ h)(x), trong đó h : X → H tạo ra vector kích hoạt a = h(x)",
+      "content": "Bổ sung figure để trực quan hóa không gian miền ẩn, có thể lấy trực tiếp từ bài báo của Fel",
+      "replies": [],
+      "scope": "figure_request",
+      "chapter_hint": "Chương 3: Kiến thức nền tảng (Trích xuất khái niệm) — Mục 3.1 Phân rã mạng nơ-ron và biểu diễn không gian kích hoạt (src/sections/03_basic_knowledge.tex)",
+      "extracted_requirements": [
+        "Bổ sung hình minh họa trực quan hóa phép phân rã mô hình f(x) = (g o h)(x) và không gian biểu diễn miền ẩn H (ánh xạ từ không gian đầu vào X qua h sang không gian kích hoạt H rồi qua g sang Y).",
+        "Gợi ý của reviewer: Có thể tham khảo/lấy trực tiếp (kèm trích dẫn nguồn hợp lệ hoặc vẽ lại vector tương đương chuẩn xác) từ bài báo của Fel et al."
+      ]
+    },
+    {
+      "id": "C17",
+      "thread_id": "thr_mxr6r5sz_ur6kq4",
+      "thread_code": "reviewer-d030:p23-y20:2026-12-17T06:35:58Z",
+      "position_code": "p23-y20",
+      "doc": "report.pdf",
+      "page": 23,
+      "author": "reviewer-d030",
+      "created_at": "2026-12-17T06:35:58Z",
+      "updated_at": "2026-12-17T06:36:01Z",
+      "color": "yellow",
+      "resolved": false,
+      "quote_text": "Phân cụm, ràng buộc không âm và biểu diễn theo bộ phận",
+      "content": "Thiếu figure biểu diễn trực quan so sánh NMF, K-Means và PCA.",
+      "replies": [],
+      "scope": "figure_request",
+      "chapter_hint": "Chương 3: Kiến thức nền tảng (Trích xuất khái niệm) — Mục 3.2.2 Phân cụm, ràng buộc không âm và biểu diễn theo bộ phận (src/sections/03_basic_knowledge.tex)",
+      "extracted_requirements": [
+        "Bổ sung hình minh họa trực quan so sánh hình học / cơ chế học từ điển giữa 3 phương pháp phân rã kinh điển: PCA (cơ sở trực giao, cho phép hệ số âm/khử lẫn nhau), K-Means (tâm cụm one-hot / phân hoạch Voronoi), và NMF (tổ hợp nón cộng tính không âm biểu diễn theo bộ phận)."
+      ]
+    },
+    {
+      "id": "C18",
+      "thread_id": "thr_mxr80vs9_o8cvz5",
+      "thread_code": "reviewer-d030:p26-y45:2026-12-17T07:11:32Z",
+      "position_code": "p26-y45",
+      "doc": "report.pdf",
+      "page": 26,
+      "author": "reviewer-d030",
+      "created_at": "2026-12-17T07:11:32Z",
+      "updated_at": "2026-12-17T07:11:35Z",
+      "color": "yellow",
+      "resolved": false,
+      "quote_text": "Bằng chứng thực nghiệm về chọn tầng cũng không một chiều. Trên ResNet-50, Fel et al. [48] nhận định các thước đo trích xuất có xu hướng ủng hộ khối cuố",
+      "content": "Bổ sung figure về layer choice ablation study trong chính bài của Fel",
+      "replies": [],
+      "scope": "figure_request",
+      "chapter_hint": "Chương 3: Kiến thức nền tảng (Trích xuất khái niệm) — Mục 3.4 Hình học tầng ẩn và lựa chọn tầng phân rã (src/sections/03_basic_knowledge.tex)",
+      "extracted_requirements": [
+        "Bổ sung hình minh họa kết quả nghiên cứu cắt bỏ/khảo sát việc chọn tầng phân rã (layer choice ablation study) dựa trên bài báo của Fel et al. (ví dụ trên ResNet-50 qua các tầng/khối khác nhau) kèm trích dẫn rõ nguồn số liệu."
+      ]
+    },
+    {
+      "id": "C19",
+      "thread_id": "thr_mxr8il8z_9xg59l",
+      "thread_code": "reviewer-d030:p40-y64:2026-12-17T07:25:18Z",
+      "position_code": "p40-y64",
+      "doc": "report.pdf",
+      "page": 40,
+      "author": "reviewer-d030",
+      "created_at": "2026-12-17T07:25:18Z",
+      "updated_at": "2026-12-17T07:25:21Z",
+      "color": "yellow",
+      "resolved": false,
+      "quote_text": "Độ phổ biến (Prevalence): Tần suất một khái niệm là yếu tố chi phối mạnh nhất trên tập mẫu của lớp, cho biết chiến lược nào được mô hình sử dụng thường xuyên. • Độ tin cậy (Reliability): Độ chính xác phân lớp trung bình trên các mẫu có cùng khái niệm chi phối, cho biết chiến lược đó có dẫn tới dự đoán đúng hay không",
+      "content": "Bổ sung figure để mô tả sự phân rã của 2 lớp chỉ số từ chỉ số ban đầu",
+      "replies": [],
+      "scope": "figure_request",
+      "chapter_hint": "Chương 5: Giải pháp chuẩn và đánh giá thực nghiệm — Mục 5.3 Phân tích chiến lược quyết định từ cục bộ đến toàn cục (src/sections/05_benchmark_solution.tex)",
+      "extracted_requirements": [
+        "Bổ sung hình minh họa (sơ đồ phân rã trực quan) mô tả cách tổng hợp và tách từ điểm độ quan trọng khái niệm cục bộ ban đầu thành hai lớp chỉ số chiến lược ở mức toàn cục/lớp: Độ phổ biến (Prevalence) và Độ tin cậy (Reliability)."
+      ]
+    },
+    {
+      "id": "C20",
+      "thread_id": "thr_mxr8ja34_l7kwsh",
+      "thread_code": "reviewer-d030:p41-y31:2026-12-17T07:25:50Z",
+      "position_code": "p41-y31",
+      "doc": "report.pdf",
+      "page": 41,
+      "author": "reviewer-d030",
+      "created_at": "2026-12-17T07:25:50Z",
+      "updated_at": "2026-12-17T07:25:53Z",
+      "color": "yellow",
+      "resolved": false,
+      "quote_text": "Ý tưởng phân cụm giải thích bắt nguồn từ phân tích độ liên quan theo phổ (Spectral Relevance Analysis, SpRAy), trong đó các bản đồ đóng góp của nhiều mẫu được phân cụm để phát hiện những chiến lược bất thường của mô hình [85]. Fel et al. [48] chuyển ý tưởng này sang không gian khái niệm bằng cách dùng phương pháp giảm chiều UMAP [97] trên các vector φ(u) và tô màu từng điểm theo khái niệm chi phối",
+      "content": "Lấy hình minh họa",
+      "replies": [],
+      "scope": "figure_request",
+      "chapter_hint": "Chương 5: Giải pháp chuẩn và đánh giá thực nghiệm — Mục 5.4.1 Phân cụm theo độ quan trọng và theo không gian nhúng (src/sections/05_benchmark_solution.tex)",
+      "extracted_requirements": [
+        "Bổ sung hình minh họa trực quan cho phương pháp phân cụm chiến lược quyết định trong không gian khái niệm (chiếu UMAP trên các vector độ quan trọng khái niệm phi(u) và tô màu theo khái niệm chi phối theo Fel et al. / SpRAy, kèm ghi nguồn trích dẫn đầy đủ)."
+      ]
+    },
+    {
+      "id": "C21",
+      "thread_id": "thr_mxr8ksac_21e7tq",
+      "thread_code": "reviewer-d030:p46-y58:2026-12-17T07:27:00Z",
+      "position_code": "p46-y58",
+      "doc": "report.pdf",
+      "page": 46,
+      "author": "reviewer-d030",
+      "created_at": "2026-12-17T07:27:00Z",
+      "updated_at": "2026-12-17T07:27:03Z",
+      "color": "yellow",
+      "resolved": false,
+      "quote_text": "Không gian nhúng ảnh–văn bản của CLIP",
+      "content": "Bổ sung figure mô tả các giải pháp CLIP-Based",
+      "replies": [],
+      "scope": "figure_request",
+      "chapter_hint": "Chương 6: Phát triển nghiên cứu và các thách thức mở — Mục 6.1.2 Mở rộng sang kiến trúc phi tích chập và mô hình đa phương thức (src/sections/06_research_dev_and_challenges.tex)",
+      "extracted_requirements": [
+        "Bổ sung hình minh họa tổng quan cơ chế hoạt động của nhóm giải pháp trích xuất/gán tên khái niệm dựa trên không gian nhúng đa phương thức ảnh–văn bản của CLIP (CLIP-based concept extraction / naming methods như SpLiCE, CLIP-Dissect, Label-free CBM...)."
+      ]
+    },
+    {
+      "id": "C22",
+      "thread_id": "thr_mxr8o45h_e6yt8u",
+      "thread_code": "reviewer-d030:p48-y33:2026-12-17T07:29:36Z",
+      "position_code": "p48-y33",
+      "doc": "report.pdf",
+      "page": 48,
+      "author": "reviewer-d030",
+      "created_at": "2026-12-17T07:29:36Z",
+      "updated_at": "2026-12-17T07:30:05Z",
+      "color": "yellow",
+      "resolved": false,
+      "quote_text": "TCAV",
+      "content": "Bổ sung figure survey lấy ảnh các ứng dụng thực tế của lớp bài toán để trực quan hóa các ca sử dụng",
+      "replies": [],
+      "scope": "figure_request",
+      "chapter_hint": "Chương 6: Phát triển nghiên cứu và các thách thức mở — Mục 6.1.4 Ứng dụng thực tiễn và đánh giá hướng con người (src/sections/06_research_dev_and_challenges.tex)",
+      "extracted_requirements": [
+        "Bổ sung một hình tổng hợp (survey figure) minh họa các ứng dụng thực tế của lớp bài toán giải thích dựa trên khái niệm trên nhiều miền ứng dụng (ví dụ: chẩn đoán ảnh y sinh tế bào/nhũ ảnh/CT-MRI, viễn thám với TCAV, xe tự hành CW-Net...) để trực quan hóa các ca sử dụng thực tiễn."
+      ]
+    },
+    {
+      "id": "C23",
+      "thread_id": "thr_mxr8que4_3z1b3i",
+      "thread_code": "reviewer-d030:p52-y12:2026-12-17T07:31:43Z",
+      "position_code": "p52-y12",
+      "doc": "report.pdf",
+      "page": 52,
+      "author": "reviewer-d030",
+      "created_at": "2026-12-17T07:31:43Z",
+      "updated_at": "2026-12-17T07:31:46Z",
+      "color": "yellow",
+      "resolved": false,
+      "quote_text": "Kết luận và hướng phát triển",
+      "content": "CHỉ dừng lại ở phần kết luận, loại bỏ nội dung về phần đề xuất hướng phát triển và nghiên cứu",
+      "replies": [],
+      "scope": "content_edit",
+      "chapter_hint": "Chương 7: Kết luận và hướng phát triển (src/sections/07_conclusion.tex)",
+      "extracted_requirements": [
+        "Đổi trọng tâm và tiêu đề Chương 7 để chỉ dừng lại ở phần Kết luận (ví dụ: đổi tên chương thành 'Kết luận').",
+        "Loại bỏ các mục/nội dung đề xuất hướng phát triển và lộ trình nghiên cứu tiếp theo trong Chương 7 (như Mục 'Lộ trình nghiên cứu tiếp theo' và các đoạn đề xuất hướng nghiên cứu tương lai)."
+      ]
+    },
+    {
+      "id": "C24",
+      "thread_id": "thr_mxr8rklr_61wd37",
+      "thread_code": "reviewer-d030:p55-y10:2026-12-17T07:32:17Z",
+      "position_code": "p55-y10",
+      "doc": "report.pdf",
+      "page": 55,
+      "author": "reviewer-d030",
+      "created_at": "2026-12-17T07:32:17Z",
+      "updated_at": "2026-12-17T07:32:20Z",
+      "color": "yellow",
+      "resolved": false,
+      "quote_text": "Tài liệu tham khảo",
+      "content": "Compile lại tài liệu tham khảo sao cho thứ tự của citation đúng theo trình tự được nhắc tới trong báo cáo",
+      "replies": [
+        {
+          "id": "cmt_mxr8s5v3_vh3f2z",
+          "author": "reviewer-d030",
+          "created_at": "2026-12-17T07:32:44Z",
+          "content": "Các citation không được nhắc tới thì bỏ ra khỏi reference"
+        }
+      ],
+      "scope": "citation_bib",
+      "chapter_hint": "Tài liệu tham khảo & Cấu hình BibLaTeX (src/preamble.tex, src/bibliography/references.bib, src/main.tex)",
+      "extracted_requirements": [
+        "Cấu hình và biên dịch lại danh mục Tài liệu tham khảo sao cho thứ tự đánh số của các trích dẫn (citation numbering) xuất hiện đúng theo trình tự được nhắc tới lần đầu tiên trong báo cáo (ví dụ: biblatex sorting=none thay vì sắp xếp theo tên tác giả/năm).",
+        "Chỉ đạo bổ sung từ reply: Rà soát toàn bộ tệp references.bib (và kiểm tra lệnh \\nocite nếu có), loại bỏ tất cả các mục tài liệu tham khảo không được trích dẫn trực tiếp trong nội dung báo cáo."
+      ]
+    },
+    {
+      "id": "C25",
+      "thread_id": "thr_mxr8t11q_a7vrcw",
+      "thread_code": "reviewer-d030:p68-y28:2026-12-17T07:33:25Z",
+      "position_code": "p68-y28",
+      "doc": "report.pdf",
+      "page": 68,
+      "author": "reviewer-d030",
+      "created_at": "2026-12-17T07:33:25Z",
+      "updated_at": "2026-12-17T07:33:28Z",
+      "color": "yellow",
+      "resolved": false,
+      "quote_text": "Chứng minh các kết quả lý thuyết",
+      "content": "Phát biểu lại mệnh đề trước khi đi vào phần chứng mình để người đọc keep track",
+      "replies": [],
+      "scope": "appendix_proof",
+      "chapter_hint": "Phụ lục A — Mục A.2 Chứng minh các kết quả lý thuyết (src/backmatter/appendix.tex)",
+      "extracted_requirements": [
+        "Tại Mục A.2 ('Chứng minh các kết quả lý thuyết'), phát biểu lại đầy đủ nội dung từng Mệnh đề / Định lý (restatement của prop:near_orthogonal, prop:wasserstein_bound, thm:linear_optimality, prop:smooth_bound) ngay trước phần chứng minh tương ứng để người đọc dễ dàng theo dõi mà không phải lật ngược lại Chương 3–4."
+      ]
+    },
+    {
+      "id": "C26",
+      "thread_id": "thr_mxr8uji8_7ylyi3",
+      "thread_code": "reviewer-d030:p69-y61:2026-12-17T07:34:35Z",
+      "position_code": "p69-y61",
+      "doc": "report.pdf",
+      "page": 69,
+      "author": "reviewer-d030",
+      "created_at": "2026-12-17T07:34:35Z",
+      "updated_at": "2026-12-17T07:34:38Z",
+      "color": "yellow",
+      "resolved": false,
+      "quote_text": "Quy trình khảo sát tài liệu",
+      "content": "Bổ sung đồ thị tư duy các chủ đề/nội dung được survey để người đọc hiểu rõ hơn mối quan hệ giữa các citation/nội dung trình bày",
+      "replies": [],
+      "scope": "figure_request",
+      "chapter_hint": "Phụ lục A — Mục A.3 Quy trình khảo sát tài liệu ( hoặc vị trí tổng quan phù hợp khi tinh chỉnh Phụ lục, src/backmatter/appendix.tex)",
+      "extracted_requirements": [
+        "Bổ sung một đồ thị tư duy (mindmap / concept-citation taxonomy graph) hệ thống hóa các chủ đề và nội dung được khảo sát trong báo cáo, làm rõ mối quan hệ liên kết giữa các nhóm công trình trích dẫn (citations) và mạch nội dung trình bày qua các chương."
+      ]
+    },
+    {
+      "id": "C27",
+      "thread_id": "thr_mxr8wo01_fqn3xs",
+      "thread_code": "reviewer-d030:p70-y25:2026-12-17T07:36:14Z",
+      "position_code": "p70-y25",
+      "doc": "report.pdf",
+      "page": 70,
+      "author": "reviewer-d030",
+      "created_at": "2026-12-17T07:36:14Z",
+      "updated_at": "2026-12-17T07:36:17Z",
+      "color": "yellow",
+      "resolved": false,
+      "quote_text": "Báo cáo không huấn luyện mô hình và không chạy lại thí nghiệm của công trình nào. Các phép tính do nhóm tự thực hiện chỉ gồm ví dụ số ở Bảng 4.2 và các giá trị suy ra trực tiếp từ số liệu đã trích dẫn.",
+      "content": "Loại bỏ các nội dung phương pháp xử lý hay lịch sử hoạt động của người viết, báo cáo chỉ xoay quanh chủ đề nghiên cứu.",
+      "replies": [
+        {
+          "id": "cmt_mxr8wtg1_jscdwb",
+          "author": "reviewer-d030",
+          "created_at": "2026-12-17T07:36:22Z",
+          "content": "Áp dụng cho toàn bài"
+        }
+      ],
+      "scope": "global_rule",
+      "chapter_hint": "Toàn báo cáo (neo tại Phụ lục A — Mục A.3 Quy trình khảo sát tài liệu, src/backmatter/appendix.tex; áp dụng rà soát toàn bộ src/)",
+      "extracted_requirements": [
+        "Loại bỏ đoạn văn tự thuật về hoạt động của nhóm tác giả tại trang 70 ('Báo cáo không huấn luyện mô hình và không chạy lại thí nghiệm của công trình nào. Các phép tính do nhóm tự thực hiện chỉ gồm ví dụ số ở Bảng 4.2 và các giá trị suy ra trực tiếp từ số liệu đã trích dẫn.').",
+        "Loại bỏ mọi nội dung mô tả phương pháp xử lý nội bộ hay lịch sử hoạt động của người viết (meta-narrative về quy trình làm việc của nhóm tác giả); đảm bảo báo cáo chỉ tập trung thuần túy vào chủ đề và tri thức nghiên cứu khoa học.",
+        "Chỉ đạo bổ sung từ reply ('Áp dụng cho toàn bài'): Rà soát toàn bộ các tệp trong báo cáo (frontmatter, Chương 1–7, Phụ lục) để cắt bỏ hoặc viết lại khách quan tất cả các câu văn tự thuật/lịch sử hoạt động của người viết (như 'chúng tôi tìm kiếm...', 'nhóm tự thực hiện...', quy trình lọc bài nội bộ, giới hạn tự thuật của nhóm...)."
+      ]
+    }
+  ]
+}

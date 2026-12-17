@@ -5,9 +5,10 @@ This guide establishes a unified academic and engineering voice across all secti
 ## 1. Language Requirement (Mandatory Vietnamese)
 
 - **Primary report language**: All report content inside `src/` (title page, abstract, nomenclature, chapters, captions, algorithm headers, appendices, and inline comments meant for readers) **must be written in formal academic Vietnamese** (*tiếng Việt khoa học — kỹ thuật chuẩn mực*).
-- **English technical terminology**:
-  - Translate standard concepts into natural, accepted Vietnamese terminology, and introduce the canonical English term in parentheses (italicized) upon first mention in the main text — e.g., *trích xuất khái niệm tự động* (*automatic concept extraction*), *học từ điển* (*dictionary learning*), *ước lượng độ quan trọng khái niệm* (*concept importance estimation*).
-  - Keep widely established abbreviations in their international English form after defining both the Vietnamese translation and English expansion on first use — e.g., *Trí tuệ nhân tạo có thể giải thích được* (*eXplainable Artificial Intelligence*, XAI), *Phân tích ma trận không âm* (*Non-negative Matrix Factorization*, NMF), *Bộ tự mã hóa thưa* (*Sparse Autoencoder*, SAE).
+- **English technical terminology (`C01` standard)**:
+  - Use concise, accurate domain terms rather than verbose literal Vietnamese translations.
+  - Keep standard international English terms and acronyms directly whenever no short, established Vietnamese equivalent exists (e.g., `XAI`, `SAE`, `TCAV`, `CAV`, `CBM`, `ViT`, `CLIP`, `LRP`, `SpRAy`, `RISE`, `UMAP`, `VCC`, `SURF`, `mAP`, `mIoU`, `AUC`, `NMSE`, `saliency map`, `Gradient × Input`, `Integrated Gradients`, `Occlusion`, `shortcut`, `superposition`, `polysemanticity`, `neural collapse`, `concept leakage`, `feature splitting`, `feature absorption`, `dead atoms`, `post-hoc`, `ante-hoc`, `cosine`). Introduce full English expansions once on first mention or in `src/frontmatter/nomenclature.tex`; never repeat parenthetical glosses across later chapters.
+  - Keep established, concise Vietnamese academic terms (*nhận dạng mẫu*, *học từ điển*, *phân cụm*, *độ thưa*, *độ trung thực*, *độ ổn định*, *độ đầy đủ*, *độ phổ biến*, *độ tin cậy*, *dịch chuyển phân phối*, *tương quan giả*, *khái niệm*).
   - Avoid awkward word-for-word machine-translation calques (*dịch sát nghĩa máy móc*); prioritize natural Vietnamese academic syntax and clarity.
 - **Exceptions where English is preserved**:
   - Bibliographic metadata in `src/bibliography/references.bib` (keep original titles, venues, and author names).
@@ -19,7 +20,7 @@ This guide establishes a unified academic and engineering voice across all secti
 ## 2. Core Scientific Principles
 
 - **Precision over ornament**: Prefer concrete quantities, explicit assumptions, and clear causal links over vague qualifiers (*rất*, *đáng kể*, *vượt trội*, *tối tân* without quantitative evidence).
-- **Objective academic voice**: Use formal academic Vietnamese (*Chúng tôi đề xuất...*, *Nghiên cứu này phân tích...*, or clear passive/impersonal constructions such as *Tập dữ liệu được chia thành...* when the process is the focus). Keep person and register consistent across sections.
+- **Objective academic voice & no author-process meta-text (`C27`)**: Use formal, impersonal academic Vietnamese focused strictly on the scientific subject matter. Never include meta-narratives about the authors' internal workflow, query dates, access/paywall anecdotes, or operational history (e.g., *"báo cáo không huấn luyện mô hình..."*, *"bản tiền công bố mà chúng tôi đọc..."*, *"chúng tôi không tìm thấy..."*).
 - **Claim–evidence pairing**: Every technical claim must be supported by a derivation, an experimental table/figure, or a verified citation. Never assert statistical significance without reporting the test or confidence interval.
 - **Logical flow**:
   - Use present-frame phrasing for established definitions, mathematical formulations, architectures, and cross-references (*\Cref{tab:...} trình bày...*, *\Cref{eq:...} định nghĩa...*).
@@ -28,7 +29,7 @@ This guide establishes a unified academic and engineering voice across all secti
 ## 3. Structural Conventions
 
 - **Paragraph architecture**: Lead each paragraph with a clear topic sentence (*câu chủ đề*), develop one cohesive idea, and end with a concise takeaway or transition.
-- **Chapter & section openings**: Open each chapter/major section with 2–3 sentences stating its objective and roadmap before entering subsections.
+- **No chapter descriptions (`C02`)**: Do not place chapter-overview / roadmap paragraphs directly after `\chapter{...}` (and avoid purely structural section openers like *"Mục này trình bày... Phần đầu... phần sau..."*). Proceed directly into the first `\section{...}` and technical content.
 - **Enumeration**: Use `itemize` for unordered criteria and `enumerate` for ordered steps or numbered contributions; maintain parallel grammatical structure across items.
 
 ## 4. LaTeX Formatting Rules

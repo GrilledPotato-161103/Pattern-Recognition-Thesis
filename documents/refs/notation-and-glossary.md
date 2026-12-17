@@ -48,37 +48,39 @@ This file is the **single source of truth** for mathematical symbols, macros (`s
 | $\beta$ | `\beta` | Hằng số Lipschitz của đạo hàm $\nabla g_{\mat{V}}$ | Smoothness (gradient-Lipschitz) constant |
 | $\lambda \ge 0$ | `\lambda` | Hệ số điều chuẩn | Regularization weight |
 
-## 3. Acronyms & Bilingual Terminology Registry
+## 3. Acronyms & Terminology Registry (`C01` Standard)
 
-| Acronym | Vietnamese Expansion | English Expansion |
+Use concise international acronyms/English terms directly when no short Vietnamese equivalent exists; never translate acronyms into verbose explanatory phrases in running prose.
+
+| Acronym | Full English Name | Concise Vietnamese Usage / Gloss |
 | :--- | :--- | :--- |
-| ANN | Mạng nơ-ron nhân tạo | Artificial Neural Network |
-| AUC | Diện tích dưới đường cong | Area Under the Curve |
-| CAV | Vector kích hoạt khái niệm | Concept Activation Vector |
-| CBM | Mô hình cổ chai khái niệm | Concept Bottleneck Model |
-| CLIP | Tiền huấn luyện tương phản ảnh–văn bản | Contrastive Language–Image Pre-training |
-| CNN | Mạng nơ-ron tích chập | Convolutional Neural Network |
-| FID | Khoảng cách phân phối đặc trưng (Fréchet / Wasserstein) | Fréchet Inception / Distributional Distance |
-| HSIC | Tiêu chí độc lập Hilbert–Schmidt | Hilbert–Schmidt Independence Criterion |
-| LLM | Mô hình ngôn ngữ lớn | Large Language Model |
-| LRP | Lan truyền độ liên quan theo tầng | Layer-wise Relevance Propagation |
-| mAP | Trung bình độ chính xác trung bình | mean Average Precision |
-| mIoU | Trung bình tỷ lệ giao trên hợp | mean Intersection over Union |
-| ML | Học máy | Machine Learning |
-| NMF | Phân tích ma trận không âm | Non-negative Matrix Factorization |
-| NMSE | Sai số bình phương trung bình chuẩn hóa | Normalized Mean Squared Error |
-| OOD | Ngoài phân phối | Out-of-Distribution |
-| PCA | Phân tích thành phần chính | Principal Component Analysis |
-| PR | Nhận dạng mẫu | Pattern Recognition |
-| RISE | Lấy mẫu đầu vào ngẫu nhiên để giải thích | Randomized Input Sampling for Explanation |
-| SAE | Bộ tự mã hóa thưa | Sparse Autoencoder |
-| SD | Độ lệch chuẩn | Standard Deviation |
-| SpRAy | Phân tích độ liên quan theo phổ | Spectral Relevance Analysis |
-| SURF | Thước đo độ trung thực thay thế | Surrogate Faithfulness |
-| SVD | Phân tích giá trị suy biến | Singular Value Decomposition |
-| TCAV | Kiểm định bằng vector kích hoạt khái niệm | Testing with Concept Activation Vectors |
-| UMAP | Xấp xỉ và chiếu đa tạp đồng nhất | Uniform Manifold Approximation and Projection |
-| USAE | Bộ tự mã hóa thưa phổ quát | Universal Sparse Autoencoder |
-| VCC | Đồ thị kết nối khái niệm thị giác | Visual Concept Connectome |
-| ViT | Mô hình Transformer thị giác | Vision Transformer |
-| XAI | Trí tuệ nhân tạo có thể giải thích được | eXplainable Artificial Intelligence |
+| ANN | Artificial Neural Network | Mạng nơ-ron nhân tạo / ANN |
+| AUC | Area Under the Curve | AUC |
+| CAV | Concept Activation Vector | CAV (vector khái niệm) |
+| CBM | Concept Bottleneck Model | CBM |
+| CLIP | Contrastive Language–Image Pre-training | CLIP |
+| CNN | Convolutional Neural Network | CNN / mạng tích chập |
+| FID | Fréchet Inception / Distributional Distance | FID |
+| HSIC | Hilbert–Schmidt Independence Criterion | HSIC |
+| LLM | Large Language Model | LLM / mô hình ngôn ngữ lớn |
+| LRP | Layer-wise Relevance Propagation | LRP |
+| mAP | mean Average Precision | mAP |
+| mIoU | mean Intersection over Union | mIoU |
+| ML | Machine Learning | ML / học máy |
+| NMF | Non-negative Matrix Factorization | NMF |
+| NMSE | Normalized Mean Squared Error | NMSE |
+| OOD | Out-of-Distribution | OOD (ngoài phân phối) |
+| PCA | Principal Component Analysis | PCA |
+| PR | Pattern Recognition | Nhận dạng mẫu |
+| RISE | Randomized Input Sampling for Explanation | RISE |
+| SAE | Sparse Autoencoder | SAE |
+| SD | Standard Deviation | SD (độ lệch chuẩn) |
+| SpRAy | Spectral Relevance Analysis | SpRAy |
+| SURF | Surrogate Faithfulness | SURF |
+| SVD | Singular Value Decomposition | SVD |
+| TCAV | Testing with Concept Activation Vectors | TCAV |
+| UMAP | Uniform Manifold Approximation and Projection | UMAP |
+| USAE | Universal Sparse Autoencoder | USAE |
+| VCC | Visual Concept Connectome | VCC |
+| ViT | Vision Transformer | ViT |
+| XAI | Explainable Artificial Intelligence | XAI |

@@ -1,72 +1,111 @@
 \chapter{Giới thiệu}
 \label{sec:introduction}
 
-Chương này trình bày lý do cần giải thích mô hình nhận dạng mẫu ở mức khái niệm thay vì chỉ ở mức điểm ảnh.
-Phần đầu xem xét những gì các phương pháp giải thích mức đầu vào làm được và chưa làm được, phần tiếp theo phát biểu bài toán hai giai đoạn mà báo cáo khảo sát.
-Phần cuối nêu các câu hỏi nghiên cứu và cấu trúc báo cáo.
-
 \section{Nhu cầu kiểm định mô hình nhận dạng mẫu}
 \label{sec:auditing_need}
 
 Mạng nơ-ron sâu học trực tiếp biểu diễn từ dữ liệu và đạt độ chính xác cao trong nhiều bài toán nhận dạng mẫu~\cite{bishop2006pattern,lecun2015deep,vaswani2017attention}.
-Độ chính xác này chưa cho biết mô hình dựa vào bằng chứng nào.
-\textcite{geirhos2020shortcut} gọi các quy tắc quyết định hoạt động tốt trên bộ chuẩn nhưng thất bại trong điều kiện thực tế là đường tắt (\emph{shortcut}).
+Tuy nhiên, độ chính xác cao trên tập kiểm thử lấy mẫu đồng nhất về phân phối (i.i.d.) chưa đủ để chứng nhận cơ chế suy luận bên trong mô hình.
+Trong quá trình tối ưu hóa mất mát thực nghiệm trên tập dữ liệu hữu hạn, mạng tham số lớn có xu hướng khai thác mọi tín hiệu có tương quan thống kê với nhãn --- kể cả tương quan giả từ bối cảnh nền hoặc quy trình thu thập dữ liệu --- thay vì đặc trưng nhân quả của đối tượng.
+\textcite{geirhos2020shortcut} gọi các quy tắc quyết định đạt điểm cao trên bộ chuẩn nhưng thất bại dưới dịch chuyển phân phối là \emph{shortcut}, gắn liền với hiện tượng \enquote{Clever Hans} được phân tích bởi \textcite{lapuschkin2019unmasking}.
 
-Ảnh y khoa cho thấy hậu quả cụ thể của hiện tượng này.
-\textcite{zech2018variable} huấn luyện mạng phát hiện viêm phổi trên ảnh X-quang ngực từ nhiều bệnh viện: diện tích dưới đường cong (\emph{Area Under the Curve}, AUC) đạt \num{0.931} trên dữ liệu nội bộ nhưng chỉ còn \num{0.815} trên dữ liệu ngoài.
-Một mạng khác trong cùng nghiên cứu nhận ra đúng hệ thống bệnh viện của \qty{99.95}{\percent} ảnh từ bộ dữ liệu NIH, nghĩa là ảnh chứa dấu hiệu về nguồn gốc mà mô hình có thể lợi dụng.
-Với COVID-19, \textcite{degrave2021ai} ghi nhận các mô hình mất một nửa hiệu năng dự đoán khi chuyển sang dữ liệu ngoài, và chỉ ra rằng chúng dựa vào yếu tố nhiễu thay vì dấu hiệu bệnh lý.
+Các bằng chứng thực nghiệm trên nhiều miền ứng dụng rủi ro cao cho thấy hậu quả nghiêm trọng của hiện tượng này.
+Trong chẩn đoán ảnh y khoa, \textcite{zech2018variable} huấn luyện mạng phát hiện viêm phổi trên ảnh X-quang ngực từ nhiều bệnh viện và ghi nhận AUC giảm từ \num{0.931} trên dữ liệu nội bộ xuống chỉ còn \num{0.815} trên dữ liệu ngoài.
+Một mạng khác trong cùng nghiên cứu nhận diện đúng hệ thống bệnh viện nguồn của \qty{99.95}{\percent} ảnh từ bộ dữ liệu NIH, cho thấy các dấu hiệu đặc thù theo thiết bị chụp có thể bị khai thác thay cho đặc trưng bệnh lý.
+Tương tự, với bài toán phát hiện COVID-19, \textcite{degrave2021ai} chỉ ra các mô hình mất khoảng một nửa hiệu năng dự đoán ngoài phân phối vì phụ thuộc vào ký hiệu chụp và tư thế bệnh nhân thay vì tổn thương phổi.
+Ngoài y khoa, hành vi shortcut còn xuất hiện phổ biến trong phân loại ảnh tự nhiên và hệ thống nhận thức an toàn, từ việc phân biệt chó husky và sói dựa vào nền tuyết~\cite{ribeiro2016why}, phân loại đối tượng PASCAL VOC nhờ dấu bản quyền và viền ảnh~\cite{lapuschkin2019unmasking}, đến yêu cầu giám sát các nhân tố quyết định trực quan trong vận hành xe tự hành~\cite{kenny2026explainable}.
 
-Nhu cầu kiểm định cũng đã đi vào quy định pháp lý.
-Điều 13 của Đạo luật Trí tuệ nhân tạo của Liên minh châu Âu yêu cầu hệ thống rủi ro cao phải đủ minh bạch để bên triển khai diễn giải được đầu ra, còn Điều 86 trao cho người bị ảnh hưởng quyền được giải thích về vai trò của hệ thống trong quyết định~\cite{eu2024aiact}.
-Các yêu cầu đối với hệ thống rủi ro cao, gồm cả Điều 13, đã được lùi thời điểm áp dụng tới tháng 12/2027 hoặc tháng 8/2028 tùy loại hệ thống~\cite{eu2026omnibus}.
-Đạo luật không chỉ định kỹ thuật giải thích nào, nên việc chọn và đánh giá kỹ thuật phù hợp vẫn là câu hỏi khoa học.
+Do đó, kiểm định mô hình nhận dạng mẫu đáp ứng đồng thời bốn mục tiêu khoa học và kỹ thuật cụ thể: (i) phát hiện sớm shortcut và thiên lệch dữ liệu trước khi triển khai; (ii) chẩn đoán và khắc phục lỗi hệ thống trên các nhóm dữ liệu thiểu số; (iii) hỗ trợ người dùng hiệu chuẩn đúng mức độ tin cậy khi phối hợp cùng hệ thống AI\@; và (iv) tuân thủ các quy định pháp lý về minh bạch.
+Về phương diện pháp lý, Điều 13 của Đạo luật Trí tuệ nhân tạo của Liên minh châu Âu yêu cầu các hệ thống rủi ro cao phải đủ minh bạch để bên triển khai diễn giải được đầu ra, còn Điều 86 trao cho người bị ảnh hưởng quyền được giải thích về vai trò của hệ thống trong quyết định~\cite{eu2024aiact}.
+Dù thời điểm áp dụng các yêu cầu đối với hệ thống rủi ro cao, bao gồm Điều 13, đã được điều chỉnh tới tháng 12/2027 hoặc tháng 8/2028 tùy phân nhóm hệ thống~\cite{eu2026omnibus}, đạo luật không ấn định một kỹ thuật giải thích cụ thể nào.
+Vì vậy, việc phát triển và đánh giá chặt chẽ các công cụ XAI (\emph{Explainable AI}) nhằm truy vết bằng chứng suy luận bên trong mô hình vẫn là một bài toán khoa học trọng tâm.
 
 \section{Hạn chế của các phương pháp giải thích mức đầu vào}
 \label{sec:input_attribution_limits}
 
-Hướng tiếp cận phổ biến nhất của Trí tuệ nhân tạo có thể giải thích được (\emph{eXplainable Artificial Intelligence}, XAI) là gán đóng góp mức đầu vào (\emph{input-space feature attribution}).
-Các phương pháp dựa trên đạo hàm~\cite{simonyan2013deep}, bản đồ kích hoạt có trọng số~\cite{selvaraju2017gradcam}, mô hình thay thế cục bộ~\cite{ribeiro2016why}, tích phân đạo hàm~\cite{sundararajan2017axiomatic} và giá trị Shapley~\cite{lundberg2017unified} khác nhau về cách tính, nhưng cùng trả về một điểm số cho mỗi điểm ảnh hoặc mỗi vùng ảnh.
-Kết quả thường được hiển thị dưới dạng bản đồ nổi bật (\emph{saliency map}).
-Các bản đồ này hữu ích trong một số trường hợp, nhưng có ba hạn chế đã được ghi nhận.
+Trong hệ sinh thái XAI cho mô hình hộp đen, gán đóng góp mức đầu vào (\emph{input-space feature attribution}) được các tổng quan nền tảng ghi nhận là hướng tiếp cận phổ biến và được triển khai rộng rãi nhất, nhờ khả năng áp dụng post-hoc trực tiếp lên kiến trúc mạng có sẵn mà không cần huấn luyện lại~\cite{guidotti2018survey,arrieta2020explainable,poeta2026conceptbased}.
+Nhiều công trình nhận định sức hấp dẫn của nhóm phương pháp này nằm ở tính trực quan khi ánh xạ tầm quan trọng về không gian đặc trưng gốc như điểm ảnh, song cũng nhấn mạnh rằng biểu diễn mức thấp này khó phản ánh các khái niệm ngữ nghĩa trừu tượng mà con người sử dụng để lập luận~\cite{kim2018interpretability,fel2023holistic}.
+Về kỹ thuật, các phương pháp dựa trên đạo hàm~\cite{simonyan2013deep}, Grad-CAM~\cite{selvaraju2017gradcam}, LIME~\cite{ribeiro2016why}, Integrated Gradients~\cite{sundararajan2017axiomatic} và SHAP~\cite{lundberg2017unified} khác nhau ở cơ chế tính toán, nhưng cùng trả về một điểm số cho mỗi điểm ảnh hoặc vùng ảnh và thường được hiển thị dưới dạng \emph{saliency map}.
+Dù hữu ích trong một số kịch bản kiểm tra nhanh, các saliency map bộc lộ ba hạn chế cốt lõi đã được ghi nhận rộng rãi.
 
 \subsection{Độ tin cậy phụ thuộc vào phương pháp}
 \label{sec:saliency_reliability}
 
-Một số bản đồ nổi bật gần như không phụ thuộc vào những gì mô hình đã học.
+Một số saliency map gần như không phụ thuộc vào những gì mô hình đã học.
 Trong phép thử của \textcite{adebayo2018sanity}, trọng số của mô hình được thay dần bằng giá trị ngẫu nhiên.
 Bản đồ đạo hàm và Grad-CAM thay đổi theo như mong đợi, còn Guided Backpropagation và Guided Grad-CAM hầu như không đổi khi các tầng cao bị ngẫu nhiên hóa.
-Kết quả này không có nghĩa mọi bản đồ nổi bật đều sai.
+Kết quả này không có nghĩa mọi saliency map đều sai.
 Bản thân phép thử cũng bị tranh luận: \textcite{binder2023shortcomings} lập luận rằng nó chưa đủ để xếp hạng các phương pháp.
 
-Bản đồ nổi bật còn nhạy với nhiễu nhỏ ở đầu vào.
+Các saliency map còn nhạy với nhiễu nhỏ ở đầu vào.
 \textcite{ghorbani2019interpretation} thêm nhiễu dấu ngẫu nhiên với biên độ $\ell_\infty = 8$ vào \num{512} ảnh ImageNet mà nhãn dự đoán không đổi; trung bình, dưới \qty{30}{\percent} trong số \num{1000} điểm ảnh nổi bật nhất được giữ lại.
 \textcite{dombrowski2019explanations} cho thấy bản đồ có thể bị điều khiển tùy ý bằng những thay đổi khó nhận ra bằng mắt, trong khi đầu ra của mạng gần như giữ nguyên.
 
 \subsection{Lợi ích không đồng đều đối với người dùng}
 \label{sec:saliency_human_utility}
 
-Các nghiên cứu với người dùng cho kết quả phụ thuộc vào nhiệm vụ.
-\textcite{colin2022cannot} đo mức hữu ích bằng tỷ số giữa độ chính xác của người tham gia khi có giải thích và khi không có giải thích, nên giá trị \num{1.0} nghĩa là không có lợi ích.
-Grad-CAM đạt \num{1.34} khi người tham gia cần phát hiện mô hình phân biệt chó husky và sói nhờ nền ảnh.
-Trên cặp lớp cáo mà mô hình thường nhầm lẫn, không phương pháp nào tốt hơn mốc so sánh một cách có ý nghĩa thống kê.
+Các nghiên cứu đánh giá với người dùng (\emph{user studies}) --- trong đó các tình nguyện viên (con người) thực hiện tác vụ dự đoán đầu ra hoặc phát hiện lỗi của mô hình --- cho thấy hiệu quả của saliency map phụ thuộc mạnh vào từng nhiệm vụ.
+\textcite{colin2022cannot} đo mức hữu ích bằng tỷ số giữa độ chính xác thực hiện tác vụ của người đánh giá (con người) khi được cung cấp giải thích so với khi không có giải thích, trong đó giá trị \num{1.0} biểu thị giải thích không mang lại lợi ích.
+Grad-CAM đạt \num{1.34} khi người đánh giá cần phát hiện mô hình phân biệt chó husky và sói dựa vào nền ảnh.
+Trên cặp lớp cáo mà mô hình thường nhầm lẫn, không phương pháp nào giúp người đánh giá vượt mốc đối chứng một cách có ý nghĩa thống kê.
 
-Bản đồ nổi bật cũng có thể tạo ra niềm tin sai chỗ.
-Trong nghiên cứu HIVE, người tham gia chấp nhận \qty{67.2}{\percent} số dự đoán sai trên bộ dữ liệu chim CUB khi được xem bản đồ Grad-CAM~\cite{kim2022hive}.
-\textcite{shen2020useful} ghi nhận độ chính xác khi đoán nhãn sai của mô hình giảm từ \num{0.73} xuống \num{0.63} khi có thêm bản đồ.
-Ngược lại, \textcite{alqaraawi2020evaluating} quan sát một cải thiện nhỏ, từ \qty{55.1}{\percent} lên \qty{60.7}{\percent}, khi người tham gia dự đoán đầu ra của mạng.
+Các saliency map cũng có thể tạo ra niềm tin sai chỗ.
+Trong nghiên cứu HIVE, các tình nguyện viên đánh giá (con người) vẫn chấp nhận \qty{67.2}{\percent} số dự đoán sai trên bộ dữ liệu chim CUB khi được xem bản đồ Grad-CAM~\cite{kim2022hive}.
+Trong thực nghiệm phân loại ảnh ImageNet nhằm kiểm tra khả năng người dùng phát hiện lỗi của mạng sâu khi có saliency map, \textcite{shen2020useful} ghi nhận độ chính xác của người đánh giá khi đoán các trường hợp mô hình phân loại sai giảm từ \num{0.73} xuống \num{0.63}.
+Ngược lại, trên tác vụ yêu cầu tình nguyện viên (con người) dự đoán nhãn đầu ra của mạng CNN trên dữ liệu ảnh, \textcite{alqaraawi2020evaluating} quan sát một cải thiện nhỏ, từ \qty{55.1}{\percent} lên \qty{60.7}{\percent}, khi cung cấp saliency map.
+\Cref{fig:saliency_reliability_utility} minh họa hai hạn chế đầu tiên này thông qua phép thử ngẫu nhiên hóa tham số theo tầng của \textcite{adebayo2018sanity} và thiết kế đánh giá người dùng trong HIVE~\cite{kim2022hive}.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.92\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{adebayo2018_sanity_check.png}
+    \caption{Phép thử ngẫu nhiên hóa tham số tầng liên tiếp từ tầng đầu ra xuống tầng tích chập đầu tiên: một số phương pháp như Guided Backpropagation và Guided Grad-CAM vẫn giữ nguyên đường biên ảnh~\cite{adebayo2018sanity}.}
+    \label{fig:saliency_sanity_check}
+  \end{subfigure}
+  \par\medskip
+  \begin{subfigure}[b]{0.90\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{kim2022_hive_study.png}
+    \caption{Thiết kế đánh giá với người dùng trong HIVE gồm tác vụ đo mức đồng thuận (Agreement) và tác vụ phân biệt dự đoán đúng từ bản đồ Grad-CAM (Distinction)~\cite{kim2022hive}.}
+    \label{fig:saliency_hive}
+  \end{subfigure}
+  \caption[Bằng chứng về độ tin cậy và hiệu quả người dùng của saliency map]{Minh họa hai hạn chế cốt lõi của saliency map: (a) độ nhạy kém với trọng số đã học trong phép thử ngẫu nhiên hóa mô hình (Nguồn: \textcite{adebayo2018sanity}) và (b) các tác vụ kiểm định hiệu quả thực tế đối với người đánh giá (Nguồn: \textcite{kim2022hive}).}
+  \label{fig:saliency_reliability_utility}
+\end{figure}
 
 \subsection{Cho biết vị trí nhưng không cho biết nội dung}
 \label{sec:where_vs_what}
 
 Hạn chế thứ ba nằm ở chính dạng đầu ra.
-Bản đồ nổi bật chỉ ra mô hình nhìn vào \emph{đâu} (\emph{where}), nhưng không nói mô hình thấy \emph{gì} (\emph{what}) ở vùng đó~\cite{rudin2019stop,fel2023holistic}.
+Saliency map chỉ ra mô hình nhìn vào \emph{đâu} (\emph{where}), nhưng không nói mô hình thấy \emph{gì} (\emph{what}) ở vùng đó~\cite{rudin2019stop,fel2023holistic}.
 Một vùng sáng trên đầu con chó có thể ứng với hình dạng tai, màu lông hoặc kết cấu, và ba cách hiểu này dẫn tới ba kết luận khác nhau về mô hình.
-Trong một thí nghiệm có kiểm soát với \num{50} người tham gia, bản đồ nổi bật chỉ truyền đạt đúng khái niệm quan trọng hơn trong \qty{52}{\percent} trường hợp, so với mức ngẫu nhiên \qty{50}{\percent}~\cite{kim2018interpretability}.
+Trong một thí nghiệm có kiểm soát nhằm kiểm tra khả năng xác định yếu tố chi phối dự đoán của bộ phân lớp ảnh (như đối tượng chính so với chữ chú thích) với \num{50} tình nguyện viên (con người), \textcite{kim2018interpretability} cho thấy saliency map chỉ truyền đạt đúng khái niệm quan trọng hơn trong \qty{52}{\percent} trường hợp, xấp xỉ mức ngẫu nhiên \qty{50}{\percent}.
 
-Ngoài ra, mỗi bản đồ chỉ nói về một ảnh.
-Để kết luận về cả lớp, người dùng phải tự xem và tổng hợp nhiều bản đồ, và có thể bỏ sót những chiến lược hiếm gặp.
-\textcite{lapuschkin2019unmasking} chỉ tìm ra lỗi dựa vào phần đệm của ảnh máy bay sau khi phân cụm các bản đồ trên toàn bộ dữ liệu, trong khi việc xem từng bản đồ đã không phát hiện được.
+Ngoài ra, mỗi saliency map chỉ phản ánh một ảnh đơn lẻ.
+Để kết luận về cả lớp, người phân tích phải tự xem và tổng hợp nhiều bản đồ riêng lẻ, nên dễ bỏ sót những chiến lược hiếm gặp.
+Chẳng hạn, khi kiểm định bộ phân lớp ảnh trên tập dữ liệu PASCAL VOC 2007 bằng LRP, \textcite{lapuschkin2019unmasking} nhận thấy việc kiểm tra từng bản đồ giải thích riêng lẻ không phát hiện được các chiến lược sai lệch mang tính hệ thống.
+Chỉ sau khi phân cụm hàng loạt bản đồ đóng góp trên toàn bộ dữ liệu bằng SpRAy, nhóm tác giả mới phát hiện mô hình phân loại lớp máy bay dựa vào vùng viền đệm nhân tạo quanh ảnh --- một biểu hiện điển hình của chiến lược \enquote{Clever Hans}.
+\Cref{fig:where_vs_what_ambiguity} đối chiếu trực quan sự mơ hồ giữa vị trí và nội dung trên ảnh đơn lẻ với hiện tượng shortcut ở quy mô toàn tập dữ liệu.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.95\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{fel2023craft_where_what.png}
+    \caption{Saliency map chỉ khoanh vùng nơi mô hình chú ý (\emph{where}), trong khi phân rã khái niệm tách bạch từng nội dung ngữ nghĩa cụ thể (\emph{what}) như chân/giày phi hành gia và bề mặt đất đá mặt trăng~\cite{fel2023craft}.}
+    \label{fig:craft_where_what}
+  \end{subfigure}
+  \par\medskip
+  \begin{subfigure}[b]{0.95\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{lapuschkin2019_clever_hans.png}
+    \caption{Bản đồ đóng góp LRP phát hiện bộ phân lớp PASCAL VOC khai thác dòng chữ bản quyền ở góc ảnh thay vì đặc trưng đối tượng; khi xóa dòng chữ này, dự đoán của mô hình thay đổi~\cite{lapuschkin2019unmasking}.}
+    \label{fig:clever_hans_lrp}
+  \end{subfigure}
+  \caption[Hạn chế ``where vs.\ what'' và shortcut Clever Hans của giải thích mức đầu vào]{Minh họa hạn chế về nội dung ngữ nghĩa và phạm vi ảnh đơn lẻ của giải thích mức đầu vào: (a) sự khác biệt giữa vị trí và khái niệm ngữ nghĩa (Nguồn: \textcite{fel2023craft}) và (b) chiến lược shortcut \enquote{Clever Hans} do LRP phơi bày trên PASCAL VOC (Nguồn: \textcite{lapuschkin2019unmasking}).}
+  \label{fig:where_vs_what_ambiguity}
+\end{figure}
 
 \section{Giải thích ở mức khái niệm}
 \label{sec:concept_level_explanation}
@@ -99,7 +138,7 @@ Báo cáo này theo cách hiểu thứ hai ở dạng tổng quát hơn: một k
 \end{table}
 
 Bằng chứng ban đầu ủng hộ hướng tiếp cận này nhưng chưa trọn vẹn.
-Với cùng thước đo hữu ích như trên, CRAFT đạt \num{1.53} ở bài toán husky và sói, cao hơn \num{1.34} của bản đồ tốt nhất; trên bài toán phân loại lá cây, chênh lệch chỉ còn \num{1.15} so với \num{1.13}~\cite{fel2023craft}.
+Với cùng thước đo hữu ích như trên, CRAFT đạt \num{1.53} ở bài toán husky và sói, cao hơn \num{1.34} của saliency map tốt nhất; trên bài toán phân loại lá cây, chênh lệch chỉ còn \num{1.15} so với \num{1.13}~\cite{fel2023craft}.
 Trên cặp lớp cáo, CRAFT đạt \num{0.87}, tức cũng không giúp ích cho người dùng.
 Như \cref{tab:input_vs_concept} cho thấy, mức khái niệm trả lời được nhiều câu hỏi hơn nhưng cũng có thêm nguồn sai lệch, nên cần được hình thức hóa và đánh giá chặt chẽ hơn.
 
@@ -120,28 +159,18 @@ Trước năm 2023, hai giai đoạn thường được thiết kế riêng cho 
 \textcite{fel2023holistic} nhận xét rằng tiến bộ khi đó chủ yếu dựa trên trực giác thay vì nền tảng lý thuyết, và đề xuất một khung chung: giai đoạn thứ nhất là bài toán học từ điển (\emph{dictionary learning}), giai đoạn thứ hai là bài toán gán đóng góp trong không gian khái niệm.
 Báo cáo dùng khung này làm trục chính để đối chiếu các phương pháp trước và sau thời điểm đó.
 
-\section{Câu hỏi nghiên cứu và cấu trúc báo cáo}
+\section{Câu hỏi nghiên cứu và đóng góp chính}
 \label{sec:report_organization}
 
-Báo cáo tổng hợp và phân tích tài liệu nhằm trả lời bốn câu hỏi:
+Báo cáo tập trung làm rõ bốn câu hỏi nghiên cứu:
 \begin{enumerate}
   \item Các phương pháp trích xuất khái niệm khác nhau ở đâu, và có thể mô tả chúng trong cùng một khung toán học hay không?
   \item Khi nào điểm độ quan trọng khái niệm đáng tin cậy?
   \item Bằng chứng thực nghiệm đã công bố ủng hộ lựa chọn nào cho mỗi giai đoạn?
-  \item Các phát triển từ năm 2023 đã giải quyết được gì, và những thách thức nào còn lại?
+  \item Bài toán trích xuất và ước lượng độ quan trọng khái niệm đã được cộng đồng học thuật tiếp nhận và phát triển theo những hướng nghiên cứu chủ đạo nào kể từ năm 2023, đạt được những tiến triển gì và còn tồn đọng những thách thức mở nào?
 \end{enumerate}
 
-Đóng góp của báo cáo gồm ba phần.
-Thứ nhất, báo cáo đối chiếu các phương pháp trước và sau năm 2023 trong cùng một hệ ký hiệu và chỉ ra hệ quả toán học của từng ràng buộc.
-Thứ hai, báo cáo phát biểu lại điều kiện tối ưu của các toán tử gán đóng góp tại tầng kề cuối, kèm chứng minh đầy đủ, ví dụ số và một chặn sai lệch cho trường hợp phi tuyến trơn.
-Thứ ba, báo cáo tập hợp số liệu đã công bố cùng các bằng chứng phản biện, từ đó đề xuất năm yêu cầu cho quy trình đánh giá và một lộ trình nghiên cứu.
-
-Các chương tiếp theo được tổ chức như sau:
-\begin{itemize}
-  \item \Cref{sec:background} tổng quan và phân loại các phương pháp giải thích dựa trên khái niệm trước khung thống nhất năm 2023.
-  \item \Cref{sec:basic_knowledge} trình bày nền tảng toán học của trích xuất khái niệm và các tiêu chí đánh giá, trả lời câu hỏi thứ nhất.
-  \item \Cref{sec:concept_importance} phân tích các toán tử gán đóng góp, thước đo độ trung thực và điều kiện tối ưu, trả lời câu hỏi thứ hai.
-  \item \Cref{sec:benchmark_solution} tổng hợp số liệu thực nghiệm và đề xuất quy trình đánh giá chuẩn, trả lời câu hỏi thứ ba.
-  \item \Cref{sec:research_dev_and_challenges} khảo sát các phát triển từ năm 2023 và các thách thức mở, trả lời câu hỏi thứ tư.
-  \item \Cref{sec:conclusion} tổng kết, nêu khuyến nghị thực hành và đề xuất lộ trình nghiên cứu.
-\end{itemize}
+Các đóng góp chính của báo cáo gồm ba nội dung.
+Thứ nhất, hệ thống hóa các phương pháp trích xuất khái niệm trước và sau năm 2023 trong cùng một hệ ký hiệu và chỉ ra hệ quả toán học của từng nhóm ràng buộc.
+Thứ hai, phát biểu lại điều kiện tối ưu của các toán tử gán đóng góp tại tầng kề cuối, kèm chứng minh đầy đủ, ví dụ định lượng và chặn sai lệch cho trường hợp phi tuyến trơn.
+Thứ ba, tổng hợp số liệu thực nghiệm cùng các bằng chứng phản biện, từ đó đề xuất năm yêu cầu cho quy trình đánh giá chuẩn đối với giải thích mức khái niệm.

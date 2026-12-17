@@ -1,0 +1,1206 @@
+{
+  "metadata": {
+    "verified_by": "verifier",
+    "source_intake": "C:\\Users\\Admin\\.gemini\\antigravity\\brain\\25aee4c7-399f-479e-9a69-3f2223309857\\scratch\\comments_intake.json",
+    "repository_root": "e:\\FIT\\Pattern-Recognition-Thesis",
+    "total_comments_verified": 27,
+    "status_counts": {
+      "confirmed": 26,
+      "partially_confirmed": 1,
+      "needs_clarification": 0
+    }
+  },
+  "comments": {
+    "C01": {
+      "id": "C01",
+      "scope": "global_rule",
+      "page": 2,
+      "verification_status": "confirmed",
+      "primary_targets": [
+        {
+          "file": "src/frontmatter/abstract.tex",
+          "lines": "L21",
+          "note": "Anchor quote: 'trí tuệ nhân tạo có thể giải thích được' in keywords; also L5-L18 uses verbose Vietnamese translations ('phân tích thành phần chính', 'phân tích ma trận không âm', 'bộ tự mã hóa thưa')."
+        },
+        {
+          "file": "src/sections/01_introduction.tex",
+          "lines": "L28",
+          "note": "First body mention: 'Trí tuệ nhân tạo có thể giải thích được (\\emph{eXplainable Artificial Intelligence}, XAI)' and 'gán đóng góp mức đầu vào (\\emph{input-space feature attribution})'."
+        },
+        {
+          "file": "src/frontmatter/nomenclature.tex",
+          "lines": "L36-L73",
+          "note": "30 acronym rows translating technical terms into verbose Vietnamese calques (e.g., L43 AUC, L45 CBM, L46 CLIP, L51 LRP, L60 RISE, L61 SAE, L63 SpRAy, L64 SURF, L66 TCAV, L67 UMAP, L69 VCC, L70 ViT, L71 XAI)."
+        },
+        {
+          "file": "src/sections/01_introduction.tex",
+          "lines": "L1-L147",
+          "note": "11 parenthetical English terms + repeated narrative translations ('bản đồ nổi bật', 'đường tắt', 'gán đóng góp mức đầu vào')."
+        },
+        {
+          "file": "src/sections/02_background.tex",
+          "lines": "L1-L298",
+          "note": "11 parenthetical English terms ('kiểm định bằng vector kích hoạt khái niệm', 'mô hình cổ chai khái niệm', 'hậu kiểm', 'diễn giải nội tại', 'rò rỉ khái niệm', 'cô-sin')."
+        },
+        {
+          "file": "src/sections/03_basic_knowledge.tex",
+          "lines": "L1-L300",
+          "note": "15 parenthetical English terms ('mô hình Transformer thị giác', 'bộ tự mã hóa thưa', 'chồng chất đặc trưng', 'đa ngữ nghĩa', 'tính hợp lý trong phân phối', 'sụp đổ nơ-ron')."
+        },
+        {
+          "file": "src/sections/04_concept_importance.tex",
+          "lines": "L1-L381",
+          "note": "8 parenthetical English terms + translated operator names ('đạo hàm nhân đầu vào', 'tích phân đạo hàm', 'che khuất', 'tương quan nhiễu động')."
+        },
+        {
+          "file": "src/sections/05_benchmark_solution.tex",
+          "lines": "L1-L355",
+          "note": "18 parenthetical English terms ('thước đo độ trung thực thay thế', 'sai số bình phương trung bình chuẩn hóa', 'trung bình độ chính xác trung bình', 'lan truyền độ liên quan theo tầng', 'phân tích độ liên quan theo phổ')."
+        },
+        {
+          "file": "src/sections/06_research_dev_and_challenges.tex",
+          "lines": "L1-L327",
+          "note": "22 parenthetical English terms ('tiền huấn luyện tương phản ảnh--văn bản', 'đồ thị kết nối khái niệm thị giác', 'trung bình tỷ lệ giao trên hợp', 'ước lượng đạo hàm xuyên qua', 'điểm đơn ngữ nghĩa', 'mạch đặc trưng thưa', 'phân mảnh khái niệm', 'hấp thụ đặc trưng', 'nguyên tử chết')."
+        },
+        {
+          "file": "src/sections/07_conclusion.tex",
+          "lines": "L1-L98",
+          "note": "Repeats verbose Vietnamese terms ('đạo hàm nhân đầu vào', 'bộ tự mã hóa thưa', 'hấp thụ đặc trưng')."
+        },
+        {
+          "file": "src/backmatter/appendix.tex",
+          "lines": "L1-L159",
+          "note": "Uses translated operator names ('đạo hàm nhân đầu vào', 'tích phân đạo hàm', 'che khuất') and 'tổng quan tường thuật (\\emph{narrative review})' at L140."
+        }
+      ],
+      "current_state_summary": "Confirmed across all 8 content .tex files. There are 116 occurrences of parenthetical (\\emph{English}) glosses covering 82 unique English terms (30 in nomenclature.tex, 86 in body text), alongside many verbose Vietnamese narrative translations (calques) where concise international names/acronyms are standard in ML/PR literature (e.g., XAI, SAE, TCAV, CBM, ViT, CLIP, LRP, SpRAy, RISE, UMAP, VCC, SURF, mAP, mIoU, NMSE, AUC, saliency map, Integrated Gradients, Gradient x Input, Occlusion, superposition, polysemanticity, neural collapse, concept leakage, cosine). Furthermore, 9 acronyms are redundantly re-expanded in full Vietnamese+English across multiple chapters (PCA 3x, SAE 3x, TCAV 3x, NMF 2x, CNN 2x, ViT 2x, AUC 2x, dictionary learning 2x, superposition 2x).",
+      "rule_conflicts": [
+        "DIRECT CONFLICT with documents/refs/writing-style.md:L8-L11 (currently mandates translating standard concepts into Vietnamese + parenthetical English and explicitly cites 'Trí tuệ nhân tạo có thể giải thích được (eXplainable Artificial Intelligence, XAI)', 'Phân tích ma trận không âm (NMF)', 'Bộ tự mã hóa thưa (SAE)' as canonical examples).",
+        "DIRECT CONFLICT with documents/refs/notation-and-glossary.md:L51-L84 (Section 3 registers all 30 verbose Vietnamese expansions).",
+        "Also note AGENTS.md Hard Rule 7 points to documents/refs/writing-style.md, so updating documents/refs/writing-style.md and documents/refs/notation-and-glossary.md is required to keep rules synchronized."
+      ]
+    },
+    "C02": {
+      "id": "C02",
+      "scope": "global_rule",
+      "page": 10,
+      "verification_status": "confirmed",
+      "primary_targets": [
+        {
+          "file": "src/sections/01_introduction.tex",
+          "lines": "L4-L6",
+          "note": "Anchor quote: 3-sentence chapter description immediately after \\chapter{Giới thiệu}."
+        },
+        {
+          "file": "src/sections/02_background.tex",
+          "lines": "L4-L6",
+          "note": "3-sentence chapter description immediately after \\chapter{Tổng quan tài liệu và phân loại}. CAUTION: L8-L45 introduces and places fig:concept_timeline before \\section{...} and must be preserved or moved into a section, not deleted with L4-L6."
+        },
+        {
+          "file": "src/sections/03_basic_knowledge.tex",
+          "lines": "L4-L6",
+          "note": "3-sentence chapter description immediately after \\chapter{Kiến thức nền tảng}."
+        },
+        {
+          "file": "src/sections/04_concept_importance.tex",
+          "lines": "L4-L6",
+          "note": "3-sentence chapter description immediately after \\chapter{Ước lượng độ quan trọng khái niệm và các đảm bảo lý thuyết}."
+        },
+        {
+          "file": "src/sections/05_benchmark_solution.tex",
+          "lines": "L4-L6",
+          "note": "3-sentence chapter description immediately after \\chapter{Giải pháp chuẩn và đánh giá thực nghiệm}. CAUTION: L6 defines table conventions (arrows and boldface for best values) — move that convention sentence to the first quantitative table in Section 5.2 rather than dropping it."
+        },
+        {
+          "file": "src/sections/06_research_dev_and_challenges.tex",
+          "lines": "L4-L5",
+          "note": "2-sentence chapter description immediately after \\chapter{Phát triển nghiên cứu và các thách thức mở}."
+        },
+        {
+          "file": "src/sections/07_conclusion.tex",
+          "lines": "L4-L5",
+          "note": "2-sentence chapter description immediately after \\chapter{Kết luận và hướng phát triển}."
+        },
+        {
+          "file": "src/backmatter/appendix.tex",
+          "lines": "L4",
+          "note": "1-sentence chapter description immediately after \\chapter{Chi tiết toán học, chứng minh và quy trình khảo sát}."
+        }
+      ],
+      "current_state_summary": "Confirmed. Every single chapter (Chapters 1–7) and Appendix A currently opens with a 1-to-3 sentence 'chapter description' paragraph directly after \\chapter{...}\\label{...} and before the first \\section{...}. In addition, 10 section-level roadmap openers ('Mục này...', 'Phần đầu... phần sau...') exist across Ch. 3, 4, 5, and Appendix (recorded in global_scans.C02_chapter_descriptions for planner consideration).",
+      "rule_conflicts": [
+        "DIRECT CONFLICT with documents/refs/writing-style.md:L31 ('Chapter & section openings: Open each chapter/major section with 2-3 sentences stating its objective and roadmap before entering subsections.').",
+        "Also conflicts with legacy documents/workflow/writing-style.md:L18."
+      ]
+    },
+    "C03": {
+      "id": "C03",
+      "scope": "content_edit",
+      "page": 10,
+      "verification_status": "confirmed",
+      "primary_targets": [
+        {
+          "file": "src/sections/01_introduction.tex",
+          "lines": "L8-L23",
+          "note": "\\section{Nhu cầu kiểm định mô hình nhận dạng mẫu} (\\label{sec:auditing_need})."
+        }
+      ],
+      "current_state_summary": "Confirmed. Section 1.1 currently consists of only 3 short paragraphs (10 sentences total, L11-L23): 3 sentences on accuracy vs. shortcut learning (bishop2006pattern, lecun2015deep, vaswani2017attention, geirhos2020shortcut), 4 sentences on chest X-ray shortcuts (zech2018variable, degrave2021ai), and 4 sentences on EU AI Act Articles 13 & 86 (eu2024aiact, eu2026omnibus). It lacks deeper exposition of why high i.i.d. accuracy fails to certify decision mechanisms, Clever Hans / spurious correlation mechanics across pattern recognition domains beyond X-rays, and the concrete scientific/engineering auditing goals (debugging, safety verification, scientific discovery, regulatory compliance).",
+      "rule_conflicts": []
+    },
+    "C04": {
+      "id": "C04",
+      "scope": "citation_bib",
+      "page": 10,
+      "verification_status": "confirmed",
+      "primary_targets": [
+        {
+          "file": "src/sections/01_introduction.tex",
+          "lines": "L28-L31",
+          "note": "Anchor quote at L28 has zero citations; L29 only cites 5 specific attribution methods (simonyan2013deep, selvaraju2017gradcam, ribeiro2016why, sundararajan2017axiomatic, lundberg2017unified)."
+        },
+        {
+          "file": "src/bibliography/references.bib",
+          "lines": "L1-L1500",
+          "note": "Existing bib has kim2018interpretability (L763), fel2023holistic (L475), poeta2026conceptbased, schwalbe2022concept, rudin2019stop, adebayo2018sanity, but no general XAI taxonomy survey (e.g., Arrieta et al. 2020, Guidotti et al. 2018, Samek et al. 2019)."
+        }
+      ],
+      "current_state_summary": "Confirmed. Line 28 asserts that input-space feature attribution is the most prevalent approach in XAI without any citation or scholarly consensus backing it. Line 29 enumerates five individual attribution methods rather than authoritative surveys or scientific assessments establishing the dominance and critiques of pixel/input-level attribution.",
+      "rule_conflicts": [
+        "Reinforces documents/refs/writing-style.md:L23 (Claim-evidence pairing: every technical claim must be supported by a verified citation) and AGENTS.md Hard Rule 4 (never fabricate citations)."
+      ]
+    },
+    "C05": {
+      "id": "C05",
+      "scope": "figure_request",
+      "page": 11,
+      "verification_status": "confirmed",
+      "primary_targets": [
+        {
+          "file": "src/sections/01_introduction.tex",
+          "lines": "L33-L44",
+          "note": "Subsection 1.2.1 (\\label{sec:saliency_reliability}): sanity checks (adebayo2018sanity) & adversarial fragility (ghorbani2019interpretation, dombrowski2019explanations). Currently zero figures."
+        },
+        {
+          "file": "src/sections/01_introduction.tex",
+          "lines": "L46-L57",
+          "note": "Subsection 1.2.2 (\\label{sec:saliency_human_utility}): uneven human utility & over-reliance (colin2022cannot, kim2022hive, shen2020useful, alqaraawi2020evaluating). Currently zero figures."
+        },
+        {
+          "file": "src/sections/01_introduction.tex",
+          "lines": "L59-L69",
+          "note": "Subsection 1.2.3 (\\label{sec:where_vs_what}): 'where' vs 'what' ambiguity & single-image scope (rudin2019stop, fel2023holistic, kim2018interpretability, lapuschkin2019unmasking). PRIORITY EMPHASIZED IN REPLY ('nhất là 1.2.3'). Currently zero figures."
+        }
+      ],
+      "current_state_summary": "Confirmed. Chapter 1 currently contains ZERO figures (only one table, tab:input_vs_concept at L79-L99), and assets/figures/ and assets/diagrams/ are empty. All three subsections 1.2.1, 1.2.2, and 1.2.3 are text-only, with 1.2.3 ('where' vs 'what' ambiguity on a highlighted region) specifically emphasized by the reviewer's reply.",
+      "rule_conflicts": []
+    },
+    "C06": {
+      "id": "C06",
+      "scope": "content_edit",
+      "page": 11,
+      "verification_status": "confirmed",
+      "primary_targets": [
+        {
+          "file": "src/sections/01_introduction.tex",
+          "lines": "L49-L57",
+          "note": "Anchor location: 'người tham gia' appears 4 times (L50, L51, L55, L57) without clarifying who the human study subjects are (crowdworkers / human evaluators performing simulation or error-detection tasks)."
+        },
+        {
+          "file": "src/sections/01_introduction.tex",
+          "lines": "L65",
+          "note": "Also uses bare '50 người tham gia' (kim2018interpretability)."
+        },
+        {
+          "file": "src/sections/02_background.tex",
+          "lines": "L102, L121, L198",
+          "note": "3 more occurrences of bare 'người tham gia' (ACE L102, ICE L121, HIVE L198)."
+        },
+        {
+          "file": "src/sections/05_benchmark_solution.tex",
+          "lines": "L331-L332",
+          "note": "2 more occurrences (adebayo2022posthoc, 200 human subjects)."
+        },
+        {
+          "file": "src/sections/06_research_dev_and_challenges.tex",
+          "lines": "L140, L206, L210, L224, L226, L229",
+          "note": "6 more occurrences (only L206 explicitly specifies 'bác sĩ'; L140, L210, L224, L226, L229 use bare 'người tham gia')."
+        }
+      ],
+      "current_state_summary": "Confirmed. The phrase 'người tham gia' occurs 16 times across 4 chapter files (5 in Ch.1, 3 in Ch.2, 2 in Ch.5, 6 in Ch.6). In Ch.1 L50-L57 (anchor), L49 says 'Các nghiên cứu với người dùng' and L50-L57 switches to bare 'người tham gia' without specifying that they are human study participants/evaluators (e.g., crowdworkers or domain users tasked with predicting model outputs or detecting model errors), causing ambiguity with annotators or models.",
+      "rule_conflicts": []
+    },
+    "C07": {
+      "id": "C07",
+      "scope": "content_edit",
+      "page": 11,
+      "verification_status": "confirmed",
+      "primary_targets": [
+        {
+          "file": "src/sections/01_introduction.tex",
+          "lines": "L69",
+          "note": "Anchor quote: '\\textcite{lapuschkin2019unmasking} chỉ tìm ra lỗi dựa vào phần đệm của ảnh máy bay sau khi phân cụm các bản đồ trên toàn bộ dữ liệu...' — omits task/dataset/model context (PASCAL VOC 2007 classification analyzed via LRP + SpRAy)."
+        },
+        {
+          "file": "src/sections/01_introduction.tex",
+          "lines": "L55-L65",
+          "note": "Related error/critique citations in the same section that also state claims before/without task setup: shen2020useful (L56), alqaraawi2020evaluating (L57), kim2018interpretability (L65)."
+        },
+        {
+          "file": "src/sections/05_benchmark_solution.tex",
+          "lines": "L281",
+          "note": "Secondary mention of lapuschkin2019unmasking (SpRAy); check consistency."
+        }
+      ],
+      "current_state_summary": "Confirmed. Line 69 of 01_introduction.tex jumps directly to the conclusion that Lapuschkin et al. uncovered an airplane border/padding artifact via clustering without first introducing the underlying classification task, dataset (PASCAL VOC 2007), model, or LRP/SpRAy analysis setup. Neighboring critique claims in Section 1.2 (L56, L57, L65) similarly benefit from a brief task-setup lead-in before stating the authors' finding.",
+      "rule_conflicts": []
+    },
+    "C08": {
+      "id": "C08",
+      "scope": "content_edit",
+      "page": 13,
+      "verification_status": "confirmed",
+      "primary_targets": [
+        {
+          "file": "src/sections/01_introduction.tex",
+          "lines": "L131",
+          "note": "Anchor quote: RQ4 ('Các phát triển từ năm 2023 đã giải quyết được gì, và những thách thức nào còn lại?')."
+        },
+        {
+          "file": "src/sections/07_conclusion.tex",
+          "lines": "L28",
+          "note": "Mirrored RQ4 heading in Conclusion ('\\textbf{Câu hỏi thứ tư: các phát triển từ năm 2023 đã giải quyết được gì?}') — MUST be synchronized with 01_introduction.tex:L131."
+        },
+        {
+          "file": "src/sections/01_introduction.tex",
+          "lines": "L145",
+          "note": "Chapter 6 roadmap bullet referencing RQ4 (if L139-L147 is kept/revised)."
+        }
+      ],
+      "current_state_summary": "Confirmed. RQ4 at 01_introduction.tex:L131 (and its echo at 07_conclusion.tex:L28) uses informal phrasing ('đã giải quyết được gì') instead of formal academic framing asking how the research community has adopted and advanced the problem and what open challenges remain.",
+      "rule_conflicts": []
+    },
+    "C09": {
+      "id": "C09",
+      "scope": "content_edit",
+      "page": 14,
+      "verification_status": "confirmed",
+      "primary_targets": [
+        {
+          "file": "src/sections/02_background.tex",
+          "lines": "L55-L56",
+          "note": "Anchor quote at L55 ('Network Dissection gán nhãn cho từng nơ-ron bằng cách so vùng kích hoạt mạnh nhất của nó với nhãn phân vùng của \\num{1197} khái niệm thị giác~\\cite{bau2017network}.') followed immediately by AlexNet random-rotation finding at L56."
+        }
+      ],
+      "current_state_summary": "Confirmed. Line 55 compresses the entire Network Dissection mechanism (bau2017network) into one opaque sentence without explaining the pixel-annotated Broden dataset, top-quantile thresholding of each unit's activation map, bilinear upsampling to image resolution, or computing spatial Intersection-over-Union (IoU) against concept segmentation masks to score and label each neuron.",
+      "rule_conflicts": []
+    },
+    "C10": {
+      "id": "C10",
+      "scope": "figure_request",
+      "page": 14,
+      "verification_status": "confirmed",
+      "primary_targets": [
+        {
+          "file": "src/sections/02_background.tex",
+          "lines": "L52-L69",
+          "note": "Subsection 2.1.1 (\\label{sec:neuron_to_direction}): transition from single axis-aligned neurons (Network Dissection, L55-L56) to linear combinations / arbitrary directions in activation space (Net2Vec L57-L58, TCAV L60-L64, IBD/RCV/CAR L66-L69)."
+        }
+      ],
+      "current_state_summary": "Confirmed. Subsection 2.1.1 currently has NO figure illustrating the geometric shift from axis-aligned single neurons (Network Dissection) to arbitrary linear directions / combinations of filters in activation space (Net2Vec, CAV/TCAV). The only figure in all of Chapter 2 is fig:concept_timeline (L11-L45).",
+      "rule_conflicts": []
+    },
+    "C11": {
+      "id": "C11",
+      "scope": "content_edit",
+      "page": 15,
+      "verification_status": "confirmed",
+      "primary_targets": [
+        {
+          "file": "src/sections/02_background.tex",
+          "lines": "L60-L64",
+          "note": "Anchor quote: 5-sentence high-level summary of TCAV (kim2018interpretability) with no diagram or explicit mathematical pipeline."
+        },
+        {
+          "file": "src/sections/04_concept_importance.tex",
+          "lines": "L80-L86",
+          "note": "Note: eq:tcav (TCAV score formula) currently appears only in Chapter 4 (L82-L85); coordinate cross-referencing/no-duplication if formulas are introduced earlier in Ch. 2."
+        }
+      ],
+      "current_state_summary": "Confirmed. Lines 60-64 in 02_background.tex give only a brief verbal sketch of TCAV without expanding the step-by-step computational workflow (positive concept set P_C vs. random negative set N -> extract activations at layer l -> train linear classifier & extract unit normal CAV -> compute directional derivative / conceptual sensitivity along CAV -> aggregate fraction of positively sensitive inputs for target class -> two-sided t-test across multiple random negative sets) or providing an explanatory figure.",
+      "rule_conflicts": []
+    },
+    "C12": {
+      "id": "C12",
+      "scope": "content_edit",
+      "page": 16,
+      "verification_status": "confirmed",
+      "primary_targets": [
+        {
+          "file": "src/sections/02_background.tex",
+          "lines": "L109",
+          "note": "Exact text: 'Các phê bình này đến từ những nhóm đề xuất phương pháp thay thế, và chúng tôi không tìm thấy nghiên cứu nào đo riêng ảnh hưởng của từng lựa chọn.'"
+        }
+      ],
+      "current_state_summary": "Confirmed. Line 109 contains the exact highlighted clause ('và chúng tôi không tìm thấy nghiên cứu nào đo riêng ảnh hưởng của từng lựa chọn'), which is also a direct instance of first-person author-process meta-text flagged globally by C27. Line 109 contains no citations, so deleting the clause (or the entire sentence) causes zero citation impact.",
+      "rule_conflicts": []
+    },
+    "C13": {
+      "id": "C13",
+      "scope": "figure_request",
+      "page": 16,
+      "verification_status": "confirmed",
+      "primary_targets": [
+        {
+          "file": "src/sections/02_background.tex",
+          "lines": "L118-L127",
+          "note": "Anchor quote is exact text of L120 describing ICE (zhang2021invertible: NMF on spatial feature maps BEFORE global average pooling, enabling both spatial localization and activation reconstruction). L118 covers DFF (collins2018deep) and L125-L127 covers CRAFT (fel2023craft: NMF on random crops AFTER pooling)."
+        }
+      ],
+      "current_state_summary": "Confirmed. Subsection 2.2.2 currently has NO figure. IMPORTANT FACTUAL DETAIL: The highlighted quote at L120 specifically refers to ICE (zhang2021invertible), which applies NMF to spatial feature maps BEFORE Global Average Pooling (GAP), whereas CRAFT (L125-L127) applies NMF to random crops AFTER GAP. The planned NMF figure must accurately depict ICE's pre-GAP spatial NMF factorization/reconstruction (and may optionally contrast with CRAFT's post-GAP crop NMF).",
+      "rule_conflicts": []
+    },
+    "C14": {
+      "id": "C14",
+      "scope": "figure_request",
+      "page": 18,
+      "verification_status": "confirmed",
+      "primary_targets": [
+        {
+          "file": "src/sections/02_background.tex",
+          "lines": "L187-L198",
+          "note": "Subsection 2.4.2 (\\label{sec:concept_leakage}): CBM concept leakage (margeloiu2021concept, mahinpei2021promises, havasi2022addressing: 0.1% full-concept accuracy vs 82.1% class accuracy on CUB) and prototype perception gap (hoffmann2021this, kim2022hive)."
+        }
+      ],
+      "current_state_summary": "Confirmed. Subsection 2.4.2 currently has NO figure visualizing how continuous concept bottlenecks leak extraneous class-discriminative information (CBM concept leakage) or how learned prototypes misalign with human semantic perception.",
+      "rule_conflicts": []
+    },
+    "C15": {
+      "id": "C15",
+      "scope": "content_edit",
+      "page": 21,
+      "verification_status": "confirmed",
+      "primary_targets": [
+        {
+          "file": "src/sections/03_basic_knowledge.tex",
+          "lines": "L1-L2",
+          "note": "Currently '\\chapter{Kiến thức nền tảng}' with '\\label{sec:basic_knowledge}'."
+        },
+        {
+          "file": "src/sections/01_introduction.tex",
+          "lines": "L142",
+          "note": "Roadmap item describing \\Cref{sec:basic_knowledge} ('trình bày nền tảng toán học của trích xuất khái niệm và các tiêu chí đánh giá...')."
+        },
+        {
+          "file": "src/sections/02_background.tex",
+          "lines": "L298",
+          "note": "Transition sentence ('Nền tảng toán học cho phân tích này được trình bày ở \\cref{sec:basic_knowledge}.')."
+        },
+        {
+          "file": "src/sections/03_basic_knowledge.tex",
+          "lines": "L272-L300",
+          "note": "STRUCTURAL NOTE: Section 3.5 ('Cơ sở phân tích độ nhạy', \\label{sec:sensitivity_prelims}) covers path integrals and Sobol-Hoeffding variance decomposition, which belong conceptually to Chapter 4 (Concept Importance) rather than 'Trích xuất khái niệm'. Planner should decide whether to keep Section 3.5 as a bridging section or move it to Chapter 4."
+        }
+      ],
+      "current_state_summary": "Confirmed. Chapter 3 is titled 'Kiến thức nền tảng' (03_basic_knowledge.tex:L1) while 4 of its 5 sections (3.1-3.4) are directly about Concept Extraction (network decomposition, dictionary learning, extraction metrics, layer geometry). Only Section 3.5 (L272-L300, sensitivity analysis preliminaries) serves Chapter 4. Note: keeping \\label{sec:basic_knowledge} preserves all existing \\cref links without risk; 01_introduction.tex:L142 and 02_background.tex:L298 should be checked for phrasing alignment.",
+      "rule_conflicts": []
+    },
+    "C16": {
+      "id": "C16",
+      "scope": "figure_request",
+      "page": 21,
+      "verification_status": "confirmed",
+      "primary_targets": [
+        {
+          "file": "src/sections/03_basic_knowledge.tex",
+          "lines": "L8-L52",
+          "note": "Anchor quote is L11-L13 in Section 3.1 (\\label{sec:network_decomposition}). Existing fig:unified_pipeline (L24-L52) is only a 4-box horizontal block diagram without any visual/geometric illustration of input space X, latent activation space H, concept dictionary basis V, or g o h decomposition."
+        }
+      ],
+      "current_state_summary": "Confirmed. Section 3.1 contains only a simple 4-box flowchart (fig:unified_pipeline, L24-L52) and no visual diagram illustrating the latent activation space H, network split f = g o h, and concept basis geometry as in Fel et al. (2023) [fel2023holistic]. No external figure file exists in assets/figures/ or assets/diagrams/.",
+      "rule_conflicts": []
+    },
+    "C17": {
+      "id": "C17",
+      "scope": "figure_request",
+      "page": 23,
+      "verification_status": "confirmed",
+      "primary_targets": [
+        {
+          "file": "src/sections/03_basic_knowledge.tex",
+          "lines": "L118-L135",
+          "note": "Subsection 3.2.2 (\\label{sec:clustering_nmf}), anchored at L118. Also relates to eq:dict_learning (L60-L72) and tab:constraint_properties (L78-L96). Note L126 even gives an unplotted 2D toy example: points (1,0), (3,0), (0,1) with k=2."
+        }
+      ],
+      "current_state_summary": "Confirmed. Section 3.2 has only a comparison table (tab:constraint_properties, L78-L96) and zero figures visually comparing the geometry of PCA (orthogonal variance axes), K-Means (Voronoi centroids / one-hot), and NMF (non-negative conic parts-based span).",
+      "rule_conflicts": []
+    },
+    "C18": {
+      "id": "C18",
+      "scope": "figure_request",
+      "page": 26,
+      "verification_status": "confirmed",
+      "primary_targets": [
+        {
+          "file": "src/sections/03_basic_knowledge.tex",
+          "lines": "L266-L270",
+          "note": "Anchor quote at L266-L267 in Section 3.4 (\\label{sec:layer_geometry_prelims}). L268 explicitly discusses trends 'theo đồ thị của chính nghiên cứu này' (Fel et al. 2023 ResNet-50 layer ablation) without showing the figure."
+        },
+        {
+          "file": "src/sections/05_benchmark_solution.tex",
+          "lines": "L49-L53",
+          "note": "Also references the same ResNet-50 layer ablation findings from fel2023holistic."
+        },
+        {
+          "file": "assets/data/benchmark-evidence.csv",
+          "lines": "L1-L50",
+          "note": "AUDIT NOTE: benchmark-evidence.csv currently stores ONLY Table 1 of fel2023holistic (penultimate layer across 3 CNNs), NOT the per-block ResNet-50 layer ablation numbers!"
+        }
+      ],
+      "current_state_summary": "Confirmed. Section 3.4 explicitly cites and critiques the ResNet-50 layer-choice plots in fel2023holistic (L267-L268), yet no figure is included. Crucially, assets/data/benchmark-evidence.csv does NOT contain the per-layer/per-block numerical values from fel2023holistic, so per Hard Rule 4 (never fabricate numbers), exact layer-ablation numbers must be extracted from fel2023holistic or the figure reproduced/adapted with explicit attribution.",
+      "rule_conflicts": [
+        "AGENTS.md Hard Rule 4: Do NOT fabricate numerical points for the layer-ablation plot; source exact values from fel2023holistic (arXiv:2306.03082 / NeurIPS 2023) or reproduce/cite with proper attribution."
+      ]
+    },
+    "C19": {
+      "id": "C19",
+      "scope": "figure_request",
+      "page": 40,
+      "verification_status": "confirmed",
+      "primary_targets": [
+        {
+          "file": "src/sections/05_benchmark_solution.tex",
+          "lines": "L247-L266",
+          "note": "Section 5.3 (\\label{sec:local_to_global}): eq:prevalence_reliability (L249-L254), bullet definitions of Prevalence & Reliability (L256-L259, anchor quote), accuracy decomposition Acc_c = sum_j P_c(j) R_c(j) (L261-L263), and 'lemon' example (L265-L266)."
+        }
+      ],
+      "current_state_summary": "Confirmed. Section 5.3 currently has NO figure illustrating how per-sample local importance vectors phi(u_i) partition class samples D_c into dominant-concept subsets D_{c,j} and decompose overall class accuracy into Prevalence P_c(j) and Reliability R_c(j).",
+      "rule_conflicts": []
+    },
+    "C20": {
+      "id": "C20",
+      "scope": "figure_request",
+      "page": 41,
+      "verification_status": "confirmed",
+      "primary_targets": [
+        {
+          "file": "src/sections/05_benchmark_solution.tex",
+          "lines": "L281-L285",
+          "note": "Anchor quote is L281-L282 in Subsection 5.4.1 (\\label{sec:importance_vs_embedding}): SpRAy (lapuschkin2019unmasking) and Fel et al. (fel2023holistic) UMAP projection of concept importance vectors phi(u) colored by dominant concept, plus false-positive 'lemon' tracing at L284."
+        }
+      ],
+      "current_state_summary": "Confirmed. Subsection 5.4.1 has only a comparison table (tab:strategy_space_comparison, L293-L312) and NO visual figure showing UMAP strategy-space clustering over concept importance vectors phi(u) vs. embedding space (from fel2023holistic / lapuschkin2019unmasking).",
+      "rule_conflicts": []
+    },
+    "C21": {
+      "id": "C21",
+      "scope": "figure_request",
+      "page": 46,
+      "verification_status": "confirmed",
+      "primary_targets": [
+        {
+          "file": "src/sections/06_research_dev_and_challenges.tex",
+          "lines": "L129-L142",
+          "note": "Anchor quote at L129 in Subsection 6.1.2 (\\label{sec:multimodal_vit}): CLIP-Dissect (oikarinen2023clipdissect), SpLiCE (bhalla2024interpreting), SAE+CLIP naming verification (zaigrajew2025interpreting), MonoSemanticity & LLaVA steering (pach2025sparse)."
+        }
+      ],
+      "current_state_summary": "Confirmed. Subsection 6.1.2 has NO figure summarizing CLIP-based concept extraction/naming pipelines (e.g., CLIP-Dissect neuron-to-text alignment, SpLiCE sparse decomposition over fixed CLIP vocabulary, and SAE-on-CLIP post-hoc naming/steering). The only figure in Chapter 6 is fig:publication_trend (L16-L51).",
+      "rule_conflicts": []
+    },
+    "C22": {
+      "id": "C22",
+      "scope": "figure_request",
+      "page": 48,
+      "verification_status": "confirmed",
+      "primary_targets": [
+        {
+          "file": "src/sections/06_research_dev_and_challenges.tex",
+          "lines": "L192-L204",
+          "note": "Subsection 6.1.4 (\\label{sec:domain_adoption}); anchor quote 'TCAV' is at L202 (obadic2024contrastive remote sensing). Covers biomedical imaging (CytoSAE L196, Mammo-SAE L197, CT/MRI L198), remote sensing (TCAV L202), and autonomous driving (CW-Net L203)."
+        }
+      ],
+      "current_state_summary": "Confirmed. Subsection 6.1.4 currently has NO survey figure visually showcasing real-world application use cases of concept-based XAI across domains (biomedical cell/mammography/CT-MRI, remote sensing, autonomous driving).",
+      "rule_conflicts": []
+    },
+    "C23": {
+      "id": "C23",
+      "scope": "content_edit",
+      "page": 52,
+      "verification_status": "confirmed",
+      "primary_targets": [
+        {
+          "file": "src/sections/07_conclusion.tex",
+          "lines": "L1-L2",
+          "note": "Chapter title currently '\\chapter{Kết luận và hướng phát triển}' -> rename to '\\chapter{Kết luận}'."
+        },
+        {
+          "file": "src/sections/07_conclusion.tex",
+          "lines": "L4-L5",
+          "note": "Chapter description mentioning 'lộ trình nghiên cứu' (also deleted by C02)."
+        },
+        {
+          "file": "src/sections/07_conclusion.tex",
+          "lines": "L57-L94",
+          "note": "Entire '\\section{Lộ trình nghiên cứu tiếp theo}' (\\label{sec:future_work}) including tab:research_agenda (L66-L94) — remove completely per reviewer directive."
+        },
+        {
+          "file": "src/sections/07_conclusion.tex",
+          "lines": "L96-L98",
+          "note": "Closing 3-sentence summary paragraph currently sits at the end of Section 7.4; if Section 7.4 is removed, preserve/relocate L96-L98 as the closing wrap-up of Conclusion (or trim)."
+        },
+        {
+          "file": "src/sections/07_conclusion.tex",
+          "lines": "L32-L55",
+          "note": "Note interaction: Section 7.2 ('Khuyến nghị thực hành', L32-L47) gives practitioner takeaways rather than future research proposals; Section 7.3 ('Giới hạn của báo cáo', L49-L55) overlaps heavily with C27."
+        },
+        {
+          "file": "src/frontmatter/abstract.tex",
+          "lines": "L18",
+          "note": "DOWNSTREAM SYNC: 'Lộ trình nghiên cứu được đề xuất ưu tiên...' must be removed/updated to stay consistent with Ch. 7."
+        },
+        {
+          "file": "src/sections/01_introduction.tex",
+          "lines": "L137, L146",
+          "note": "DOWNSTREAM SYNC: L137 ('...và một lộ trình nghiên cứu.') and L146 ('...và đề xuất lộ trình nghiên cứu.') must be updated."
+        }
+      ],
+      "current_state_summary": "Confirmed. Chapter 7 is titled 'Kết luận và hướng phát triển' and devotes Section 7.4 (L57-L94, including Table 7.1 tab:research_agenda) to proposing a short- and long-term future research roadmap. Removing it also requires updating 3 upstream references in abstract.tex (L18) and 01_introduction.tex (L137, L146). Note that deleting L57-L94 does not orphan any bib citation (Section 7.4 has zero \\cite calls).",
+      "rule_conflicts": []
+    },
+    "C24": {
+      "id": "C24",
+      "scope": "citation_bib",
+      "page": 55,
+      "verification_status": "partially_confirmed",
+      "primary_targets": [
+        {
+          "file": "src/preamble.tex",
+          "lines": "L141-L151",
+          "note": "CONFIRMED AT L144: currently 'sorting=nyt' (alphabetical by name-year-title), verified in temp/report.blg ('Sorting list nyt/global...'). Must change to 'sorting=none' for appearance-order numbering."
+        },
+        {
+          "file": "src/main.tex",
+          "lines": "L50-L53",
+          "note": "\\printbibliography[title={Tài liệu tham khảo}]. No \\nocite command exists anywhere in src/."
+        },
+        {
+          "file": "src/bibliography/references.bib",
+          "lines": "L1-L1500",
+          "note": "AUDIT RESULT: Currently contains 149 entries, and ALL 149/149 are actively cited across 301 cite calls in src/ (0 unused entries right now, 149/149 in temp/report.bbl). HOWEVER, applying C27 (removing 02_background.tex:L292) will orphan 'alharith2026conceptbased' (references.bib:L33), which MUST then be pruned!"
+        }
+      ],
+      "current_state_summary": "Partially confirmed (Part 1 confirmed, Part 2 nuanced audit finding). Part 1 (appearance-order citation numbering): CONFIRMED — src/preamble.tex:L144 sets sorting=nyt, causing the very first citations on p.10 (bishop2006pattern, lecun2015deep, vaswani2017attention) to be numbered [16, 87, 136] instead of [1, 2, 3]. Changing to sorting=none fixes this completely. Part 2 (removing uncited references from references.bib): Currently ZERO of the 149 entries in references.bib are uncited (all 149 appear in src/**/*.tex and temp/report.bbl, with zero \\nocite calls). The reviewer likely inferred uncited entries from the non-sequential jump to [16, 87, 136]. Crucially, after applying C27 (deleting 02_background.tex:L292), 'alharith2026conceptbased' (references.bib:L33) will become uncited and must be removed, plus a final automated unused-key check must run after all waves before final Biber compile.",
+      "rule_conflicts": []
+    },
+    "C25": {
+      "id": "C25",
+      "scope": "appendix_proof",
+      "page": 68,
+      "verification_status": "confirmed",
+      "primary_targets": [
+        {
+          "file": "src/backmatter/appendix.tex",
+          "lines": "L50-L135",
+          "note": "\\section{Chứng minh các kết quả lý thuyết} (\\label{app:proofs}). Contains 4 proofs without restating the propositions/theorems beforehand."
+        },
+        {
+          "file": "src/backmatter/appendix.tex",
+          "lines": "L53-L61",
+          "note": "Proof 1: prop:near_orthogonal (original at src/sections/03_basic_knowledge.tex:L145-L148)."
+        },
+        {
+          "file": "src/backmatter/appendix.tex",
+          "lines": "L63-L76",
+          "note": "Proof 2: prop:wasserstein_bound (original at src/sections/03_basic_knowledge.tex:L205-L215)."
+        },
+        {
+          "file": "src/backmatter/appendix.tex",
+          "lines": "L78-L104",
+          "note": "Proof 3: thm:linear_optimality (original at src/sections/04_concept_importance.tex:L278-L287)."
+        },
+        {
+          "file": "src/backmatter/appendix.tex",
+          "lines": "L106-L135",
+          "note": "Proof 4: prop:smooth_bound (original at src/sections/04_concept_importance.tex:L350-L363)."
+        },
+        {
+          "file": "src/preamble.tex",
+          "lines": "L50, L199-L206",
+          "note": "Note: thmtools / thm-restate is NOT currently loaded in preamble.tex; planner can either add thmtools restatable or use a custom restate environment preserving original theorem numbers via \\cref."
+        }
+      ],
+      "current_state_summary": "Confirmed. Section A.2 currently prints only '\\subsection*{Chứng minh \\cref{...}}' immediately followed by '\\begin{proof}...\\end{proof}' for all four theoretical results (prop:near_orthogonal, prop:wasserstein_bound, thm:linear_optimality, prop:smooth_bound), forcing readers to flip back to Chapters 3–4 to recall the statements.",
+      "rule_conflicts": []
+    },
+    "C26": {
+      "id": "C26",
+      "scope": "figure_request",
+      "page": 69,
+      "verification_status": "confirmed",
+      "primary_targets": [
+        {
+          "file": "src/backmatter/appendix.tex",
+          "lines": "L137-L159",
+          "note": "Anchor quote at L137 ('\\section{Quy trình khảo sát tài liệu}', \\label{app:survey_reproducibility}). Currently text-only, zero figures."
+        },
+        {
+          "file": "src/backmatter/appendix.tex",
+          "lines": "L1-L2",
+          "note": "Chapter title '\\chapter{Chi tiết toán học, chứng minh và quy trình khảo sát}' — needs renaming when combining C26 + C27."
+        }
+      ],
+      "current_state_summary": "Confirmed. Appendix A currently has zero figures and no mindmap/taxonomy graph linking surveyed topics and key citations across the report. CRITICAL INTERACTION WITH C27: Section A.3 (L137-L159) consists almost entirely of author-process/survey-procedure meta-text targeted for removal by C27. Therefore, Section A.3 should be repurposed/renamed (e.g., 'Hệ thống hóa các chủ đề và công trình khảo sát') to host the requested topic-citation mindmap figure while stripping all author-process meta-text.",
+      "rule_conflicts": []
+    },
+    "C27": {
+      "id": "C27",
+      "scope": "global_rule",
+      "page": 70,
+      "verification_status": "confirmed",
+      "primary_targets": [
+        {
+          "file": "src/backmatter/appendix.tex",
+          "lines": "L137-L159",
+          "note": "DEFINITIVE (Anchor at L158-L159): Entire Section A.3 ('Quy trình khảo sát tài liệu') describes author workflow: narrative review vs PRISMA (L140-L141), 4-step keyword search/screening log (L143-L151), OpenAlex query date 16/12/2026 & query strings (L153-L156), no model training / manual Table 4.2 calculation (L158-L159). Also update L1 chapter title and L4."
+        },
+        {
+          "file": "src/sections/07_conclusion.tex",
+          "lines": "L49-L55",
+          "note": "DEFINITIVE: Section 7.3 ('Giới hạn của báo cáo') — L53 ('báo cáo không thực hiện thực nghiệm mới...'), L54 ('tài liệu được chọn theo mức độ liên quan chứ không theo quy trình sàng lọc có đối chứng... mô tả ở \\cref{app:survey_reproducibility}'). Note L55 (LLM vs vision SAE evidence gap) is substantive domain content that can be kept objectively in Conclusion if Section 7.3 is cut."
+        },
+        {
+          "file": "src/sections/02_background.tex",
+          "lines": "L109",
+          "note": "DEFINITIVE (overlaps C12): '...và chúng tôi không tìm thấy nghiên cứu nào đo riêng ảnh hưởng của từng lựa chọn.'"
+        },
+        {
+          "file": "src/sections/02_background.tex",
+          "lines": "L289",
+          "note": "DEFINITIVE (clause): '...; bản tiền công bố mà chúng tôi đọc bao gồm các công trình tới tháng 7/2023...' — remove personal reading history ('mà chúng tôi đọc'), keep objective scope fact."
+        },
+        {
+          "file": "src/sections/02_background.tex",
+          "lines": "L292",
+          "note": "DEFINITIVE: 'Một tổng quan mới hơn của \\textcite{alharith2026conceptbased} bao quát \\num{101} nghiên cứu, nhưng chúng tôi chỉ tiếp cận được phần tóm tắt nên không đưa vào so sánh này.' — pure author-access narrative. Removing L292 orphans alharith2026conceptbased in references.bib (L33), which must be pruned per C24."
+        },
+        {
+          "file": "src/sections/06_research_dev_and_challenges.tex",
+          "lines": "L13-L14",
+          "note": "MODERATE/PROCESS: L13 states author query method and date ('truy vấn ngày 16/12/2026'). Tighten to concise neutral data-source attribution without narrating author query process."
+        },
+        {
+          "file": "src/sections/03_basic_knowledge.tex",
+          "lines": "L167",
+          "note": "BORDERLINE: 'Trong công trình gốc, chỉ độ thưa và khoảng cách phân phối có công thức tường minh; ba tiêu chí còn lại được mô tả bằng lời, nên các công thức dưới đây là cách hình thức hóa của báo cáo.' — rewrite neutrally as mathematical formalization rather than self-referential author note."
+        },
+        {
+          "file": "src/sections/01_introduction.tex",
+          "lines": "L134-L147",
+          "note": "BORDERLINE: Section 1.5 contributions (L134-L137) and chapter-by-chapter organization list (L139-L147). Note L137/L146 also affected by C23 and L142 by C15; planner should decide whether to keep concise scientific scope/contributions while removing meta-process language."
+        }
+      ],
+      "current_state_summary": "Confirmed across multiple files. Beyond the anchor paragraph at appendix.tex:L158-L159, author-process and author-history meta-narrative appears throughout Appendix A.3 (L137-L159), Ch. 7 Section 7.3 (L49-L55), Ch. 2 (L109, L289, L292), Ch. 6 (L13), and borderline self-referential sentences in Ch. 3 (L167) and Ch. 1 (L134-L147). Note that removing 02_background.tex:L292 is the sole citation of alharith2026conceptbased.",
+      "rule_conflicts": [
+        "TENSION with documents/refs/writing-style.md:L22 (permits first-person 'Chúng tôi đề xuất...') and documents/workflow/literature-survey-guide.md (prescribes recording search/PRISMA screening workflow in Appendix A.3). Update documents/refs/writing-style.md to prohibit author-process/history meta-narrative in report prose."
+      ]
+    }
+  },
+  "global_scans": {
+    "C01_terminology": {
+      "total_parenthetical_emph_occurrences": 116,
+      "unique_parenthetical_english_terms": 82,
+      "occurrences_by_file": {
+        "src/backmatter/appendix.tex": 1,
+        "src/frontmatter/nomenclature.tex": 30,
+        "src/sections/01_introduction.tex": 11,
+        "src/sections/02_background.tex": 11,
+        "src/sections/03_basic_knowledge.tex": 15,
+        "src/sections/04_concept_importance.tex": 8,
+        "src/sections/05_benchmark_solution.tex": 18,
+        "src/sections/06_research_dev_and_challenges.tex": 22
+      },
+      "redundant_multi_chapter_expansions": {
+        "Area Under the Curve": [
+          "src/frontmatter/nomenclature.tex:L43",
+          "src/sections/01_introduction.tex:L16",
+          "src/sections/05_benchmark_solution.tex:L291"
+        ],
+        "Convolutional Neural Network": [
+          "src/frontmatter/nomenclature.tex:L47",
+          "src/sections/03_basic_knowledge.tex:L134",
+          "src/sections/05_benchmark_solution.tex:L16"
+        ],
+        "Non-negative Matrix Factorization": [
+          "src/frontmatter/nomenclature.tex:L55",
+          "src/sections/02_background.tex:L118",
+          "src/sections/03_basic_knowledge.tex:L74"
+        ],
+        "Principal Component Analysis": [
+          "src/frontmatter/nomenclature.tex:L58",
+          "src/sections/02_background.tex:L121",
+          "src/sections/03_basic_knowledge.tex:L74",
+          "src/sections/05_benchmark_solution.tex:L14"
+        ],
+        "Sparse Autoencoder": [
+          "src/frontmatter/nomenclature.tex:L61",
+          "src/sections/02_background.tex:L289",
+          "src/sections/03_basic_knowledge.tex:L74",
+          "src/sections/05_benchmark_solution.tex:L16"
+        ],
+        "Testing with Concept Activation Vectors": [
+          "src/frontmatter/nomenclature.tex:L66",
+          "src/sections/02_background.tex:L60",
+          "src/sections/04_concept_importance.tex:L80",
+          "src/sections/06_research_dev_and_challenges.tex:L148"
+        ],
+        "Vision Transformer": [
+          "src/frontmatter/nomenclature.tex:L70",
+          "src/sections/03_basic_knowledge.tex:L19",
+          "src/sections/05_benchmark_solution.tex:L16"
+        ],
+        "dictionary learning": [
+          "src/sections/01_introduction.tex:L120",
+          "src/sections/03_basic_knowledge.tex:L5"
+        ],
+        "shortcut": [
+          "src/sections/01_introduction.tex:L13",
+          "src/sections/05_benchmark_solution.tex:L269"
+        ],
+        "superposition": [
+          "src/sections/03_basic_knowledge.tex:L141",
+          "src/sections/06_research_dev_and_challenges.tex:L83"
+        ]
+      },
+      "key_verbose_calques_to_standardize": [
+        {
+          "current_vn": "Trí tuệ nhân tạo có thể giải thích được",
+          "english_or_standard": "XAI (Explainable AI)",
+          "locations": [
+            "src/frontmatter/abstract.tex:L21",
+            "src/frontmatter/nomenclature.tex:L71",
+            "src/sections/01_introduction.tex:L28"
+          ]
+        },
+        {
+          "current_vn": "bản đồ nổi bật",
+          "english_or_standard": "saliency map",
+          "locations": [
+            "src/sections/01_introduction.tex:L30,L36,L39,L42,L54,L63,L65"
+          ]
+        },
+        {
+          "current_vn": "gán đóng góp mức đầu vào",
+          "english_or_standard": "input-space feature attribution",
+          "locations": [
+            "src/sections/01_introduction.tex:L28"
+          ]
+        },
+        {
+          "current_vn": "bộ tự mã hóa thưa",
+          "english_or_standard": "Sparse Autoencoder (SAE)",
+          "locations": [
+            "src/frontmatter/abstract.tex:L8,L14,L18",
+            "src/frontmatter/nomenclature.tex:L61",
+            "src/sections/02_background.tex:L289",
+            "src/sections/03_basic_knowledge.tex:L74",
+            "src/sections/05_benchmark_solution.tex:L16",
+            "src/sections/06_research_dev_and_challenges.tex:L12"
+          ]
+        },
+        {
+          "current_vn": "kiểm định bằng vector kích hoạt khái niệm",
+          "english_or_standard": "TCAV",
+          "locations": [
+            "src/frontmatter/nomenclature.tex:L66",
+            "src/sections/02_background.tex:L60",
+            "src/sections/04_concept_importance.tex:L80",
+            "src/sections/06_research_dev_and_challenges.tex:L148"
+          ]
+        },
+        {
+          "current_vn": "mô hình cổ chai khái niệm",
+          "english_or_standard": "Concept Bottleneck Model (CBM)",
+          "locations": [
+            "src/frontmatter/nomenclature.tex:L45",
+            "src/sections/02_background.tex:L173",
+            "src/sections/05_benchmark_solution.tex:L44"
+          ]
+        },
+        {
+          "current_vn": "mô hình Transformer thị giác",
+          "english_or_standard": "Vision Transformer (ViT)",
+          "locations": [
+            "src/frontmatter/nomenclature.tex:L70",
+            "src/sections/03_basic_knowledge.tex:L19",
+            "src/sections/05_benchmark_solution.tex:L16,L59,L97",
+            "src/sections/06_research_dev_and_challenges.tex:L4,L121"
+          ]
+        },
+        {
+          "current_vn": "tiền huấn luyện tương phản ảnh--văn bản",
+          "english_or_standard": "CLIP",
+          "locations": [
+            "src/frontmatter/nomenclature.tex:L46",
+            "src/sections/06_research_dev_and_challenges.tex:L129"
+          ]
+        },
+        {
+          "current_vn": "tích phân đạo hàm / đạo hàm nhân đầu vào / che khuất",
+          "english_or_standard": "Integrated Gradients / Gradient x Input / Occlusion",
+          "locations": [
+            "src/sections/01_introduction.tex:L29",
+            "src/sections/04_concept_importance.tex:L53,L57,L61,L190-L192",
+            "src/sections/05_benchmark_solution.tex:L200-L201",
+            "src/backmatter/appendix.tex:L16-L21"
+          ]
+        },
+        {
+          "current_vn": "lan truyền độ liên quan theo tầng / phân tích độ liên quan theo phổ",
+          "english_or_standard": "LRP / SpRAy",
+          "locations": [
+            "src/frontmatter/nomenclature.tex:L51,L63",
+            "src/sections/05_benchmark_solution.tex:L281,L289"
+          ]
+        },
+        {
+          "current_vn": "lấy mẫu đầu vào ngẫu nhiên để giải thích / xấp xỉ và chiếu đa tạp đồng nhất",
+          "english_or_standard": "RISE / UMAP",
+          "locations": [
+            "src/frontmatter/nomenclature.tex:L60,L67"
+          ]
+        },
+        {
+          "current_vn": "đồ thị kết nối khái niệm thị giác / thước đo độ trung thực thay thế",
+          "english_or_standard": "VCC / SURF",
+          "locations": [
+            "src/frontmatter/nomenclature.tex:L64,L69",
+            "src/sections/05_benchmark_solution.tex:L206",
+            "src/sections/06_research_dev_and_challenges.tex:L148"
+          ]
+        },
+        {
+          "current_vn": "trung bình độ chính xác trung bình / trung bình tỷ lệ giao trên hợp / diện tích dưới đường cong / sai số bình phương trung bình chuẩn hóa",
+          "english_or_standard": "mAP / mIoU / AUC / NMSE",
+          "locations": [
+            "src/frontmatter/nomenclature.tex:L43,L52,L53,L56",
+            "src/sections/01_introduction.tex:L16",
+            "src/sections/05_benchmark_solution.tex:L171,L172,L291",
+            "src/sections/06_research_dev_and_challenges.tex:L141"
+          ]
+        },
+        {
+          "current_vn": "ước lượng đạo hàm xuyên qua / điểm đơn ngữ nghĩa / tính hợp lý trong phân phối",
+          "english_or_standard": "straight-through estimator / MonoSemanticity score / OOD plausibility",
+          "locations": [
+            "src/sections/03_basic_knowledge.tex:L197",
+            "src/sections/06_research_dev_and_challenges.tex:L92,L140"
+          ]
+        },
+        {
+          "current_vn": "hậu kiểm / diễn giải nội tại / cô-sin",
+          "english_or_standard": "post-hoc / ante-hoc (intrinsic) / cosine",
+          "locations": [
+            "src/sections/02_background.tex:L5-L6,L79,L164-L232",
+            "src/sections/05_benchmark_solution.tex:L102,L131",
+            "src/sections/06_research_dev_and_challenges.tex:L126"
+          ]
+        }
+      ],
+      "doc_conflicts": [
+        "documents/refs/writing-style.md:L8-L11",
+        "documents/refs/notation-and-glossary.md:L51-L84",
+        "documents/workflow/notation-and-glossary.md"
+      ]
+    },
+    "C02_chapter_descriptions": {
+      "chapters_affected": [
+        {
+          "chapter": "Ch. 1",
+          "file": "src/sections/01_introduction.tex",
+          "lines": "L4-L6",
+          "special_note": "Pure chapter description; safe to remove."
+        },
+        {
+          "chapter": "Ch. 2",
+          "file": "src/sections/02_background.tex",
+          "lines": "L4-L6",
+          "special_note": "Preserve/relocate fig:concept_timeline and its 2-sentence intro at L8-L45."
+        },
+        {
+          "chapter": "Ch. 3",
+          "file": "src/sections/03_basic_knowledge.tex",
+          "lines": "L4-L6",
+          "special_note": "Pure chapter description; safe to remove."
+        },
+        {
+          "chapter": "Ch. 4",
+          "file": "src/sections/04_concept_importance.tex",
+          "lines": "L4-L6",
+          "special_note": "Pure chapter description; safe to remove."
+        },
+        {
+          "chapter": "Ch. 5",
+          "file": "src/sections/05_benchmark_solution.tex",
+          "lines": "L4-L6",
+          "special_note": "Relocate table notation sentence (L6: arrows & boldface) into Section 5.2 before tab:extraction_benchmark."
+        },
+        {
+          "chapter": "Ch. 6",
+          "file": "src/sections/06_research_dev_and_challenges.tex",
+          "lines": "L4-L5",
+          "special_note": "Pure chapter description; safe to remove."
+        },
+        {
+          "chapter": "Ch. 7",
+          "file": "src/sections/07_conclusion.tex",
+          "lines": "L4-L5",
+          "special_note": "Pure chapter description (also references removed roadmap); safe to remove."
+        },
+        {
+          "chapter": "Appendix A",
+          "file": "src/backmatter/appendix.tex",
+          "lines": "L4",
+          "special_note": "1-sentence appendix description; safe to remove."
+        }
+      ],
+      "section_level_roadmap_sentences_for_review": [
+        "src/sections/03_basic_knowledge.tex:L166",
+        "src/sections/03_basic_knowledge.tex:L276",
+        "src/sections/04_concept_importance.tex:L161",
+        "src/sections/05_benchmark_solution.tex:L11",
+        "src/sections/05_benchmark_solution.tex:L58-L59",
+        "src/sections/05_benchmark_solution.tex:L245",
+        "src/sections/05_benchmark_solution.tex:L275-L276",
+        "src/backmatter/appendix.tex:L9"
+      ],
+      "doc_conflicts": [
+        "documents/refs/writing-style.md:L31",
+        "documents/workflow/writing-style.md:L18"
+      ]
+    },
+    "C06_nguoi_tham_gia": {
+      "total_occurrences": 16,
+      "occurrences": [
+        {
+          "file": "src/sections/01_introduction.tex",
+          "line": "L50",
+          "text": "\\textcite{colin2022cannot} đo mức hữu ích bằng tỷ số giữa độ chính xác của người tham gia khi có giải thích và khi không có giải thích, nên giá trị \\num{1.0} nghĩa là không có lợi ích."
+        },
+        {
+          "file": "src/sections/01_introduction.tex",
+          "line": "L51",
+          "text": "Grad-CAM đạt \\num{1.34} khi người tham gia cần phát hiện mô hình phân biệt chó husky và sói nhờ nền ảnh."
+        },
+        {
+          "file": "src/sections/01_introduction.tex",
+          "line": "L55",
+          "text": "Trong nghiên cứu HIVE, người tham gia chấp nhận \\qty{67.2}{\\percent} số dự đoán sai trên bộ dữ liệu chim CUB khi được xem bản đồ Grad-CAM~\\cite{kim2022hive}."
+        },
+        {
+          "file": "src/sections/01_introduction.tex",
+          "line": "L57",
+          "text": "Ngược lại, \\textcite{alqaraawi2020evaluating} quan sát một cải thiện nhỏ, từ \\qty{55.1}{\\percent} lên \\qty{60.7}{\\percent}, khi người tham gia dự đoán đầu ra của mạng."
+        },
+        {
+          "file": "src/sections/01_introduction.tex",
+          "line": "L65",
+          "text": "Trong một thí nghiệm có kiểm soát với \\num{50} người tham gia, bản đồ nổi bật chỉ truyền đạt đúng khái niệm quan trọng hơn trong \\qty{52}{\\percent} trường hợp, so với mức ngẫu nhiên \\qty{50}{\\percent}~\\cite{kim2018interpretability}."
+        },
+        {
+          "file": "src/sections/02_background.tex",
+          "line": "L102",
+          "text": "Người tham gia tìm ra ảnh lạc nhóm đúng trong \\qty{99}{\\percent} trường hợp với khái niệm của ACE, so với \\qty{97}{\\percent} với khái niệm gán nhãn thủ công."
+        },
+        {
+          "file": "src/sections/02_background.tex",
+          "line": "L121",
+          "text": "Trong nghiên cứu với \\num{157} người tham gia trên ResNet-50 và ImageNet, NMF đạt \\qty{74.4}{\\percent}, cao hơn nhiều so với \\qty{37.8}{\\percent} của phân tích thành phần chính (\\emph{Principal Component Analysis}, PCA)."
+        },
+        {
+          "file": "src/sections/02_background.tex",
+          "line": "L198",
+          "text": "Trong nghiên cứu HIVE, người tham gia vẫn tin \\qty{53.6}{\\percent} số dự đoán sai khi xem giải thích của ProtoPNet, thấp hơn nhưng không cách xa mức \\qty{67.2}{\\percent} của Grad-CAM~\\cite{kim2022hive}."
+        },
+        {
+          "file": "src/sections/05_benchmark_solution.tex",
+          "line": "L331",
+          "text": "\\textcite{adebayo2022posthoc} huấn luyện các mô hình phụ thuộc vào tín hiệu giả đã biết, rồi đánh giá giải thích bằng cả kiểm định thống kê và nghiên cứu với \\num{200} người tham gia."
+        },
+        {
+          "file": "src/sections/05_benchmark_solution.tex",
+          "line": "L332",
+          "text": "Khi người tham gia không được báo trước về tín hiệu giả, không phương pháp nào giúp họ bác bỏ mô hình lỗi một cách chắc chắn."
+        },
+        {
+          "file": "src/sections/06_research_dev_and_challenges.tex",
+          "line": "L140",
+          "text": "\\textcite{pach2025sparse} đề xuất điểm đơn ngữ nghĩa (\\emph{MonoSemanticity score}) phù hợp với lựa chọn của người tham gia trong \\qty{82.8}{\\percent} trường hợp, và cho thấy việc can thiệp lên một nguyên tử SAE của CLIP làm thay đổi câu trả lời của LLaVA\\@."
+        },
+        {
+          "file": "src/sections/06_research_dev_and_challenges.tex",
+          "line": "L206",
+          "text": "Trong nghiên cứu chẩn đoán u hắc tố của \\textcite{chanda2024dermatologistlike}, độ chính xác cân bằng của bác sĩ là \\qty{72.3}{\\percent} khi chỉ có dự đoán của mô hình và \\qty{73.2}{\\percent} khi có thêm giải thích; chênh lệch này không có ý nghĩa thống kê ($p = \\num{0.34}$, \\num{116} người tham gia)."
+        },
+        {
+          "file": "src/sections/06_research_dev_and_challenges.tex",
+          "line": "L210",
+          "text": "Do nghiên cứu với con người tốn kém, ConSim thay người tham gia bằng mô hình ngôn ngữ lớn (\\emph{Large Language Model}, LLM) để đo khả năng mô phỏng (\\emph{simulatability}), tức mức độ giải thích giúp dự đoán đầu ra của mô hình~\\cite{poche2025consim}."
+        },
+        {
+          "file": "src/sections/06_research_dev_and_challenges.tex",
+          "line": "L224",
+          "text": "Trong thí nghiệm với \\num{1150} người tham gia của \\textcite{colin2022cannot}, không thước đo trung thực nào dự báo được mức hữu ích thực tế của giải thích."
+        },
+        {
+          "file": "src/sections/06_research_dev_and_challenges.tex",
+          "line": "L226",
+          "text": "HIVE ghi nhận hiện tượng tương tự với bốn phương pháp giải thích hình ảnh: giải thích làm tăng niềm tin ngay cả khi dự đoán sai, và người tham gia chỉ đạt độ chính xác \\qty{40}{\\percent} khi chọn dự đoán đúng trong bốn phương án~\\cite{kim2022hive}."
+        },
+        {
+          "file": "src/sections/06_research_dev_and_challenges.tex",
+          "line": "L229",
+          "text": "\\textcite{ramaswamy2023overlooked} cho thấy tỷ lệ khái niệm được người tham gia nhận ra giảm từ \\qty{71.7}{\\percent} với \\num{8} khái niệm xuống \\qty{56.8}{\\percent} với \\num{32} khái niệm, trong khi từ điển SAE có thể chứa hàng nghìn nguyên tử."
+        }
+      ]
+    },
+    "C24_bibliography_audit": {
+      "preamble_sorting_line": "src/preamble.tex:L144",
+      "current_sorting": "nyt",
+      "required_sorting": "none",
+      "total_bib_entries": 149,
+      "unique_cited_in_src": 149,
+      "total_cite_occurrences_in_src": 301,
+      "entries_in_report_bbl": 149,
+      "nocite_present": false,
+      "currently_unused_keys": [],
+      "keys_at_risk_of_orphaning_after_C27": [
+        {
+          "key": "alharith2026conceptbased",
+          "bib_line": "src/bibliography/references.bib:L33",
+          "sole_citation": "src/sections/02_background.tex:L292"
+        }
+      ]
+    },
+    "C27_meta_narrative_author_process": {
+      "definitive_targets": [
+        {
+          "file": "src/backmatter/appendix.tex",
+          "lines": "L137-L159",
+          "reason": "Entire Section A.3 narrates authors' search/screening/OpenAlex query procedure and states authors did not train models or rerun experiments (also update L1 title)."
+        },
+        {
+          "file": "src/sections/07_conclusion.tex",
+          "lines": "L49-L55",
+          "reason": "Section 7.3 ('Giới hạn của báo cáo') narrates that report ran no new experiments and selected papers informally without PRISMA (links to app:survey_reproducibility)."
+        },
+        {
+          "file": "src/sections/02_background.tex",
+          "lines": "L109",
+          "reason": "First-person search note ('và chúng tôi không tìm thấy nghiên cứu nào...'); overlaps C12."
+        },
+        {
+          "file": "src/sections/02_background.tex",
+          "lines": "L289",
+          "reason": "Personal reading-history clause ('bản tiền công bố mà chúng tôi đọc')."
+        },
+        {
+          "file": "src/sections/02_background.tex",
+          "lines": "L292",
+          "reason": "Author paywall/access-history note ('nhưng chúng tôi chỉ tiếp cận được phần tóm tắt nên không đưa vào so sánh này'); sole citation of alharith2026conceptbased."
+        }
+      ],
+      "moderate_or_borderline_targets": [
+        {
+          "file": "src/sections/06_research_dev_and_challenges.tex",
+          "lines": "L13-L14",
+          "reason": "Mentions author's OpenAlex keyword query date (16/12/2026); tighten to neutral source note."
+        },
+        {
+          "file": "src/sections/03_basic_knowledge.tex",
+          "lines": "L167",
+          "reason": "Self-referential note ('nên các công thức dưới đây là cách hình thức hóa của báo cáo')."
+        },
+        {
+          "file": "src/sections/01_introduction.tex",
+          "lines": "L134-L147",
+          "reason": "Report contributions and chapter-organization list (also overlaps C02, C15, C23)."
+        }
+      ],
+      "doc_conflicts": [
+        "documents/refs/writing-style.md:L22",
+        "documents/workflow/literature-survey-guide.md"
+      ]
+    },
+    "assets_and_figures_inventory": {
+      "assets_figures_files": [],
+      "assets_diagrams_files": [],
+      "assets_logos_files": [],
+      "assets_data_files": [
+        "assets/data/benchmark-evidence.csv (136 lines; contains Fel 2023 Table 1 penultimate-layer only — NO per-layer ResNet-50 ablation rows for C18)",
+        "assets/data/post2023_survey_matrix.csv (41 lines)",
+        "assets/data/publication-trend.csv (19 lines)"
+      ],
+      "existing_figures_in_src_count": 6,
+      "existing_figures_in_src": [
+        {
+          "label": "fig:concept_timeline",
+          "file": "src/sections/02_background.tex",
+          "lines": "L11-L45",
+          "type": "inline_tikz",
+          "caption": "Các công trình tiêu biểu trước khung thống nhất năm 2023"
+        },
+        {
+          "label": "fig:unified_pipeline",
+          "file": "src/sections/03_basic_knowledge.tex",
+          "lines": "L24-L52",
+          "type": "inline_tikz",
+          "caption": "Hai giai đoạn của bài toán giải thích dựa trên khái niệm"
+        },
+        {
+          "label": "fig:insertion_example",
+          "file": "src/sections/04_concept_importance.tex",
+          "lines": "L208-L240",
+          "type": "inline_pgfplots",
+          "caption": "Đường cong chèn khái niệm của ví dụ số"
+        },
+        {
+          "label": "fig:proof_structure",
+          "file": "src/sections/04_concept_importance.tex",
+          "lines": "L294-L322",
+          "type": "inline_tikz",
+          "caption": "Cấu trúc chứng minh của định lý tối ưu"
+        },
+        {
+          "label": "fig:r2_stability_tradeoff",
+          "file": "src/sections/05_benchmark_solution.tex",
+          "lines": "L124-L161",
+          "type": "inline_pgfplots",
+          "caption": "Đánh đổi giữa chất lượng tái tạo và độ ổn định trên DINOv2"
+        },
+        {
+          "label": "fig:publication_trend",
+          "file": "src/sections/06_research_dev_and_challenges.tex",
+          "lines": "L16-L51",
+          "type": "inline_pgfplots",
+          "caption": "Số công trình công bố theo năm trên OpenAlex"
+        }
+      ],
+      "requested_new_figures_count": 12,
+      "requested_new_figures_ids": [
+        "C05 (1.2.1, 1.2.2, 1.2.3 — up to 3 subfigures/figures, priority 1.2.3)",
+        "C10 (2.1.1)",
+        "C13 (2.2.2 NMF)",
+        "C14 (2.4.2)",
+        "C16 (3.1 latent space)",
+        "C17 (3.2.2 PCA/K-Means/NMF)",
+        "C18 (3.4 Fel layer ablation)",
+        "C19 (5.3 Prevalence/Reliability)",
+        "C20 (5.4.1 UMAP strategy clustering)",
+        "C21 (6.1.2 CLIP-based)",
+        "C22 (6.1.4 real-world applications survey)",
+        "C26 (Appendix mindmap)"
+      ],
+      "optional_additional_figure": "C11 (2.1.1 TCAV computation flow — figure or expanded math flow)"
+    }
+  }
+}
