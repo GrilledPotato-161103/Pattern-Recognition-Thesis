@@ -51,8 +51,8 @@ Lựa chọn này quyết định khái niệm được định vị ở mức n
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.98\textwidth]{fel2023craft_latent_space.png}
-  \caption[Minh họa phân rã không gian tiềm ẩn thành ngân hàng khái niệm và ước lượng độ quan trọng]{Minh họa cơ chế tách không gian kích hoạt ẩn thành tổ hợp tuyến tính của ngân hàng khái niệm và ước lượng độ quan trọng trong CRAFT (Nguồn: \textcite{fel2023craft}; lưu ý hình gốc dùng ký hiệu $g$, $h$ và $\mat{W}$ lần lượt tương ứng với bộ trích xuất $h$, nhánh suy luận $g$ và từ điển $\mat{V}$ trong hệ ký hiệu của báo cáo).}
+  \includegraphics[width=0.98\textwidth]{fel2023craft_latent_space_vi.png}
+  \caption[Minh họa phân rã không gian tiềm ẩn thành ngân hàng khái niệm và ước lượng độ quan trọng]{Minh họa cơ chế tách không gian kích hoạt ẩn thành tổ hợp tuyến tính của ngân hàng khái niệm và ước lượng độ quan trọng trong CRAFT (Việt hóa từ \textcite{fel2023craft}; lưu ý hình gốc dùng ký hiệu $g$, $h$ và $\mat{W}$ lần lượt tương ứng với bộ trích xuất $h$, nhánh suy luận $g$ và từ điển $\mat{V}$ trong hệ ký hiệu của báo cáo).}
   \label{fig:latent_space_decomposition}
 \end{figure}
 
@@ -142,8 +142,8 @@ Với kích hoạt có dấu, Semi-NMF bỏ ràng buộc dấu trên $\mat{V}$, 
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.98\textwidth]{fel2023_fig2_methods_comparison.png}
-  \caption[So sánh trực quan khái niệm trích xuất bởi K-Means, PCA, NMF và SAE]{Ba khái niệm đứng đầu ($C_1, C_2, C_3$) do K-Means, PCA, NMF và SAE trích xuất từ kích hoạt ResNet-50 trên lớp \enquote{rabbit} của ImageNet, minh họa sự khác biệt giữa biểu diễn rời rạc, trộn lẫn trực giao và biểu diễn theo bộ phận (Nguồn: \textcite{fel2023holistic}).}
+  \includegraphics[width=0.98\textwidth]{fel2023_fig2_methods_comparison_vi.png}
+  \caption[So sánh trực quan khái niệm trích xuất bởi K-Means, PCA, NMF và SAE]{Ba khái niệm đứng đầu ($C_1, C_2, C_3$) do K-Means, PCA, NMF và SAE trích xuất từ kích hoạt ResNet-50 trên lớp \enquote{rabbit} của ImageNet, minh họa sự khác biệt giữa biểu diễn rời rạc, trộn lẫn trực giao và biểu diễn theo bộ phận (Việt hóa từ \textcite{fel2023holistic}).}
   \label{fig:pca_kmeans_nmf_comparison}
 \end{figure}
 
@@ -186,7 +186,7 @@ Hai tiêu chí đầu đo trực tiếp trên từng mẫu:
   \qquad
   \mathrm{Sparsity} = 1 - \frac{1}{nk} \sum_{i=1}^{n} \norm[0]{\vect{u}_i}.
 \end{equation}
-Sai số tái tạo tương đối (Relative $\ell_2$) cho biết lượng thông tin bị mất, càng thấp càng tốt.
+Sai số tái tạo tương đối ($\ell_2$ tương đối) cho biết lượng thông tin bị mất, càng thấp càng tốt.
 Độ thưa là tỷ lệ hệ số bằng không, càng cao thì mỗi mẫu càng được mô tả bằng ít khái niệm.
 
 Tiêu chí thứ ba, độ ổn định, kiểm tra xem từ điển có lặp lại được khi trích xuất trên các tập con dữ liệu khác nhau hay không.
@@ -283,7 +283,7 @@ Lý do thuyết phục hơn để chọn tầng kề cuối nằm ở giai đo�
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.98\textwidth]{fel2023_fig3_layer_ablation.png}
-  \caption[Biến thiên năm tiêu chí trích xuất khái niệm theo độ sâu tầng trên ResNet-50]{Ảnh hưởng của lựa chọn khối tầng (từ B2 đến B5 trên ResNet-50) tới năm tiêu chí trích xuất gồm độ thưa (Sparsity), sai số tái tạo (Relative $\ell_2$), OOD, FID và độ ổn định đối với PCA, NMF và K-Means (Nguồn: \textcite{fel2023holistic}).}
+  \includegraphics[width=0.98\textwidth]{fel2023_fig3_layer_ablation_vi.png}
+  \caption[Biến thiên năm tiêu chí trích xuất khái niệm theo độ sâu tầng trên ResNet-50]{Ảnh hưởng của lựa chọn khối tầng (từ B2 đến B5 trên ResNet-50) tới năm tiêu chí trích xuất gồm độ thưa, sai số tái tạo ($\ell_2$ tương đối), OOD, FID và độ ổn định đối với PCA, NMF và K-Means (Việt hóa từ \textcite{fel2023holistic}).}
   \label{fig:fel2023_layer_ablation}
 \end{figure}

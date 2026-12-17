@@ -64,7 +64,7 @@ Kết quả cho thấy mỗi họ ràng buộc trong \cref{eq:dict_learning} đ�
   \label{tab:extraction_benchmark}
   \begin{tabular}{@{}l l S[table-format=1.2] S[table-format=1.2] S[table-format=1.2] S[table-format=1.2] S[table-format=1.2]@{}}
     \toprule
-    \textbf{Mạng} & \textbf{Phương pháp} & {\textbf{Relative $\ell_2$ $\downarrow$}} & {\textbf{Độ thưa $\uparrow$}} & {\textbf{Ổn định $\downarrow$}} & {\textbf{FID $\downarrow$}} & {\textbf{OOD $\downarrow$}} \\
+    \textbf{Mạng} & \textbf{Phương pháp} & {\textbf{$\ell_2$ tương đối $\downarrow$}} & {\textbf{Độ thưa $\uparrow$}} & {\textbf{Ổn định $\downarrow$}} & {\textbf{FID $\downarrow$}} & {\textbf{OOD $\downarrow$}} \\
     \midrule
     EfficientNetV2 & PCA     & \bfseries 0.60 & 0.00 & 0.41 & 0.47 & 2.44 \\
                    & K-Means & 0.72 & \bfseries 0.95 & \bfseries 0.07 & 0.46 & \bfseries 1.76 \\
@@ -260,8 +260,8 @@ Tương tự, \cref{fig:prevalence_reliability_decomp} minh họa cách phân t�
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.60\textwidth]{fel2023_fig5_prevalence_reliability.png}
-  \caption[Phân tách độ quan trọng toàn cục thành độ tin cậy và độ phổ biến]{Phân rã độ quan trọng toàn cục (Global Importance) thành độ tin cậy (Reliability) và độ phổ biến (Prevalence) của các khái niệm trên lớp \enquote{espresso} với ResNet-50 (Nguồn: \textcite{fel2023holistic}).}
+  \includegraphics[width=0.60\textwidth]{fel2023_fig5_prevalence_reliability_vi.png}
+  \caption[Phân tách độ quan trọng toàn cục thành độ tin cậy và độ phổ biến]{Phân rã độ quan trọng toàn cục thành độ tin cậy và độ phổ biến của các khái niệm trên lớp \enquote{espresso} với ResNet-50 (Việt hóa từ \textcite{fel2023holistic}).}
   \label{fig:prevalence_reliability_decomp}
 \end{figure}
 
@@ -283,8 +283,8 @@ Cách biểu diễn này cũng hỗ trợ truy vết các dự đoán dương t�
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.96\textwidth]{fel2023_fig6_strategic_cluster.png}
-  \caption[Đồ thị phân cụm chiến lược UMAP trong không gian độ quan trọng khái niệm]{Phân cụm chiến lược bằng UMAP trên vector độ quan trọng khái niệm cho lớp \enquote{lemon} (ImageNet, ResNet-50), kèm biểu đồ độ tin cậy theo khái niệm chi phối và chẩn đoán các mẫu dương tính giả (Nguồn: \textcite{fel2023holistic}).}
+  \includegraphics[width=0.96\textwidth]{fel2023_fig6_strategic_cluster_vi.png}
+  \caption[Đồ thị phân cụm chiến lược UMAP trong không gian độ quan trọng khái niệm]{Phân cụm chiến lược bằng UMAP trên vector độ quan trọng khái niệm cho lớp \enquote{lemon} (chanh) của ImageNet với ResNet-50, kèm biểu đồ độ tin cậy theo khái niệm chi phối và chẩn đoán các mẫu dương tính giả (Việt hóa từ \textcite{fel2023holistic}).}
   \label{fig:strategy_umap_clustering}
 \end{figure}
 

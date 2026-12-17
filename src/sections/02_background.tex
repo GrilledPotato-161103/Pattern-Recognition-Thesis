@@ -59,18 +59,18 @@ Kết quả này chuyển đơn vị phân tích từ một nơ-ron sang một h
   \centering
   \begin{subfigure}[b]{0.96\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{bau2017_network_dissection.png}
+    \includegraphics[width=\textwidth]{bau2017_network_dissection_vi.png}
     \caption{Quy trình Network Dissection phóng đại bản đồ kích hoạt của từng kênh tích chập và đo mức trùng khớp $\mathrm{IoU}$ với phân vùng ngữ nghĩa trên bộ dữ liệu Broden~\cite{bau2017network}.}
     \label{fig:network_dissection}
   \end{subfigure}
   \par\medskip
   \begin{subfigure}[b]{0.78\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{fong2018_net2vec.png}
+    \includegraphics[width=\textwidth]{fong2018_net2vec_vi.png}
     \caption{So sánh hiệu năng phân vùng (Set IoU) và phân loại khái niệm của Net2Vec giữa tổ hợp tuyến tính nhiều bộ lọc (nhúng phân tán) và bộ lọc đơn lẻ tốt nhất qua các tầng \texttt{conv1}--\texttt{conv5}~\cite{fong2018net2vec}.}
     \label{fig:net2vec}
   \end{subfigure}
-  \caption[Chuyển dịch từ nơ-ron đơn lẻ sang hướng tuyến tính trong không gian kích hoạt]{Từ phân tích đơn vị nơ-ron đơn lẻ đến biểu diễn khái niệm phân tán theo hướng: (a) quy trình Network Dissection (Nguồn: \textcite{bau2017network}) và (b) ưu thế của tổ hợp nhiều bộ lọc trong Net2Vec (Nguồn: \textcite{fong2018net2vec}).}
+  \caption[Chuyển dịch từ nơ-ron đơn lẻ sang hướng tuyến tính trong không gian kích hoạt]{Từ phân tích đơn vị nơ-ron đơn lẻ đến biểu diễn khái niệm phân tán theo hướng: (a) quy trình Network Dissection (Việt hóa từ \textcite{bau2017network}) và (b) ưu thế của tổ hợp nhiều bộ lọc trong Net2Vec (Việt hóa từ \textcite{fong2018net2vec}).}
   \label{fig:neuron_to_direction}
 \end{figure}
 
@@ -90,8 +90,8 @@ TCAV biến ý tưởng biểu diễn khái niệm bằng hướng tuyến tính
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.98\textwidth]{kim2018_tcav_pipeline.png}
-  \caption[Quy trình xây dựng CAV và tính điểm TCAV]{Quy trình trích xuất vector kích hoạt khái niệm (CAV) bằng bộ phân lớp tuyến tính tại tầng $l$ và tính độ nhạy theo hướng $S_{C,k,l}$ trong TCAV (Nguồn: \textcite{kim2018interpretability}).}
+  \includegraphics[width=0.98\textwidth]{kim2018_tcav_pipeline_vi.png}
+  \caption[Quy trình xây dựng CAV và tính điểm TCAV]{Quy trình trích xuất vector kích hoạt khái niệm (CAV) bằng bộ phân lớp tuyến tính tại tầng $l$ và tính độ nhạy theo hướng $S_{C,k,l}$ trong TCAV (Việt hóa từ \textcite{kim2018interpretability}).}
   \label{fig:tcav_pipeline}
 \end{figure}
 
@@ -156,8 +156,8 @@ Sự đánh đổi giữa dễ hiểu và trung thực vì thế đã xuất hi�
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.96\textwidth]{zhang2021_ice_nmf.png}
-  \caption[Kiến trúc trích xuất khái niệm khả nghịch dựa trên NMF của ICE]{Kiến trúc ICE áp dụng bộ giảm chiều NMF ($R$) và bộ tái tạo nghịch đảo ($R'$) trên bản đồ đặc trưng trung gian $A$ trước tầng gộp toàn cục, cho phép vừa định vị khái niệm cục bộ vừa ước lượng độ nhạy dự đoán qua bộ phân lớp $C$ (Nguồn: \textcite{zhang2021invertible}).}
+  \includegraphics[width=0.96\textwidth]{zhang2021_ice_nmf_vi.png}
+  \caption[Kiến trúc trích xuất khái niệm khả nghịch dựa trên NMF của ICE]{Kiến trúc ICE áp dụng bộ giảm chiều NMF ($R$) và bộ tái tạo nghịch đảo ($R'$) trên bản đồ đặc trưng trung gian $A$ trước tầng gộp toàn cục, cho phép vừa định vị khái niệm cục bộ vừa ước lượng độ nhạy dự đoán qua bộ phân lớp $C$ (Việt hóa từ \textcite{zhang2021invertible}).}
   \label{fig:nmf_ice_pipeline}
 \end{figure}
 
@@ -241,18 +241,18 @@ Trong nghiên cứu HIVE, các tình nguyện viên đánh giá (con người) v
   \centering
   \begin{subfigure}[b]{0.56\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{concept_leakage_cbm.png}
-    \caption{Chiếu PCA trên dữ liệu MNIST và trên vector kích hoạt khái niệm mềm (\enquote{Is 5} so với \enquote{Is 4}) cho thấy nút thắt khái niệm liên tục vẫn mã hóa thông tin phân tách các chữ số ngoài định nghĩa khái niệm~\cite{mahinpei2021promises}.}
+    \includegraphics[width=\textwidth]{concept_leakage_cbm_vi.png}
+    \caption{Chiếu PCA trên dữ liệu MNIST và trên vector kích hoạt khái niệm mềm (\enquote{Là 5} so với \enquote{Là 4}) cho thấy nút thắt khái niệm liên tục vẫn mã hóa thông tin phân tách các chữ số ngoài định nghĩa khái niệm~\cite{mahinpei2021promises}.}
     \label{fig:cbm_leakage}
   \end{subfigure}
   \par\medskip
   \begin{subfigure}[b]{0.98\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{hoffmann2021_protopnet_gap.png}
+    \includegraphics[width=\textwidth]{hoffmann2021_protopnet_gap_vi.png}
     \caption{Nhiễu đối kháng khó nhận thấy bằng mắt làm dịch chuyển vùng kích hoạt nguyên mẫu của ProtoPNet trên (a) ResNet-18, (b) ResNet-34 và (c) VGG-19 trong khi điểm tương đồng nguyên mẫu vẫn tăng~\cite{hoffmann2021this}.}
     \label{fig:protopnet_gap}
   \end{subfigure}
-  \caption[Minh họa hiện tượng concept leakage trên CBM và khoảng cách nhận thức trên ProtoPNet]{Hai hạn chế thực nghiệm của nhánh mô hình ante-hoc: (a) concept leakage trong kích hoạt khái niệm liên tục của CBM (Nguồn: \textcite{mahinpei2021promises}) và (b) khoảng cách nhận thức giữa độ tương đồng nguyên mẫu và thị giác con người trong ProtoPNet (Nguồn: \textcite{hoffmann2021this}).}
+  \caption[Minh họa hiện tượng concept leakage trên CBM và khoảng cách nhận thức trên ProtoPNet]{Hai hạn chế thực nghiệm của nhánh mô hình ante-hoc: (a) concept leakage trong kích hoạt khái niệm liên tục của CBM (Việt hóa từ \textcite{mahinpei2021promises}) và (b) khoảng cách nhận thức giữa độ tương đồng nguyên mẫu và thị giác con người trong ProtoPNet (Việt hóa từ \textcite{hoffmann2021this}).}
   \label{fig:concept_leakage_perception}
 \end{figure}
 

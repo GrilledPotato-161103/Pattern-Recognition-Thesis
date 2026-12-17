@@ -132,18 +132,18 @@ SpLiCE bỏ qua bước học từ điển: mỗi vector nhúng CLIP được ph
   \centering
   \begin{subfigure}[b]{0.86\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{oikarinen2023_clip_dissect.png}
+    \includegraphics[width=\textwidth]{oikarinen2023_clip_dissect_vi.png}
     \caption{Quy trình ba bước của CLIP-Dissect đối chiếu ma trận kích hoạt nơ-ron với ma trận tương đồng ảnh--văn bản từ CLIP để gán nhãn khái niệm tự động~\cite{oikarinen2023clipdissect}.}
     \label{fig:clip_dissect_pipeline}
   \end{subfigure}
   \par\medskip
   \begin{subfigure}[b]{0.95\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{bhalla2024_splice.png}
+    \includegraphics[width=\textwidth]{bhalla2024_splice_vi.png}
     \caption{SpLiCE phân rã tuyến tính thưa và không âm vector nhúng CLIP dày đặc trên một tập khái niệm văn bản quá hoàn chỉnh đã biết tên~\cite{bhalla2024interpreting}.}
     \label{fig:splice_pipeline}
   \end{subfigure}
-  \caption[Các phương pháp gắn nhãn và phân rã khái niệm dựa trên không gian CLIP]{Hai cách tiếp cận tiêu biểu khai thác mô hình đa phương thức CLIP\@: (a) gán nhãn nơ-ron không cần dữ liệu khái niệm có nhãn trong CLIP-Dissect (Nguồn: \textcite{oikarinen2023clipdissect}) và (b) phân rã thưa trực tiếp trên từ điển văn bản trong SpLiCE (Nguồn: \textcite{bhalla2024interpreting}).}
+  \caption[Các phương pháp gắn nhãn và phân rã khái niệm dựa trên không gian CLIP]{Hai cách tiếp cận tiêu biểu khai thác mô hình đa phương thức CLIP\@: (a) gán nhãn nơ-ron không cần dữ liệu khái niệm có nhãn trong CLIP-Dissect (Việt hóa từ \textcite{oikarinen2023clipdissect}) và (b) phân rã thưa trực tiếp trên từ điển văn bản trong SpLiCE (Việt hóa từ \textcite{bhalla2024interpreting}).}
   \label{fig:clip_based_methods}
 \end{figure}
 
@@ -188,7 +188,7 @@ SAE-A là SAE có chọn đặc trưng theo nhãn, và chữ đậm biểu thị
     \toprule
     \textbf{Phương pháp} & \textbf{Giám sát} & {\textbf{Phát hiện (AUC) $\uparrow$}} & {\textbf{Điều hướng $\uparrow$}} \\
     \midrule
-    Prompting     & Mô tả khái niệm & 0.929 & \bfseries 0.894 \\
+    Câu lệnh (\emph{prompting}) & Mô tả khái niệm & 0.929 & \bfseries 0.894 \\
     Hiệu trung bình (DiffMean)      & Có nhãn         & \bfseries 0.942 & 0.239 \\
     SAE-A                           & Có nhãn         & 0.917 & 0.157 \\
     SAE                             & Không           & 0.695 & 0.165 \\
@@ -223,32 +223,32 @@ Với xe tự hành, CW-Net gắn quyết định của mô-đun lập kế ho�
   \centering
   \begin{subfigure}[b]{0.78\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{app_cytosae.png}
+    \includegraphics[width=\textwidth]{app_cytosae_vi.png}
     \caption{CytoSAE trích xuất khái niệm hình thái tế bào máu và tổng hợp mã vạch khái niệm cấp bệnh nhân trên ảnh huyết học~\cite{dasdelen2025cytosae}.}
     \label{fig:app_cytosae}
   \end{subfigure}
   \par\smallskip
   \begin{subfigure}[b]{0.68\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{app_mammosae.png}
+    \includegraphics[width=\textwidth]{app_mammosae_vi.png}
     \caption{Mammo-SAE định vị các đặc trưng thưa trên khối u nhũ ảnh nhằm kiểm định yếu tố quyết định và phát hiện nhiễu loạn~\cite{nakka2025mammosae}.}
     \label{fig:app_mammosae}
   \end{subfigure}
   \par\smallskip
   \begin{subfigure}[b]{0.74\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{app_obadic_remotesensing.png}
+    \includegraphics[width=\textwidth]{app_obadic_remotesensing_vi.png}
     \caption{Kiểm định khái niệm trên ảnh vệ tinh và ảnh chụp từ trên cao cho bài toán dự đoán thu nhập và chất lượng sống~\cite{obadic2024contrastive}.}
     \label{fig:app_remotesensing}
   \end{subfigure}
   \par\smallskip
   \begin{subfigure}[b]{0.40\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{app_kenny_cwnet.png}
+    \includegraphics[width=\textwidth]{app_kenny_cwnet_vi.png}
     \caption{CW-Net gắn quyết định lập kế hoạch quỹ đạo xe tự hành với các khái niệm giao thông diễn giải được~\cite{kenny2026explainable}.}
     \label{fig:app_cwnet}
   \end{subfigure}
-  \caption[Tổng hợp các ứng dụng thực tiễn của giải thích dựa trên khái niệm]{Các ứng dụng thực tiễn tiêu biểu của giải thích dựa trên khái niệm từ năm 2024 đến năm 2026: (a) huyết học với CytoSAE (Nguồn: \textcite{dasdelen2025cytosae}), (b) nhũ ảnh với Mammo-SAE (Nguồn: \textcite{nakka2025mammosae}), (c) ảnh viễn thám (Nguồn: \textcite{obadic2024contrastive}) và (d) lập kế hoạch quỹ đạo xe tự hành với CW-Net (Nguồn: \textcite{kenny2026explainable}).}
+  \caption[Tổng hợp các ứng dụng thực tiễn của giải thích dựa trên khái niệm]{Các ứng dụng thực tiễn tiêu biểu của giải thích dựa trên khái niệm từ năm 2024 đến năm 2026: (a) huyết học với CytoSAE (Việt hóa từ \textcite{dasdelen2025cytosae}), (b) nhũ ảnh với Mammo-SAE (Việt hóa từ \textcite{nakka2025mammosae}), (c) ảnh viễn thám (Việt hóa từ \textcite{obadic2024contrastive}) và (d) lập kế hoạch quỹ đạo xe tự hành với CW-Net (Việt hóa từ \textcite{kenny2026explainable}).}
   \label{fig:real_world_applications_survey}
 \end{figure}
 
