@@ -1,0 +1,113 @@
+% ==============================================================================
+% Phần 2: Kiến thức nền tảng (~4.0 phút | 3 slides)
+% ==============================================================================
+
+\section{Kiến thức nền tảng}
+
+\begin{frame}{Phân rã mạng nơ-ron $f = g \circ h$ và không gian kích hoạt ẩn\timebadge{1.3 phút}}
+  \vspace{-0.2em}
+  \begin{center}
+    \begin{tikzpicture}[
+      node distance=6.5mm,
+      blk/.style={
+        rectangle, rounded corners=3pt, draw=PrimaryNavy, fill=LightSurface,
+        thick, minimum width=2.85cm, minimum height=0.98cm, align=center, font=\scriptsize
+      },
+      arr/.style={-{Latex[length=2.2mm]}, thick, draw=AccentSlate}
+    ]
+      \node[blk] (x) {\textbf{Đầu vào}\\$\mat{X} \in \R^{n \times d}$};
+      \node[blk, right=of x] (a) {\textbf{Kích hoạt ẩn}\\$\mat{A} = h(\mat{X}) \in \R^{n \times p}$};
+      \node[blk, right=of a, draw=NoteBlue, fill=NoteBlueBg!40] (d) {\textbf{GĐ 1: Học từ điển}\\$\mat{A} \approx \mat{U}\mat{V}\T$};
+      \node[blk, right=of d, draw=DraftAmber, fill=DraftAmberBg!45] (g) {\textbf{GĐ 2: Gán đóng góp}\\$\vect{\varphi}(\vect{u})$ qua $g$};
+      \draw[arr] (x) -- node[above,font=\tiny\color{MutedGray}]{$h$} (a);
+      \draw[arr] (a) -- (d);
+      \draw[arr] (d) -- node[above,font=\tiny\color{MutedGray}]{$\mat{U},\mat{V}$} (g);
+    \end{tikzpicture}
+  \end{center}
+  \vspace{-0.3em}
+  \figcardh[2.75cm]{fel2023craft_latent_space_vi.png}{Hiện thực hóa phân rã không gian tiềm ẩn trong CRAFT\@: kích hoạt mảnh ảnh $\to$ ngân hàng khái niệm $\to$ chỉ số Sobol~\cite{fel2023craft}.}
+  \vspace{-0.15em}
+  \begin{block}{Quy ước hình thức và đơn vị phân tích}
+    \scriptsize
+    Phân rã $f(\vect{x}) = (g \circ h)(\vect{x})$ với $\vect{a}_i \in \R^p$ (hàng $\mat{A}$), hệ số $\vect{u}_i \in \R^k$ (hàng $\mat{U}$), nguyên tử $\vect{v}_j \in \R^p$ (cột $\mat{V}$).
+    Mỗi hàng $\mat{A}$ có thể là vị trí không gian (ICE), mảnh cắt ảnh (CRAFT) hoặc token mảnh ảnh (ViT) --- quyết định mức định vị khái niệm.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Hình học tầng ẩn, \emph{Neural Collapse} và lựa chọn tầng phân rã\timebadge{1.4 phút}}
+  \vspace{-0.2em}
+  \figcardh[2.65cm]{fel2023_fig3_layer_ablation_vi.png}{Biến thiên 5 tiêu chí trích xuất theo độ sâu (khối B2--B5 trên ResNet-50) của PCA, NMF và K-Means~\cite{fel2023holistic}.}
+  \vspace{-0.1em}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      \begin{alertblock}{Nghịch lý \emph{Neural Collapse}~\cite{papyan2020prevalence,hui2022limitations}}
+        \scriptsize
+        -- Càng sâu, kích hoạt cùng lớp càng co về trung bình $\vect{\mu}_c$ (trên tập huấn luyện).\\
+        -- Cực hạn: $\operatorname{rank}(\mat{A}_c) \to 1 \Rightarrow$ tái tạo dễ nhưng \textbf{nghèo nội dung} khái niệm.\\
+        -- \emph{Khắc phục:} trích xuất trên dữ liệu kiểm định (không huấn luyện).
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{exampleblock}{Nhận xét từ khảo sát theo tầng}
+        \scriptsize
+        -- Chỉ độ thưa NMF tăng đều theo độ sâu; sai số $\ell_2$ và độ lệch từ điển ở B5 cao hơn B2.\\
+        -- Tầng cuối dễ nén thông tin ngoài phân phối~\cite{masarczyk2023tunnel}.\\
+        -- \textbf{Lý do chọn tầng kề cuối:} nhánh suy luận $g$ là \textbf{tuyến tính}, cho phép chứng minh tối ưu GĐ 2.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \takeaway{Lựa chọn tầng là sự đánh đổi giữa độ tách tuyến tính, độ phong phú khái niệm và khả năng chứng minh lý thuyết.}
+\end{frame}
+
+\begin{frame}{Cơ sở toán học: \emph{Superposition} và hai trụ cột phân tích độ nhạy\timebadge{1.3 phút}}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Mệnh đề 1 (Số hướng gần trực giao)}
+        \scriptsize
+        Với mọi $0 < \varepsilon < 1$ và $N \le \exp(\varepsilon^2 p / 4)$, tồn tại $N$ vector đơn vị trong $\R^p$ sao cho $\abs{\inner{\vect{v}_i}{\vect{v}_j}} \le \varepsilon$ ($\forall i \ne j$).
+      \end{block}
+      \vspace{0.15em}
+      \begin{center}
+        \begin{tikzpicture}[scale=0.82]
+          % Mini visual of superposition geometry
+          \draw[BorderGray, fill=LightSurface, rounded corners=3pt] (-2.9,-1.05) rectangle (2.9,1.15);
+          \draw[->, PrimaryNavy, thick] (-2.2,0) -- (-1.1,0) node[right,font=\tiny]{$p$ chiều};
+          \draw[->, PrimaryNavy, thick] (-2.2,0) -- (-2.2,0.9);
+          \foreach \ang in {10,38,68,105,142,175,215,255,300,335} {
+            \draw[-{Latex[length=1.4mm]}, AccentSlate!85, thin] (0.55,0.05) -- ++(\ang:0.88);
+          }
+          \node[font=\tiny\bfseries, color=PrimaryNavy, align=left] at (1.95,0.42) {$p=1024$\\$\varepsilon=0{,}2$};
+          \node[font=\scriptsize\bfseries, color=DraftAmber, align=left] at (1.95,-0.32) {$\Rightarrow \approx 28{.}000$\\hướng!};
+          \node[font=\tiny\color{MutedGray}] at (-1.55,-0.75) {Cơ sở trực giao ($k \le p$)};
+          \node[font=\tiny\color{AccentSlate}] at (0.65,-0.92) {Quá hoàn chỉnh ($k \gg p$)};
+        \end{tikzpicture}
+      \end{center}
+      \vspace{-0.3em}
+      {\scriptsize\color{MutedGray}\textbf{Hệ quả:} Giả thuyết \emph{superposition}~\cite{elhage2022toy} lý giải tính đa nghĩa (\emph{polysemanticity}) và động lực cho SAE ($k > p$).}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \begin{exampleblock}{Trụ cột 1 --- Tích phân đường dẫn (Phân bổ giá trị)}
+        \scriptsize
+        Với $G:\R^k\to\R$ khả vi liên tục, nối $\vect{u}'$ đến $\vect{u}$:
+        \vspace{-0.45em}
+        \[
+          G(\vect{u}) - G(\vect{u}') = \sum_{i=1}^{k} (u_i - u'_i)\int_{0}^{1} \frac{\partial G}{\partial u_i}\bigl(\vect{u}' + \alpha(\vect{u}-\vect{u}')\bigr)\,\mathrm{d}\alpha.
+        \]
+        \vspace{-0.55em}
+        Phân bổ \textbf{chính xác} toàn bộ chênh lệch dự đoán cho từng khái niệm.
+      \end{exampleblock}
+      \vspace{0.15em}
+      \begin{alertblock}{Trụ cột 2 --- Phân rã Sobol--Hoeffding (Phân bổ phương sai)}
+        \scriptsize
+        Với mặt nạ độc lập $m_1,\dots,m_k$ và $Y = G(\vect{m})$~\cite{sobol2001global}:
+        \vspace{-0.45em}
+        \[
+          \Var(Y) = \sum_{S \ne \emptyset}\Var(G_S), \qquad \mathrm{S}^{\mathrm{tot}}_i = \frac{\E[\Var(Y \mid \vect{m}_{\sim i})]}{\Var(Y)}.
+        \]
+        \vspace{-0.55em}
+        Gộp cả tương tác mọi bậc nhưng \textbf{không âm} (mất dấu ảnh hưởng).
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+  \takeaway{Hai trụ cột độ nhạy tương ứng hai cách hiểu \enquote{quan trọng}: phân bổ giá trị cục bộ vs.\ phân bổ phương sai nhiễu động.}
+\end{frame}

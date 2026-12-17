@@ -1,0 +1,321 @@
+% ==============================================================================
+% Phụ lục: Bảng kết quả thực nghiệm, Ví dụ từ FEL & bài báo nền tảng, Bản đồ khảo sát
+% ==============================================================================
+
+\section*{Phụ lục: Bảng biểu thực nghiệm \& Ví dụ minh họa}
+
+\begin{frame}{Phụ lục A1: Kết quả trích xuất khái niệm trên 3 mạng CNN~\cite{fel2023holistic}}
+  \vspace{-0.2em}
+  \begin{center}
+    \scriptsize
+    \begin{tabular}{@{}l l S[table-format=1.2] S[table-format=1.2] S[table-format=1.2] S[table-format=1.2] S[table-format=1.2]@{}}
+      \toprule
+      \textbf{Mạng (tầng kề cuối)} & \textbf{Phương pháp} & {\textbf{$\ell_2$ tương đối $\downarrow$}} & {\textbf{Độ thưa $\uparrow$}} & {\textbf{Độ lệch ổn định $\downarrow$}} & {\textbf{FID ($\set{W}_1$) $\downarrow$}} & {\textbf{OOD $\downarrow$}} \\
+      \midrule
+      EfficientNetV2 & PCA     & \bfseries 0.60 & 0.00 & 0.41 & 0.47 & 2.44 \\
+                     & K-Means & 0.72 & \bfseries 0.95 & \bfseries 0.07 & 0.46 & \bfseries 1.76 \\
+                     & NMF     & 0.63 & 0.68 & 0.17 & \bfseries 0.38 & 1.98 \\
+      \midrule
+      ResNet-50      & PCA     & \bfseries 0.54 & 0.00 & 0.38 & \bfseries 0.17 & 0.36 \\
+                     & K-Means & 0.66 & \bfseries 0.95 & \bfseries 0.08 & 0.21 & \bfseries 0.29 \\
+                     & NMF     & 0.57 & 0.44 & 0.14 & 0.21 & \bfseries 0.29 \\
+      \midrule
+      MobileNetV2    & PCA     & \bfseries 0.73 & 0.00 & 0.43 & \bfseries 0.24 & 0.16 \\
+                     & K-Means & 0.84 & \bfseries 0.95 & \bfseries 0.04 & 0.33 & \bfseries 0.15 \\
+                     & NMF     & 0.75 & 0.64 & 0.16 & \bfseries 0.24 & \bfseries 0.15 \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \vspace{0.15em}
+  \begin{block}{Ghi chú thiết lập và nhận xét}
+    \scriptsize
+    Trung bình trên \num{10} lớp ImageNet ($\approx \num{16000}$ ảnh/lớp); chữ đậm là giá trị tốt nhất trong từng mạng.
+    \textbf{PCA} luôn tối ưu sai số tái tạo (theo Định lý Eckart--Young--Mirsky) nhưng không thưa và kém ổn định nhất; \textbf{K-Means} đạt độ thưa và ổn định tốt nhất nhưng tái tạo kém nhất; \textbf{NMF} dung hòa hai cực (sai số chỉ hơn PCA \num{0.02}--\num{0.03}), là cơ sở lựa chọn của ICE, CRAFT và Fel et al.\ (2023).
+  \end{block}
+\end{frame}
+
+\begin{frame}{Phụ lục A2: Học từ điển trên ViT (DINOv2 \& DINOv3 $\to$ ADE20K)}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{DINOv2 ($k=2000$, độ thưa \qty{90}{\percent})~\cite{fel2025archetypal}}
+        \centering\scriptsize
+        \begin{tabular}{@{}l S[table-format=2.2] S[table-format=1.3] S[table-format=1.3]@{}}
+          \toprule
+          \textbf{Phương pháp} & {\textbf{$R^2$ (\%) $\uparrow$}} & {\textbf{Ổn định $\uparrow$}} & {\textbf{OOD $\downarrow$}} \\
+          \midrule
+          SAE cơ bản       & 83.94 & 0.710 & 0.451 \\
+          TopK SAE         & 89.52 & 0.542 & 0.551 \\
+          JumpReLU SAE     & \bfseries 89.92 & 0.539 & 0.551 \\
+          Semi-NMF         & 67.43 & 0.925 & 0.430 \\
+          Convex-NMF       & 55.48 & \bfseries 0.933 & 0.087 \\
+          RA-SAE           & 89.34 & 0.927 & \bfseries 0.060 \\
+          \bottomrule
+        \end{tabular}
+      \end{block}
+      \vspace{0.15em}
+      {\tiny\color{MutedGray}\textbf{Lưu ý:} Độ ổn định đo bằng cosine sau ghép Hungary ($\uparrow$); \textcite{brzozowski2026ablating} cảnh báo lợi thế ổn định của RA-SAE giảm khi không dùng chung khởi tạo K-Means tất định.\par}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \begin{block}{Tìm lại lớp ngữ nghĩa ADE20K (DINOv3 ViT-L/16)~\cite{beattie2025openended}}
+        \centering\scriptsize
+        \begin{tabular}{@{}l S[table-format=1.3] S[table-format=3.1] S[table-format=1.3] S[table-format=1.3] S[table-format=1.3]@{}}
+          \toprule
+          \textbf{PP} & {\textbf{NMSE $\downarrow$}} & {\textbf{$\ell_0$}} & {\textbf{mAP $\uparrow$}} & {\textbf{Thuần $\uparrow$}} & {\textbf{Phủ $\uparrow$}} \\
+          \midrule
+          K-Means  & 0.508 & 1     & 0.031 & \bfseries 0.795 & 0.026 \\
+          PCA      & 0.288 & 256   & 0.093 & 0.612 & 0.079 \\
+          Semi-NMF & 0.298 & 256   & 0.088 & 0.696 & 0.079 \\
+          SAE ReLU & \bfseries 0.166 & 379.2 & \bfseries 0.224 & 0.748 & \bfseries 0.264 \\
+          \bottomrule
+        \end{tabular}
+      \end{block}
+      \vspace{0.15em}
+      \begin{exampleblock}{Mở rộng Matryoshka + TopK \& Phản chứng}
+        \scriptsize
+        -- Trên DINOv3: Matryoshka+TopK nâng mAP lên \num{0.389}, độ phủ \num{0.576}~\cite{beattie2025openended}.\\
+        -- Trên Perception Encoder: NMSE tốt hơn (\num{0.120} so với \num{0.207}) nhưng mAP chỉ \num{0.110} $\Rightarrow$ tái tạo tốt $\neq$ tìm đúng khái niệm!
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Phụ lục A3: Độ trung thực SURF (Caltech-101) \& Không gian chiến lược (ImageNet)}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.51\textwidth}
+      \begin{block}{Thước đo SURF (ResNet-50 / Caltech-101)~\cite{kumar2026measuring}}
+        \centering\scriptsize
+        \begin{tabular}{@{}l S[table-format=1.2] S[table-format=1.3] S[table-format=2.1] S[table-format=1.3]@{}}
+          \toprule
+          \textbf{Phương pháp} & {\textbf{MAE $\downarrow$}} & {\textbf{EMD $\downarrow$}} & {\textbf{Top-1 $\uparrow$}} & {\textbf{Hạng $\uparrow$}} \\
+          \midrule
+          CDISCO      & 3.40 & 0.932 & 0.2  & 0.002 \\
+          ICE         & 3.33 & 0.628 & 98.9 & 0.093 \\
+          CRAFT       & 3.19 & 0.878 & 90.6 & 0.068 \\
+          ConceptSHAP & 3.28 & 0.882 & 6.3  & 0.005 \\
+          MCD         & 2.60 & 0.426 & 99.4 & 0.145 \\
+          HU-MCD      & 1.97 & 0.384 & \bfseries 99.7 & 0.149 \\
+          TopK SAE    & \bfseries 1.04 & \bfseries 0.195 & 99.2 & \bfseries 0.366 \\
+          \bottomrule
+        \end{tabular}
+      \end{block}
+      {\tiny\color{MutedGray}Chú ý: Top-1 đạt \qty{97.5}{\percent} ngay cả với điểm ngẫu nhiên; chỉ tương quan hạng phản ánh đúng độ trung thực trên toàn bộ các lớp.}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{block}{Không gian chiến lược (20 lớp ImageNet)~\cite{dreyer2024understanding}}
+        \centering\scriptsize
+        \begin{tabular}{@{}l l S[table-format=2.1] S[table-format=2.1] S[table-format=2.1]@{}}
+          \toprule
+          \textbf{Mạng} & \textbf{Không gian} & {\textbf{Phủ $\uparrow$}} & {\textbf{OOD $\uparrow$}} & {\textbf{Ổn $\uparrow$}} \\
+          \midrule
+          VGG-16   & Liên quan & \bfseries 56.4 & \bfseries 70.9 & 91.7 \\
+                   & Kích hoạt & 24.8 & 55.8 & \bfseries 98.7 \\
+          \midrule
+          ResNet18 & Liên quan & \bfseries 66.5 & \bfseries 78.8 & 90.6 \\
+                   & Kích hoạt & 41.6 & 60.8 & \bfseries 98.8 \\
+          \midrule
+          EffNetB0 & Liên quan & \bfseries 71.3 & \bfseries 82.8 & \bfseries 96.1 \\
+                   & Kích hoạt & 36.1 & 60.2 & 92.8 \\
+          \bottomrule
+        \end{tabular}
+      \end{block}
+      {\tiny\color{MutedGray}Không gian độ liên quan (LRP-$\varepsilon$) vượt trội về độ phủ chiến lược (+\num{24.9} đến +\num{35.2} điểm \%) và AUC phát hiện mẫu ngoại lai.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Phụ lục A4: Dạng đóng toán tử, AxBench \& 5 yêu cầu quy trình chuẩn}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.57\textwidth}
+      \begin{block}{Dạng đóng \& ví dụ số tại tầng kề cuối ($\vect{w}=(0{,}3;\,2;\,1{,}5;\,-1{,}8)$)}
+        \centering\tiny
+        \setlength{\tabcolsep}{2.6pt}
+        \begin{tabular}{@{}l l c S[table-format=1.2] S[table-format=-1.2] S[table-format=-1.2]@{}}
+          \toprule
+          \textbf{Toán tử} & \textbf{Dạng đóng $\varphi_i$} & \textbf{Thứ tự} & {\textbf{CIns$\uparrow$}} & {\textbf{CDel$\downarrow$}} & {\textbf{$\mu\mathrm{F}_m\uparrow$}} \\
+          \midrule
+          Grad$\times$I/IG/Occ/Shap & $w_i$ & 2,3,1,4 & \bfseries 2.26 & \bfseries -0.26 & \bfseries 1.00 \\
+          RISE ($q{=}0{,}5$) & $b{+}q\sum w_j{+}(1{-}q)w_i$ & 2,3,1,4 & \bfseries 2.26 & \bfseries -0.26 & \bfseries 1.00 \\
+          Grad / SmoothGrad & $\vect{v}_i\T\mat{W}$ & 3,2,1,4 & 2.16 & -0.16 & 0.96 \\
+          Sobol toàn phần & $w_i^2 / \sum w_j^2$ & 2,4,3,1 & 1.18 & 0.82 & 0.09 \\
+          Hệ số $u_i$ (đối chứng) & $u_i$ & 1,2,4,3 & 1.02 & 0.98 & -0.01 \\
+          \bottomrule
+        \end{tabular}
+      \end{block}
+      \vspace{0.1em}
+      \begin{exampleblock}{5 yêu cầu tối thiểu của quy trình đánh giá chuẩn}
+        \tiny
+        (1) \textbf{Đa tiêu chí} (tái tạo, thưa, ổn định, phân phối, trung thực); (2) \textbf{Mốc so sánh ngẫu nhiên}; (3) \textbf{Đa hạt giống \& đa khởi tạo} ($\text{TB} \pm \text{SD}$); (4) \textbf{Đa tầng \& đa kiến trúc} (CNN + ViT); (5) \textbf{Đồng nhất ngân sách} $(k, \ell_0)$.
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.41\textwidth}
+      \begin{block}{AxBench trên Gemma-2~\cite{wu2025axbench}}
+        \centering\scriptsize
+        \begin{tabular}{@{}l c S[table-format=1.3] S[table-format=1.3]@{}}
+          \toprule
+          \textbf{PP} & \textbf{Nhãn} & {\textbf{AUC $\uparrow$}} & {\textbf{Steer $\uparrow$}} \\
+          \midrule
+          Prompting & Mô tả & 0.929 & \bfseries 0.894 \\
+          DiffMean  & Có    & \bfseries 0.942 & 0.239 \\
+          SAE-A     & Có    & 0.917 & 0.157 \\
+          SAE       & Không & 0.695 & 0.165 \\
+          PCA       & Không & 0.652 & 0.105 \\
+          \bottomrule
+        \end{tabular}
+      \end{block}
+      \vspace{0.15em}
+      \begin{alertblock}{Kết quả kiểm định lỗi thực tiễn}
+        \tiny
+        -- \textbf{ExMap}~\cite{chakraborty2024exmap}: Waterbirds \qty{91.7}{\percent}$\to$\qty{92.5}{\percent}; CelebA \qty{83.3}{\percent}$\to$\qty{84.4}{\percent}.\\
+        -- \textbf{Domino}~\cite{eyuboglu2022domino}: chỉ tìm đúng \qty{36}{\percent} trong \num{1235} kịch bản lỗi.\\
+        -- \textbf{SpRAy}~\cite{delzer2026reproducibility}: nhóm thiểu số 10 mẫu trên CelebA Smiling chỉ đạt \qty{20.0}{\percent}.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Phụ lục A5: Ví dụ bài gốc Fel et al.\ (2023) --- So sánh phương pháp \& Tầng phân rã}
+  \vspace{-0.15em}
+  \figcardh[2.25cm]{fel2023_fig2_methods_comparison_vi.png}{Hình 2 (Fel et al., 2023): 3 khái niệm hàng đầu của K-Means, PCA, NMF và SAE trên lớp \enquote{rabbit} (ResNet-50)~\cite{fel2023holistic}.}
+  \figcardh[2.25cm]{fel2023_fig3_layer_ablation_vi.png}{Hình 3 (Fel et al., 2023): Biến thiên 5 tiêu chí chất lượng từ khối B2 đến B5 của ResNet-50~\cite{fel2023holistic}.}
+  \begin{block}{Diễn giải trực quan từ hai hình minh họa}
+    \scriptsize
+    K-Means gom từng mẫu rời rạc; PCA trộn các hướng đối lập (tái tạo giá trị âm sau ReLU); NMF tách sạch bộ phận (tai thỏ, mắt, lông); SAE tạo nguyên tử thưa nhưng dễ phân mảnh nếu không kiểm soát hạt giống.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Phụ lục A6: Ví dụ bài gốc Fel et al.\ (2023) --- Chiến lược cục bộ--toàn cục \& Lỗi}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.40\textwidth}
+      \figcardh[4.15cm]{fel2023_fig5_prevalence_reliability_vi.png}{Hình 5 (Fel et al., 2023): Phân rã điểm quan trọng toàn cục thành độ tin cậy và độ phổ biến trên lớp \enquote{espresso}~\cite{fel2023holistic}.}
+    \end{column}
+    \begin{column}{0.58\textwidth}
+      \figcardh[3.45cm]{fel2023_fig6_strategic_cluster_vi.png}{Hình 6 (Fel et al., 2023): Phân cụm chiến lược UMAP trên không gian $\vect{\varphi}(\vect{u})$ của lớp \enquote{lemon} kèm truy vết dương tính giả~\cite{fel2023holistic}.}
+      \vspace{0.05em}
+      \begin{block}{Phân tích tình huống lớp \enquote{lemon} (ImageNet / ResNet-50)}
+        \scriptsize
+        -- \textbf{Kết cấu vỏ chanh:} chi phối \qty{90}{\percent} số mẫu (phổ biến cao, tin cậy cao).\\
+        -- \textbf{Đống vật thể tròn màu vàng:} độ tin cậy chỉ \qty{40}{\percent} (ưu tiên kiểm định).\\
+        -- \textbf{Dương tính giả:} quả cam bị nhầm do chung kết cấu vỏ; mái nhà thờ bị nhầm do hình dạng tương tự múi chanh.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Phụ lục A7: Ví dụ từ bài báo nền tảng --- Net2Vec \& Phân loại tiền 2023}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.43\textwidth}
+      \figcardh[4.15cm]{fong2018_net2vec_vi.png}{\textbf{Net2Vec}~\cite{fong2018net2vec}: tổ hợp tuyến tính nhiều bộ lọc vượt xa bộ lọc đơn lẻ về Set IoU qua các tầng \texttt{conv1}--\texttt{conv5}.}
+      \vspace{-0.4em}
+      {\scriptsize\color{PrimaryNavy}Bằng chứng thực nghiệm quyết định cho việc chuyển đơn vị khái niệm từ \emph{1 nơ-ron} sang \emph{1 hướng} trong $\R^p$.}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+      \begin{block}{Phân loại tổng hợp các phương pháp post-hoc tiền 2023}
+        \centering\tiny
+        \setlength{\tabcolsep}{2.8pt}
+        \begin{tabularx}{\linewidth}{@{}p{1.45cm}p{1.35cm}p{1.55cm}>{\raggedright\arraybackslash}X@{}}
+          \toprule
+          \textbf{PP} & \textbf{Biểu diễn} & \textbf{Độ quan trọng} & \textbf{Hạn chế chính} \\
+          \midrule
+          NetDissect & Trục nơ-ron & Không có & Bó trong bộ nhãn Broden \\
+          Net2Vec & Tổ hợp lọc & Không có & Chỉ quan hệ tuyến tính \\
+          TCAV & Pháp tuyến & Tỷ lệ $\nabla > 0$ & Cần tập ảnh, nhạy nhiễu \\
+          CAR & Vùng hạt nhân & Tỷ lệ thuộc vùng & Không đo ảnh hưởng đầu ra \\
+          \midrule
+          ACE & Tâm K-Means & TCAV & Thiên lệch phân đoạn/nền xám \\
+          ConceptSHAP & Hướng tối ưu & Shapley đầy đủ & Cần thêm mạng phụ \\
+          ICE & NMF & TB đạo hàm & Xấp xỉ bậc nhất \\
+          CRAFT & NMF đệ quy & Sobol toàn phần & Không duy nhất, mất dấu \\
+          CDISCO & Vector SVD & Grad $\times$ Act & Không đảm bảo dễ hiểu \\
+          MCD & Không gian con & Cộng tính trọng số & Khó trình bày cho người dùng \\
+          \bottomrule
+        \end{tabularx}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Phụ lục A8: Bản đồ tư duy hệ thống hóa 5 trụ cột khảo sát}
+  \vspace{-0.2em}
+  {\centering
+    \resizebox{!}{6.65cm}{%
+      \begin{tikzpicture}[
+        rootbox/.style={
+          rectangle, rounded corners=4pt, draw=PrimaryNavy, fill=PrimaryNavy,
+          text=white, thick, text width=21mm, inner xsep=4pt, inner ysep=6pt,
+          align=center, font=\footnotesize\bfseries
+        },
+        pillar/.style={
+          rectangle, rounded corners=3pt, thick, text width=31mm,
+          inner xsep=4pt, inner ysep=3.5pt, align=center, font=\scriptsize\bfseries
+        },
+        leaf/.style={
+          rectangle, rounded corners=2.5pt, draw=BorderGray, fill=LightSurface,
+          line width=0.5pt, text width=96mm, inner xsep=4pt, inner ysep=2.2pt,
+          align=left, font=\scriptsize
+        },
+        branch/.style={thick, draw=PrimaryNavy},
+        subbranch/.style={line width=0.7pt}
+      ]
+        % Column 3: Leaves
+        \node[leaf] (l1a) {\textbf{Kiểm định \& shortcut:} giới hạn i.i.d., X-quang y khoa, EU AI Act~\cite{geirhos2020shortcut,zech2018variable,eu2024aiact}};
+        \node[leaf, below=1.1mm of l1a] (l1b) {\textbf{Giới hạn saliency map:} sanity checks, HIVE, \enquote{ở đâu} vs.\ \enquote{cái gì}~\cite{adebayo2018sanity,colin2022cannot,kim2022hive,lapuschkin2019unmasking}};
+
+        \node[leaf, below=2.4mm of l1b] (l2a) {\textbf{Có giám sát:} nơ-ron $\to$ hướng (NetDissect, Net2Vec, TCAV, CAR)~\cite{bau2017network,fong2018net2vec,kim2018interpretability,crabbe2022concept}};
+        \node[leaf, below=1.1mm of l2a] (l2b) {\textbf{Không giám sát:} phân cụm \& NMF (ACE, ConceptSHAP, ICE, CRAFT, MCD)~\cite{ghorbani2019automatic,yeh2020completeness,zhang2021invertible,fel2023craft,vielhaben2023multidimensional}};
+        \node[leaf, below=1.1mm of l2b] (l2c) {\textbf{Ante-hoc:} CBM, ProtoPNet, concept leakage \& khoảng cách nhận thức~\cite{koh2020concept,chen2019this,havasi2022addressing,hoffmann2021this}};
+
+        \node[leaf, below=2.4mm of l2c] (l3a) {\textbf{Học từ điển $f=g\circ h$:} 4 họ ràng buộc (K-Means, PCA, NMF, SAE)~\cite{fel2023holistic,eckart1936approximation,lee1999learning}};
+        \node[leaf, below=1.1mm of l3a] (l3b) {\textbf{Superposition \& tiêu chí:} polysemanticity, 5 thước đo trích xuất, neural collapse~\cite{elhage2022toy,donoho2003when,papyan2020prevalence,cui2026limits}};
+
+        \node[leaf, below=2.4mm of l3b] (l4a) {\textbf{Toán tử \& lý thuyết:} 3 họ gán đóng góp, Định lý tối ưu tầng cuối, cận phi tuyến~\cite{sundararajan2017axiomatic,lundberg2017unified,fel2021look,kur2026unifying}};
+        \node[leaf, below=1.1mm of l4a] (l4b) {\textbf{Thực nghiệm \& chiến lược:} C-Del/Ins, SURF, $P_c(j)$--$R_c(j)$, UMAP/LRP~\cite{fel2023holistic,fel2025archetypal,kumar2026measuring,dreyer2024understanding}};
+
+        \node[leaf, below=2.4mm of l4b] (l5a) {\textbf{SAE \& Đa phương thức:} Gated/TopK/JumpReLU/Matryoshka/RA-SAE, USAE, CLIP~\cite{rajamanoharan2024improving,gao2025scaling,bussmann2025learning,oikarinen2023clipdissect,bhalla2024interpreting}};
+        \node[leaf, below=1.1mm of l5a] (l5b) {\textbf{Can thiệp \& Ứng dụng:} VCC, SHIFT, LEACE, AxBench; CytoSAE, Mammo-SAE, CW-Net~\cite{kowal2024visual,marks2025sparse,wu2025axbench,dasdelen2025cytosae,kenny2026explainable}};
+        \node[leaf, below=1.1mm of l5b] (l5c) {\textbf{4 thách thức mở:} trung thực--con người, bệnh lý từ điển, tầng phi tuyến, OOD~\cite{ramaswamy2023overlooked,paulo2026sparse,chanin2025absorption,korznikov2026sanity,li2023datadriven}};
+
+        % Column 2: 5 Pillars
+        \coordinate (m1) at ($(l1a.west)!0.5!(l1b.west)$);
+        \coordinate (m2) at ($(l2a.west)!0.5!(l2c.west)$);
+        \coordinate (m3) at ($(l3a.west)!0.5!(l3b.west)$);
+        \coordinate (m4) at ($(l4a.west)!0.5!(l4b.west)$);
+        \coordinate (m5) at ($(l5a.west)!0.5!(l5c.west)$);
+
+        \node[pillar, draw=PrimaryNavy, fill=NoteBlueBg!45, text=PrimaryNavy, left=5mm of m1] (p1) {1. Động lực \&\\Giới hạn đầu vào};
+        \node[pillar, draw=AccentSlate, fill=LightSurface, text=PrimaryNavy, left=5mm of m2] (p2) {2. Nghiên cứu\\tiền 2023};
+        \node[pillar, draw=NoteBlue, fill=NoteBlueBg!55, text=PrimaryNavy, left=5mm of m3] (p3) {3. Trích xuất \&\\Học từ điển};
+        \node[pillar, draw=DraftAmber, fill=DraftAmberBg!65, text=PrimaryNavy, left=5mm of m4] (p4) {4. Độ quan trọng\\\& Đánh giá chuẩn};
+        \node[pillar, draw=DangerRed!80, fill=DangerRedBg!45, text=PrimaryNavy, left=5mm of m5] (p5) {5. Sau 2023 \&\\Thách thức mở};
+
+        % Column 1: Root
+        \coordinate (rmid) at ($(p1.west)!0.5!(p5.west)$);
+        \node[rootbox, left=5mm of rmid] (root) {Giải thích dựa trên khái niệm};
+
+        % Connectors
+        \coordinate (rspine) at ($(root.east)+(2.5mm,0)$);
+        \draw[branch] (root.east) -- (rspine);
+        \draw[branch] (rspine |- p1.west) -- (rspine |- p5.west);
+        \foreach \p in {p1,p2,p3,p4,p5} {
+          \draw[branch, -{Latex[length=1.6mm]}] (rspine |- \p.west) -- (\p.west);
+        }
+        \foreach \p/\col/\ls in {
+          p1/PrimaryNavy/{l1a,l1b},
+          p2/AccentSlate/{l2a,l2b,l2c},
+          p3/NoteBlue/{l3a,l3b},
+          p4/DraftAmber/{l4a,l4b},
+          p5/DangerRed!80/{l5a,l5b,l5c}%
+        } {
+          \coordinate (sp) at ($(\p.east)+(2.5mm,0)$);
+          \draw[subbranch, draw=\col] (\p.east) -- (sp);
+          \foreach \l in \ls {
+            \draw[subbranch, draw=\col, -{Latex[length=1.4mm]}] (sp) |- (\l.west);
+          }
+        }
+      \end{tikzpicture}%
+    }\par}
+\end{frame}
+
+\begin{frame}[allowframebreaks]{Tài liệu tham khảo trích dẫn trong bài thuyết trình}
+  \tiny
+  \printbibliography[heading=none]
+\end{frame}

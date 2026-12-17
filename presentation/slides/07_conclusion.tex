@@ -1,42 +1,50 @@
 % ==============================================================================
-% Phần 7: Kết luận, Lộ trình & Hỏi đáp (~3 phút + Q&A) + Phụ lục tham khảo
+% Phần 7: Kết luận (~2.0 phút | 2 slides)
 % ==============================================================================
 
-\section{Kết luận và hướng phát triển}
+\section{Kết luận}
 
-\begin{frame}{Tổng kết và lộ trình nghiên cứu tiếp theo\timebadge{~2 phút}}
-  \small
-  \begin{block}{Ba nhận định cốt lõi}
-    \begin{enumerate}
-      \item Thống nhất bài toán theo \textbf{Học từ điển + Gán đóng góp không gian khái niệm} chuyển giải thích khái niệm từ trực giác sang lý thuyết định lượng có thể kiểm chứng.
-      \item Phân tích \textbf{từ cục bộ đến toàn cục} (Độ phổ biến, Độ tin cậy, Cụm chiến lược) biến giải thích khái niệm thành công cụ kiểm định lỗi thực chiến.
-      \item Giai đoạn \textbf{2023--nay} mở rộng mạnh sang SAE, ViT, đa phương thức và nhân quả, nhưng vẫn còn khoảng trống lớn về định danh, tầng phi tuyến và đánh giá con người.
-    \end{enumerate}
-  \end{block}
-
+\begin{frame}{Tổng kết 4 câu hỏi nghiên cứu và 5 khuyến nghị thực hành\timebadge{1.5 phút}}
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.48\textwidth}
-      \begin{exampleblock}{Mục tiêu ngắn hạn}
-        Chuẩn hóa thực nghiệm liên kiến trúc (CNN/ViT/đa phương thức) và hoàn thiện ma trận khảo sát 2023--nay.
-      \end{exampleblock}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Giải đáp 4 câu hỏi nghiên cứu}
+        \scriptsize
+        \begin{itemize}
+          \item \textbf{RQ1 (Khung chung):} \textbf{Có} --- K-Means, PCA, NMF, SAE cùng giải bài toán học từ điển, chỉ khác ràng buộc; mọi tiêu chí đơn lẻ đều có nghiệm tầm thường.
+          \item \textbf{RQ2 (Đảm bảo tin cậy):} Tầng kề cuối có \textbf{định lý tối ưu chặt} (Grad $\times$ Input đủ với $\BigO{1}$); tầng phi tuyến hiện chỉ có cận trên theo độ cong $\beta$.
+          \item \textbf{RQ3 (Thực nghiệm):} Không phương pháp nào thắng tuyệt đối --- NMF cân bằng trên CNN, SAE tái tạo cao trên ViT nhưng kém ổn định; thứ hạng đổi theo thước đo.
+          \item \textbf{RQ4 (2023--nay):} Bùng nổ SAE quá hoàn chỉnh, CLIP \& ứng dụng y sinh; còn 4 thách thức cốt lõi cần kiểm chứng thêm trên dữ liệu ảnh.
+        \end{itemize}
+      \end{block}
     \end{column}
-    \begin{column}{0.48\textwidth}
-      \begin{exampleblock}{Mục tiêu dài hạn}
-        Học từ điển có tính định danh cho tầng phi tuyến sâu và ước lượng độ quan trọng nhân quả bền vững OOD\@.
+    \begin{column}{0.49\textwidth}
+      \begin{exampleblock}{5 khuyến nghị cho người thực hành}
+        \scriptsize
+        \begin{enumerate}
+          \item \textbf{Chọn ràng buộc theo kiến trúc:} NMF cho CNN ($\mat{A}\ge 0$, ít khái niệm/lớp); SAE cho ViT (kích hoạt có dấu, từ điển chung lớn).
+          \item \textbf{Toán tử rẻ nhất đủ điều kiện:} Grad $\times$ Input tại tầng cuối; so sánh $\ge 2$ toán tử khác họ ở tầng sớm hơn.
+          \item \textbf{Báo cáo chuẩn hóa:} Đa tiêu chí + mốc ngẫu nhiên + đa hạt giống ($\text{TB} \pm \text{SD}$) + đồng nhất ngân sách $(k,\ell_0)$.
+          \item \textbf{Tách điểm số khỏi từ điển:} $\mu\mathrm{F}=1$ không đảm bảo $\mat{V}$ có nghĩa --- luôn kiểm tra song song chất lượng trích xuất.
+          \item \textbf{Giải thích là giả thuyết:} Mọi shortcut nghi ngờ phải được xác nhận bằng can thiệp hoặc dữ liệu khử tương quan giả.
+        \end{enumerate}
       \end{exampleblock}
     \end{column}
   \end{columns}
 \end{frame}
 
 \begin{frame}[standout]
-  Cảm ơn quý thầy cô và các bạn đã lắng nghe!\\[1em]
-  {\normalsize Trao đổi và Hỏi đáp (Q\&A)}
-\end{frame}
+  \vspace{0.5em}
+  {\Large\bfseries Cảm ơn Thầy/Cô và các bạn đã lắng nghe!}
 
-% --- Slide phụ lục (không tính vào tổng số slide chính nhờ appendixnumberbeamer) ---
-\appendix
+  \vspace{1.0em}
+  {\centering
+  \begin{beamercolorbox}[sep=8pt,rounded=true,wd=0.90\textwidth]{block body}
+    \centering\small\color{PrimaryNavy}
+    \emph{Giải thích dựa trên khái niệm đã chuyển từ trực giác sang bài toán có phát biểu toán học, thước đo và điều kiện tối ưu rõ ràng. Thu hẹp khoảng cách giữa độ trung thực toán học, tính nhân quả và lợi ích con người là chìa khóa cho kiểm định mô hình đáng tin cậy.}
+  \end{beamercolorbox}\par}
 
-\begin{frame}[allowframebreaks]{Tài liệu tham khảo chọn lọc}
-  \footnotesize
-  \printbibliography[heading=none]
+  \vspace{1.0em}
+  {\normalsize\normalfont Thảo luận \& Hỏi đáp (Q\&A)}\\[4pt]
+  {\scriptsize\normalfont Nguyễn Minh Quy $\cdot$ Nguyễn Tuấn Hưng $\cdot$ Hoàng Phi Hùng}\\[6pt]
+  {\tiny\normalfont Phụ lục phía sau: Bảng kết quả thực nghiệm (A1--A4) $\cdot$ Ví dụ bài gốc Fel et al.\ \& nền tảng (A5--A7) $\cdot$ Bản đồ khảo sát (A8)}
 \end{frame}

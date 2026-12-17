@@ -1,0 +1,182 @@
+% ==============================================================================
+% Phần 5: Bài toán tính mức độ đóng góp của khái niệm (~5.5 phút | 4 slides)
+% ==============================================================================
+
+\section{Bài toán tính mức độ đóng góp của khái niệm}
+
+\begin{frame}{Từ tái tạo đến đóng góp dự đoán và 3 họ toán tử gán đóng góp\timebadge{1.3 phút}}
+  \vspace{-0.2em}
+  \begin{alertblock}{Tách biệt giữa cường độ kích hoạt ($u_i$) và đóng góp dự đoán ($w_i$)}
+    \scriptsize
+    Tại tầng kề cuối: $g_{\mat{V}}(\vect{u}) = b + \sum_{i=1}^k w_i$ với $w_i = u_i\,\vect{v}_i\T\mat{W}$.
+    Nếu $\vect{v}_i \perp \mat{W}$ (vd.\ khái niệm \enquote{cỏ} trong ảnh chó St.\ Bernard~\cite{fel2023holistic}), thì $w_i = 0$ dù $u_i$ rất lớn!
+  \end{alertblock}
+  \vspace{0.15em}
+  \begin{center}
+    \begin{tikzpicture}[
+      fam/.style={
+        rectangle, rounded corners=3pt, thick, text width=4.4cm,
+        minimum height=2.55cm, align=left, inner sep=4.5pt, font=\tiny
+      }
+    ]
+      \node[fam, draw=PrimaryNavy, fill=NoteBlueBg!32] (f1) at (0,0) {
+        {\scriptsize\bfseries\color{PrimaryNavy}1. Đạo hàm \& Đường dẫn}\\[3pt]
+        -- \textbf{Gradient:} $\partial_i g_{\mat{V}}(\vect{u})$ \pill[SuccessGreen]{1 ngược}\\[2pt]
+        -- \textbf{Grad $\times$ Input:} $u_i\partial_i g_{\mat{V}}(\vect{u})$ \pill[SuccessGreen]{1 ngược}\\[2pt]
+        -- \textbf{SmoothGrad:} $\E_{\vect{\delta}}[\partial_i g_{\mat{V}}]$ \pill[AccentSlate]{$N$ ngược}\\[2pt]
+        -- \textbf{Integrated Grad:} tích phân \pill[AccentSlate]{$T$ ngược}\\[3pt]
+        {\color{MutedGray}TCAV chỉ lấy dấu $\Rightarrow \{0,1\}$ khi $g$ tuyến tính.}
+      };
+      \node[fam, draw=DraftAmber, fill=DraftAmberBg!35] (f2) at (4.88,0) {
+        {\scriptsize\bfseries\color{DraftAmber}2. Nhiễu động \& Che khuất}\\[3pt]
+        -- \textbf{Occlusion:} $g_{\mat{V}}(\vect{u}) - g_{\mat{V}}(\vect{u}_{\setminus\{i\}})$ \pill[AccentSlate]{$k{+}1$ xuôi}\\[2pt]
+        -- \textbf{RISE:} $\E[g_{\mat{V}}(\vect{u}\odot\vect{m}) \mid m_i=1]$ \pill[DraftAmber]{$N$ xuôi}\\[2pt]
+        -- \textbf{Shapley:} TB mọi tập con $S$ \pill[DangerRed]{$2^k$ xuôi}\\[3pt]
+        {\color{MutedGray}Chỉ cần lượt xuôi; Shapley xét đủ tương tác.}
+      };
+      \node[fam, draw=AccentSlate, fill=LightSurface] (f3) at (9.76,0) {
+        {\scriptsize\bfseries\color{AccentSlate}3. Độ nhạy toàn cục}\\[3pt]
+        -- \textbf{Sobol toàn phần:} $\mathrm{S}^{\mathrm{tot}}_i$ của $g_{\mat{V}}(\vect{u}\odot\vect{m})$ \pill[DangerRed]{$N(k{+}2)$ xuôi}\\[2pt]
+        -- \textbf{HSIC:} phụ thuộc hạt nhân $\mathrm{HSIC}(m_i, Y)$ \pill[DraftAmber]{$N$ xuôi}\\[3pt]
+        {\color{MutedGray}Đo tương tác mọi bậc nhưng \textbf{không âm} (mất dấu ủng hộ/chống lại).}
+      };
+    \end{tikzpicture}
+  \end{center}
+  \vspace{-0.2em}
+  \begin{block}{Ba thước đo độ trung thực trong không gian khái niệm~\cite{fel2023holistic}}
+    \scriptsize
+    \textbf{C-Deletion ($\downarrow$):} $\frac{1}{k+1}\sum_{r=0}^k g_{\mat{V}}(\vect{u}_{\setminus S_r})$ \quad$|$\quad
+    \textbf{C-Insertion ($\uparrow$):} $\frac{1}{k+1}\sum_{r=0}^k g_{\mat{V}}(\vect{u}_{S_r})$ \quad$|$\quad
+    \textbf{C-$\mu$Fidelity ($\uparrow$):} $\rho_{|S|=m}\!\bigl(\sum_{i\in S}\varphi_i,\; g_{\mat{V}}(\vect{u}) - g_{\mat{V}}(\vect{u}_{\setminus S})\bigr)$.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Định lý tối ưu tại tầng kề cuối và cấu trúc chứng minh\timebadge{1.4 phút}}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Định lý (Tính tối ưu tại tầng kề cuối)}
+        \scriptsize
+        Giả sử $g_{\mat{V}}(\vect{u}) = b + \sum_{i=1}^k w_i$ và điểm cơ sở $\vect{u}' = \vect{0}$:
+        \begin{enumerate}
+          \item[(i)] Nếu $\vect{\varphi}$ \textbf{bảo toàn thứ tự} ($w_i > w_j \Rightarrow \varphi_i > \varphi_j$) thì thứ tự theo $\vect{\varphi}$ đạt \textbf{C-Insertion cực đại} và \textbf{C-Deletion cực tiểu}.
+          \item[(ii)] Với mọi $1 \le m \le k-1$, $\mu\mathrm{F}_m(\vect{\varphi}) = \rho(\vect{\varphi}(\vect{u}), \vect{w})$.
+          Do đó $\mu\mathrm{F}_m = 1 \iff \varphi_i = \alpha w_i + \beta_0$ ($\alpha > 0$).
+        \end{enumerate}
+      \end{block}
+      \vspace{0.15em}
+      \begin{exampleblock}{Hệ quả thực hành quan trọng}
+        \scriptsize
+        \textbf{Gradient $\times$ Input}, Integrated Gradients, Occlusion, Shapley ($\varphi_i = w_i$) và RISE ($\varphi_i = \alpha w_i + \beta_0$) \textbf{cùng đạt tối ưu tuyệt đối}.\\
+        $\Rightarrow$ Tại tầng kề cuối, \textbf{Gradient $\times$ Input} đủ tối ưu với chi phí $\BigO{1}$!
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \begin{center}
+        \begin{tikzpicture}[
+          node distance=3.8mm and 3mm,
+          blk/.style={
+            rectangle, rounded corners=2.5pt, draw=PrimaryNavy, fill=LightSurface,
+            thick, text width=3.35cm, minimum height=0.82cm, align=center, font=\tiny
+          },
+          res/.style={blk, draw=SuccessGreen, fill=SuccessGreenBg!50, very thick},
+          arr/.style={-{Latex[length=1.8mm]}, thick, draw=AccentSlate}
+        ]
+          \node[blk, text width=6.6cm, fill=NoteBlueBg!45] (head) {\textbf{Nhánh suy luận tuyến tính:} $g_{\mat{V}}(\vect{u}) = b + \sum_{i=1}^k w_i$};
+          \node[blk, below left=4.5mm and -3.35cm of head] (m1) {Chèn/xóa $S$ chỉ phụ thuộc tổng $\sum_{i \in S} w_i$};
+          \node[blk, below right=4.5mm and -3.35cm of head] (c1) {$g_{\mat{V}}(\vect{u}) - g_{\mat{V}}(\vect{u}_{\setminus S}) = \sum_{i \in S} w_i$};
+          \node[blk, below=of m1] (m2) {Matroid đồng nhất có trọng số: tham lam tối ưu \& lồng nhau mọi $r$};
+          \node[blk, below=of c1] (c2) {Hiệp phương sai trên $|S|=m$ tỷ lệ với $\operatorname{Cov}(\vect{\varphi}, \vect{w})$};
+          \node[res, below=of m2] (r1) {\textbf{(i) Bảo toàn thứ tự}\\$\Rightarrow$ C-Ins, C-Del tối ưu};
+          \node[res, below=of c2] (r2) {\textbf{(ii) $\mu\mathrm{F}_m = \rho(\vect{\varphi}, \vect{w})$}\\$=1 \Leftrightarrow$ affine tăng};
+
+          \draw[arr] (head.south -| m1) -- (m1);
+          \draw[arr] (head.south -| c1) -- (c1);
+          \draw[arr] (m1) -- (m2);
+          \draw[arr] (c1) -- (c2);
+          \draw[arr] (m2) -- (r1);
+          \draw[arr] (c2) -- (r2);
+        \end{tikzpicture}
+      \end{center}
+    \end{column}
+  \end{columns}
+  \takeaway{Phần (ii) mạnh hơn phần (i): ví dụ $\vect{w}=(3,2,1), \vect{\varphi}=(9,2,1)$ tối ưu C-Ins/C-Del nhưng $\mu\mathrm{F}_m \approx 0{,}92$.}
+\end{frame}
+
+\begin{frame}{Minh họa định lượng và suy giảm đảm bảo ở các tầng phi tuyến\timebadge{1.4 phút}}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.51\textwidth}
+      \begin{center}
+        \begin{tikzpicture}
+          \begin{axis}[
+            width=\linewidth, height=4.15cm,
+            title={\scriptsize\bfseries Đường cong C-Insertion ($\vect{w} = (0{,}3;\, 2;\, 1{,}5;\, -1{,}8)$)},
+            title style={yshift=-4pt},
+            xlabel={\scriptsize Số khái niệm đã chèn $r$},
+            ylabel={\scriptsize Logit $g_{\mat{V}}(\vect{u}_{S_r})$},
+            xmin=-0.15, xmax=4.15, ymin=-0.25, ymax=4.25,
+            xtick={0,1,2,3,4},
+            grid=major, grid style={BorderGray, very thin},
+            tick label style={font=\tiny},
+            legend style={font=\tiny, at={(0.5,-0.28)}, anchor=north, legend columns=2, draw=BorderGray, inner sep=1.8pt},
+            legend cell align=left
+          ]
+            \addplot[PrimaryNavy, very thick, mark=*, mark size=2pt]
+              coordinates {(0,0) (1,2) (2,3.5) (3,3.8) (4,2)};
+            \addlegendentry{$w_i$ (CIns 2.26, $\mu$F 1.00)}
+            \addplot[DraftAmber, thick, dashed, mark=square*, mark size=2pt, mark options={solid}]
+              coordinates {(0,0) (1,2) (2,0.2) (3,1.7) (4,2)};
+            \addlegendentry{Sobol (CIns 1.18, $\mu$F 0.09)}
+            \addplot[MutedGray, thick, dotted, mark=triangle*, mark size=2.4pt, mark options={solid}]
+              coordinates {(0,0) (1,0.3) (2,2.3) (3,0.5) (4,2)};
+            \addlegendentry{$u_i$ (CIns 1.02, $\mu$F $-0.01$)}
+          \end{axis}
+        \end{tikzpicture}
+      \end{center}
+      \vspace{-0.5em}
+      {\scriptsize\color{DraftAmber}\textbf{Nhận xét:} Sobol xếp khái niệm âm ($w_4 = -1{,}8$) lên thứ 2 do chỉ dùng $w_i^2$, làm logit sụt mạnh tại $r=2$!}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{block}{Mệnh đề 3 (Cận sai lệch tầng phi tuyến trơn)}
+        \scriptsize
+        Nếu $\nabla g_{\mat{V}}$ liên tục Lipschitz với hằng số $\beta$ (độ cong):
+        \begin{itemize}
+          \item $\abs{\varphi^{\mathrm{OC}}_i - \varphi^{\mathrm{GI}}_i} \le \frac{\beta}{2}u_i^2$,\; $\abs{\varphi^{\mathrm{IG}}_i - \varphi^{\mathrm{GI}}_i} \le \frac{\beta}{2}\abs{u_i}\norm[2]{\vect{u}}$.
+          \item Khoảng cách tối ưu của thứ tự tham lam $S_r$:
+          \[
+            g_{\mat{V}}(\vect{u}_{\setminus S_r}) - \min_{|S|=r} g_{\mat{V}}(\vect{u}_{\setminus S}) \le \beta \norm[2]{\vect{u}}^2.
+          \]
+        \end{itemize}
+      \end{block}
+      \vspace{0.1em}
+      \begin{alertblock}{Ba giới hạn phạm vi của đảm bảo tối ưu}
+        \scriptsize
+        1. \textbf{Chỉ cho logit}, không tự động đúng với xác suất softmax.\\
+        2. \textbf{Không kiểm chứng $\mat{V}$}: từ điển ngẫu nhiên vẫn đạt $\mu\mathrm{F}=1$.\\
+        3. \textbf{Phụ thuộc tái tạo}: sai lệch với mô hình gốc $\le L_g\norm[2]{\vect{a} - \vect{u}\mat{V}\T}$~\cite{kur2026unifying}.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Từ cục bộ đến toàn cục: Độ phổ biến, Độ tin cậy \& Phân cụm chiến lược\timebadge{1.4 phút}}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.38\textwidth}
+      \figcardh[3.25cm]{fel2023_fig5_prevalence_reliability_vi.png}{Phân tách độ quan trọng toàn cục thành độ tin cậy $R_c(j)$ và độ phổ biến $P_c(j)$ trên lớp \enquote{espresso}~\cite{fel2023holistic}.}
+      \vspace{0.05em}
+      \begin{block}{Đẳng thức phân rã độ chính xác}
+        \scriptsize
+        $\mathrm{Acc}(c) = \sum_{j} P_c(j)\, R_c(j)$\\
+        Khái niệm \textbf{phổ biến cao nhưng tin cậy thấp} gây tổn thất lớn nhất!
+      \end{block}
+    \end{column}
+    \begin{column}{0.60\textwidth}
+      \figcardh[3.1cm]{fel2023_fig6_strategic_cluster_vi.png}{Đồ thị UMAP trên không gian độ quan trọng $\vect{\varphi}(\vect{u})$ cho lớp \enquote{lemon} và truy vết dương tính giả (quả cam, mái nhà thờ)~\cite{fel2023holistic}.}
+      \vspace{0.05em}
+      \begin{exampleblock}{Bằng chứng định lượng \& Quy trình kiểm định 3 bước}
+        \scriptsize
+        -- Không gian độ liên quan đạt độ phủ chiến lược cao hơn không gian kích hoạt \num{24.9}--\num{35.2} điểm \% trên 3 mạng CNN~\cite{dreyer2024understanding}.\\
+        -- \textbf{3 bước kiểm định:} (1) Ưu tiên theo $P_c, R_c$ $\to$ (2) Chọn mẫu nghi vấn từ UMAP $\to$ (3) Xác nhận bằng \textbf{can thiệp} (không chỉ trực quan).
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}

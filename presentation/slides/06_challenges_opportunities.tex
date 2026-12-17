@@ -1,0 +1,103 @@
+% ==============================================================================
+% Phần 6: Thách thức và cơ hội (~4.0 phút | 3 slides)
+% ==============================================================================
+
+\section{Thách thức và cơ hội}
+
+\begin{frame}{Cơ hội triển khai thực tiễn trên các miền rủi ro cao (2024--2026)\timebadge{1.2 phút}}
+  \vspace{-0.2em}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      \figcardh[1.88cm]{app_cytosae_vi.png}{\textbf{Huyết học --- CytoSAE}~\cite{dasdelen2025cytosae}: $>40{.}000$ ảnh tế bào máu, mã vạch khái niệm cấp bệnh nhân.}
+      \vspace{0.05em}
+      \figcardh[1.88cm]{app_obadic_remotesensing_vi.png}{\textbf{Viễn thám}~\cite{obadic2024contrastive}: kiểm định khái niệm dự đoán thu nhập \& chất lượng sống từ ảnh không gian.}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \figcardh[1.88cm]{app_mammosae_vi.png}{\textbf{Nhũ ảnh --- Mammo-SAE}~\cite{nakka2025mammosae}: can thiệp đặc trưng thưa phát hiện nhiễu loạn chẩn đoán ung thư vú.}
+      \vspace{0.05em}
+      \figcardh[1.88cm]{app_kenny_cwnet_vi.png}{\textbf{Xe tự hành --- CW-Net}~\cite{kenny2026explainable}: gắn kế hoạch quỹ đạo với khái niệm giao thông, thử nghiệm trên xe thật.}
+    \end{column}
+  \end{columns}
+  \takeaway{CT/MRI quy mô lớn ($909{.}873$ lát cắt) khôi phục \qty{87.8}{\percent} hiệu năng chỉ với 10 đặc trưng SAE~\cite{wesp2026sparse}; SHIFT nâng worst-group acc lên \qty{89.0}{\percent}--\qty{92.9}{\percent}~\cite{marks2025sparse}.}
+\end{frame}
+
+\begin{frame}{Bốn nhóm thách thức mở cốt lõi và bằng chứng phản biện\timebadge{1.4 phút}}
+  \vspace{-0.15em}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      \begin{alertblock}{1. Trung thực toán học $\neq$ Hữu ích với con người}
+        \scriptsize
+        -- \num{1150} người dùng: không thước đo trung thực nào dự báo mức hữu ích thực tế~\cite{colin2022cannot}.\\
+        -- \num{116} bác sĩ da liễu: niềm tin tăng \qty{17.52}{\percent} ($p<10^{-4}$) nhưng độ chính xác chẩn đoán \textbf{không tăng} ($p=0{,}34$)~\cite{chanda2024dermatologistlike}.\\
+        -- Điểm gán tên tự động không phân biệt rõ mô hình đã học với mô hình ngẫu nhiên~\cite{heap2026automated}.
+      \end{alertblock}
+      \vspace{0.2em}
+      \begin{block}{3. Khoảng trống lý thuyết ở tầng phi tuyến \& xuyên tầng}
+        \scriptsize
+        -- Chưa có định lý tối ưu cho nhánh $g$ phi tuyến tổng quát.\\
+        -- Mạch khái niệm xuyên tầng (VCC, Feature Circuits): bỏ nút sai số tái tạo làm độ trung thực mạch sụt mạnh~\cite{marks2025sparse}.
+      \end{block}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{alertblock}{2. Bất ổn và 3 bệnh lý của học từ điển (SAE)}
+        \scriptsize
+        -- Hai hạt giống trên Llama 3 8B ($131\text{k}$ nguyên tử) chỉ chia sẻ \qty{30}{\percent} đặc trưng~\cite{paulo2026sparse}.\\
+        -- \textbf{Feature splitting}, \textbf{feature absorption} (mọi SAE đều mắc~\cite{chanin2025absorption}), \textbf{dead atoms} (tới \qty{90}{\percent}~\cite{gao2025scaling}).\\
+        -- Mốc ngẫu nhiên đạt điểm gần ngang SAE huấn luyện~\cite{korznikov2026sanity}.
+      \end{alertblock}
+      \vspace{0.2em}
+      \begin{block}{4. Nhân quả dưới OOD, Chi phí \& Phân mảnh chuẩn}
+        \scriptsize
+        -- Giải thích suy giảm \qty{15.0}{\percent}--\qty{24.9}{\percent} dưới OOD~\cite{li2023datadriven}; phép xóa khái niệm có thể đẩy mẫu ra ngoài phân phối~\cite{kumar2026measuring}.\\
+        -- Chi phí cao: VCC mọi tầng mất 36 giờ, USAE mất 3 ngày GPU\@; chưa có chuẩn Vision SAE thống nhất như SAEBench~\cite{karvonen2025saebench}.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \takeaway{Phần lớn bằng chứng phản biện SAE hiện mới có trên LLM --- kiểm chứng tương đương trên dữ liệu ảnh là khoảng trống tức thời.}
+\end{frame}
+
+\begin{frame}{Nghịch lý Phát hiện vs.\ Điều hướng và 4 cơ hội nghiên cứu mở\timebadge{1.4 phút}}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.52\textwidth}
+      \begin{center}
+        \begin{tikzpicture}
+          \begin{axis}[
+            ybar, bar width=6.5pt,
+            width=\linewidth, height=4.45cm,
+            title={\scriptsize\bfseries AxBench trên Gemma-2~\cite{wu2025axbench}},
+            title style={yshift=-4pt},
+            ymin=0, ymax=1.22,
+            enlarge x limits=0.14,
+            symbolic x coords={Prompt, DiffMean, SAE-A, SAE, PCA},
+            xtick=data,
+            tick label style={font=\tiny},
+            nodes near coords,
+            nodes near coords style={/pgf/number format/fixed, /pgf/number format/precision=2, font=\tiny, rotate=90, anchor=west},
+            legend style={font=\tiny, at={(0.5,-0.22)}, anchor=north, legend columns=2, draw=BorderGray, inner sep=2pt},
+            ymajorgrids=true, grid style={BorderGray, very thin}
+          ]
+            \addplot[fill=PrimaryNavy!82, draw=PrimaryNavy]
+              coordinates {(Prompt,0.929) (DiffMean,0.942) (SAE-A,0.917) (SAE,0.695) (PCA,0.652)};
+            \addlegendentry{Phát hiện (AUC)}
+            \addplot[fill=DraftAmber!85, draw=DraftAmber]
+              coordinates {(Prompt,0.894) (DiffMean,0.239) (SAE-A,0.157) (SAE,0.165) (PCA,0.105)};
+            \addlegendentry{Điều hướng (0--2)}
+          \end{axis}
+        \end{tikzpicture}
+      \end{center}
+      \vspace{-0.5em}
+      {\scriptsize\color{DangerRed}\textbf{Khoảng cách nhân quả:} SAE-A đạt AUC \num{0.917} nhưng điều hướng chỉ \num{0.157}; trên ảnh CLIP, chỉ \qty{11}{\percent} ($1{.}322/12{.}000$) nguyên tử điều hướng được~\cite{joseph2025steering}.}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{exampleblock}{4 cơ hội nghiên cứu có tác động cao}
+        \scriptsize
+        \begin{enumerate}
+          \item \textbf{Chuẩn benchmark Vision SAE thống nhất:} so sánh đồng thời K-Means, PCA, NMF, SAE ở cùng ngân sách $(k, \ell_0)$, đa hạt giống, đa tầng trên CNN \& ViT\@.
+          \item \textbf{Từ điển phân cấp \& ổn định:} Matryoshka/Archetypal SAE kèm khởi tạo ngẫu nhiên để xử lý feature absorption \& bất ổn.
+          \item \textbf{Can thiệp trong phân phối \& lý thuyết phi tuyến:} đưa nút sai số vào mạch xuyên tầng, kiểm chứng nhân quả có đối chứng (giảm rủi ro OOD).
+          \item \textbf{Đánh giá lấy con người làm trung tâm:} đo tách biệt \emph{độ chính xác quyết định} và \emph{mức độ tin cậy}; kiểm soát số khái niệm hiển thị ($\le 8$~\cite{ramaswamy2023overlooked}).
+        \end{enumerate}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}

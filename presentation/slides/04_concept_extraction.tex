@@ -1,0 +1,187 @@
+% ==============================================================================
+% Phần 4: Bài toán trích xuất khái niệm (~4.5 phút | 3 slides)
+% ==============================================================================
+
+\section{Bài toán trích xuất khái niệm}
+
+\begin{frame}{Khung hợp nhất Học từ điển và 4 họ ràng buộc\timebadge{1.5 phút}}
+  \vspace{-0.3em}
+  \begin{block}{Bài toán tối ưu chung~\cite{fel2023holistic}}
+    \vspace{-0.4em}
+    \scriptsize
+    \[
+      (\mat{U}^{\star}, \mat{V}^{\star}) = \argmin_{\mat{U}, \mat{V}} \norm[F]{\mat{A} - \mat{U}\mat{V}\T}^{2}
+      \quad\text{s.t.}\quad
+      \begin{cases}
+        \forall i,\; \vect{u}_i \in \{\vect{e}_1,\dots,\vect{e}_k\} & \text{\pill[MutedGray]{K-Means} (1 khái niệm/mẫu)},\\
+        \mat{V}\T\mat{V} = \mat{I} & \text{\pill[AccentSlate]{PCA} (dày đặc, trực giao)},\\
+        \mat{U} \ge 0,\; \mat{V} \ge 0 & \text{\pill[SuccessGreen]{NMF} (cộng bộ phận, cần $\mat{A}\ge 0$)},\\
+        \mat{U} = \psi(\mat{A}),\; \norm[0]{\vect{u}_i} \le K & \text{\pill[NoteBlue]{SAE} (thưa, quá hoàn chỉnh $k>p$)}.
+      \end{cases}
+    \]
+    \vspace{-0.5em}
+  \end{block}
+  \vspace{-0.2em}
+  \figcardh[2.35cm]{fel2023_fig2_methods_comparison_vi.png}{Ba khái niệm đứng đầu ($C_1, C_2, C_3$) do K-Means, PCA, NMF và SAE trích xuất từ ResNet-50 trên lớp \enquote{rabbit}~\cite{fel2023holistic}.}
+  \vspace{-0.45em}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      {\scriptsize\textbf{\color{PrimaryNavy}Định lý Eckart--Young--Mirsky:} PCA là \emph{mốc dưới} sai số tái tạo ở mọi hạng $k < p$, nhưng nghiệm bất định theo ma trận khả nghịch $\mat{R}$ ($\mat{U}\mat{V}\T = (\mat{U}\mat{R})(\mat{V}\mat{R}^{-\top})\T$).}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      {\scriptsize\textbf{\color{DraftAmber}Tính duy nhất (NMF \& SAE):} NMF là NP-khó và nói chung không duy nhất~\cite{donoho2003when,vavasis2009complexity}; SAE chỉ khôi phục đủ đặc trưng ở giới hạn cực thưa~\cite{cui2026limits}.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Hệ thống 5 tiêu chí đánh giá và Cạm bẫy nghiệm tầm thường\timebadge{1.5 phút}}
+  \vspace{-0.2em}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.57\textwidth}
+      \begin{center}
+        \begin{tikzpicture}[
+          mcard/.style={
+            rectangle, rounded corners=2.5pt, draw=BorderGray, fill=LightSurface,
+            text width=7.95cm, inner sep=3.2pt, align=left, font=\tiny
+          }
+        ]
+          \node[mcard] (m1) {
+            \pill[PrimaryNavy]{1. RelErr $\downarrow$}\;
+            $\frac{1}{n}\sum_i \frac{\norm[2]{\vect{a}_i-\hat{\vect{a}}_i}}{\norm[2]{\vect{a}_i}}$
+            \hfill{\color{DangerRed}Bẫy: $\mat{V}=\mat{I}, k=p$}
+          };
+          \node[mcard, below=1.6mm of m1] (m2) {
+            \pill[AccentSlate]{2. Sparsity $\uparrow$}\;
+            $1 - \frac{1}{nk}\sum_i \norm[0]{\vect{u}_i}$
+            \hfill{\color{DangerRed}Bẫy: K-Means $k$ lớn ($1-1/k$)}
+          };
+          \node[mcard, below=1.6mm of m2] (m3) {
+            \pill[NoteBlue]{3. Stability $\uparrow$}\;
+            Ghép Hungary tối ưu $\max_\pi \frac{1}{k}\sum_j \cos(\vect{v}_j,\vect{v}'_{\pi(j)})$
+            \hfill{\color{DangerRed}Bẫy: $\mat{V}$ cố định}
+          };
+          \node[mcard, below=1.6mm of m3] (m4) {
+            \pill[DraftAmber]{4. $\set{W}_1$ (FID) $\downarrow$}\;
+            $\inf_{\gamma \in \Pi(\mu_a,\mu_u)} \E[\norm[2]{\vect{a}-\vect{a}'}]$
+            \hfill{\color{DangerRed}Bẫy: Hoán vị hàng $\mat{A}$}
+          };
+          \node[mcard, below=1.6mm of m4] (m5) {
+            \pill[SuccessGreen]{5. OOD $\downarrow$}\;
+            $\frac{1}{n}\sum_i \min_l \norm[2]{\hat{\vect{a}}_i - \vect{a}_l}$
+            \hfill{\color{DangerRed}Bẫy: Mọi $\hat{\vect{a}}_i = \vect{a}_1$}
+          };
+        \end{tikzpicture}
+      \end{center}
+      \vspace{-0.2em}
+      \begin{block}{Mệnh đề 2 (Chặn sai lệch đầu ra theo $\set{W}_1$)}
+        \scriptsize
+        Nếu $g$ liên tục Lipschitz với hằng số $L_g$:
+        $\abs{\frac{1}{n}\sum_i g(\vect{a}_i) - \frac{1}{n}\sum_i g(\hat{\vect{a}}_i)} \le L_g \set{W}_1(\mu_a,\mu_u) \le \frac{L_g}{n}\sum_i \norm[2]{\vect{a}_i - \hat{\vect{a}}_i}$.
+      \end{block}
+    \end{column}
+    \begin{column}{0.41\textwidth}
+      \begin{alertblock}{Cảnh báo mốc ngẫu nhiên (ViT/ImageNet)~\cite{rocchi2025geometric}}
+        \vspace{-0.2em}
+        \begin{center}
+          \begin{tikzpicture}
+            \begin{axis}[
+              ybar, bar width=10pt,
+              width=0.98\linewidth, height=3.45cm,
+              ymin=0, ymax=1.12,
+              enlarge x limits=0.38,
+              symbolic x coords={Độ phủ CBM, $R^2$ tái tạo},
+              xtick=data,
+              tick label style={font=\tiny},
+              nodes near coords,
+              nodes near coords style={/pgf/number format/fixed, /pgf/number format/precision=3, font=\tiny\bfseries},
+              legend style={font=\tiny, at={(0.5,1.03)}, anchor=south, legend columns=2, draw=none},
+              ymajorgrids=true, grid style={BorderGray, very thin}
+            ]
+              \addplot[fill=DangerRed!75, draw=DangerRed] coordinates {(Độ phủ CBM, 0.914) ($R^2$ tái tạo, 0.204)};
+              \addlegendentry{SAE ngẫu nhiên}
+              \addplot[fill=PrimaryNavy!85, draw=PrimaryNavy] coordinates {(Độ phủ CBM, 0.013) ($R^2$ tái tạo, 0.763)};
+              \addlegendentry{SAE huấn luyện}
+            \end{axis}
+          \end{tikzpicture}
+        \end{center}
+        \vspace{-0.5em}
+        \scriptsize
+        SAE khởi tạo ngẫu nhiên đạt độ phủ \num{0.914} (so với \num{0.013} của SAE huấn luyện), trong khi $R^2$ đảo ngược hoàn toàn!
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+  \takeaway{Không tiêu chí đơn lẻ nào đủ đánh giá từ điển --- bắt buộc báo cáo đa tiêu chí kèm mốc so sánh ngẫu nhiên.}
+\end{frame}
+
+\begin{frame}{Đánh đổi thực nghiệm: CNN (PCA/K-Means/NMF) và ViT (SAE/RA-SAE)\timebadge{1.5 phút}}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \begin{center}
+        \begin{tikzpicture}
+          \begin{axis}[
+            ybar, bar width=7.5pt,
+            width=\linewidth, height=4.3cm,
+            title={\scriptsize\bfseries ResNet-50 (10 lớp ImageNet)~\cite{fel2023holistic}},
+            title style={yshift=-4pt},
+            ymin=0, ymax=1.18,
+            enlarge x limits=0.22,
+            symbolic x coords={RelErr $\downarrow$, Độ thưa $\uparrow$, Độ lệch $\downarrow$},
+            xtick=data,
+            tick label style={font=\tiny},
+            nodes near coords,
+            nodes near coords style={/pgf/number format/fixed, /pgf/number format/precision=2, font=\tiny, rotate=90, anchor=west},
+            legend style={font=\tiny, at={(0.5,-0.22)}, anchor=north, legend columns=3, draw=BorderGray},
+            ymajorgrids=true, grid style={BorderGray, very thin}
+          ]
+            \addplot[fill=AccentSlate!80, draw=AccentSlate] coordinates {(RelErr $\downarrow$, 0.54) (Độ thưa $\uparrow$, 0.00) (Độ lệch $\downarrow$, 0.38)};
+            \addlegendentry{PCA}
+            \addplot[fill=DraftAmber!80, draw=DraftAmber] coordinates {(RelErr $\downarrow$, 0.66) (Độ thưa $\uparrow$, 0.95) (Độ lệch $\downarrow$, 0.08)};
+            \addlegendentry{K-Means}
+            \addplot[fill=SuccessGreen!80, draw=SuccessGreen] coordinates {(RelErr $\downarrow$, 0.57) (Độ thưa $\uparrow$, 0.44) (Độ lệch $\downarrow$, 0.14)};
+            \addlegendentry{NMF}
+          \end{axis}
+        \end{tikzpicture}
+      \end{center}
+      \vspace{-0.5em}
+      {\scriptsize\textbf{\color{PrimaryNavy}CNN:} NMF cân bằng tốt nhất (sai số chỉ hơn PCA \num{0.02}--\num{0.03} nhưng đạt độ thưa \num{0.44}--\num{0.68}).}
+    \end{column}
+    \begin{column}{0.51\textwidth}
+      \begin{center}
+        \begin{tikzpicture}
+          \begin{axis}[
+            width=\linewidth, height=4.3cm,
+            title={\scriptsize\bfseries DINOv2 ($k=2000$, thưa \qty{90}{\percent})~\cite{fel2025archetypal}},
+            title style={yshift=-4pt},
+            xlabel={\scriptsize Tái tạo $R^2$ (\%) $\uparrow$},
+            ylabel={\scriptsize Ổn định (cosine) $\uparrow$},
+            xmin=50, xmax=98,
+            ymin=0.47, ymax=1.02,
+            grid=major, grid style={BorderGray, very thin},
+            tick label style={font=\tiny},
+            legend style={font=\tiny, at={(0.03,0.04)}, anchor=south west, draw=BorderGray, inner sep=1.8pt},
+            legend cell align=left
+          ]
+            \addplot[only marks, mark=*, mark size=2.4pt, AccentSlate]
+              coordinates {(83.94,0.710) (89.52,0.542) (89.92,0.539)};
+            \addlegendentry{SAE}
+            \addplot[only marks, mark=square*, mark size=2.4pt, DraftAmber]
+              coordinates {(67.43,0.925) (55.48,0.933)};
+            \addlegendentry{NMF mở rộng}
+            \addplot[only marks, mark=triangle*, mark size=3.4pt, PrimaryNavy]
+              coordinates {(89.34,0.927)};
+            \addlegendentry{Archetypal (RA-SAE)}
+            \node[font=\tiny, anchor=east] at (axis cs:83.1,0.710) {SAE};
+            \node[font=\tiny, anchor=east] at (axis cs:88.5,0.558) {TopK};
+            \node[font=\tiny, anchor=north] at (axis cs:89.9,0.525) {JumpReLU};
+            \node[font=\tiny, anchor=south] at (axis cs:67.4,0.935) {Semi-NMF};
+            \node[font=\tiny, anchor=south] at (axis cs:57.5,0.942) {Convex-NMF};
+            \node[font=\tiny\bfseries, color=PrimaryNavy, anchor=south] at (axis cs:89.0,0.942) {RA-SAE};
+          \end{axis}
+        \end{tikzpicture}
+      \end{center}
+      \vspace{-0.5em}
+      {\scriptsize\textbf{\color{DraftAmber}Lưu ý phản biện:} RA-SAE ổn định cao trên DINOv2, nhưng~\textcite{brzozowski2026ablating} chỉ ra lợi thế này phụ thuộc khởi tạo K-Means tất định chung.}
+    \end{column}
+  \end{columns}
+  \takeaway{Không phương pháp trích xuất nào thống trị mọi tiêu chí; xem chi tiết đầy đủ tại Phụ lục A1--A2.}
+\end{frame}

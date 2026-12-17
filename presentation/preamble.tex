@@ -1,5 +1,5 @@
 % ==============================================================================
-% Beamer Preamble: 16:9 Academic Theme, Vietnamese Localization & Shared Macros
+% Beamer Preamble: 16:9 Academic Theme, Visual Helpers & Shared Macros
 % ==============================================================================
 
 \usetheme[
@@ -28,7 +28,7 @@
 \usepackage[english,vietnamese]{babel}
 \usepackage[autostyle=false,style=english]{csquotes}
 
-% Color palette synchronized with src/preamble.tex
+% Color palette synchronized with src/preamble.tex + visual accents
 \definecolor{PrimaryNavy}{HTML}{1B365D}
 \definecolor{AccentSlate}{HTML}{2F6690}
 \definecolor{MutedGray}{HTML}{5C6B73}
@@ -38,8 +38,12 @@
 \definecolor{DraftAmberBg}{HTML}{FEF3C7}
 \definecolor{NoteBlue}{HTML}{1D4ED8}
 \definecolor{NoteBlueBg}{HTML}{DBEAFE}
+\definecolor{SuccessGreen}{HTML}{15803D}
+\definecolor{SuccessGreenBg}{HTML}{DCFCE7}
+\definecolor{DangerRed}{HTML}{B91C1C}
+\definecolor{DangerRedBg}{HTML}{FEE2E2}
 
-\setbeamercolor{normal text}{fg=PrimaryNavy!90!black,bg=white}
+\setbeamercolor{normal text}{fg=PrimaryNavy!92!black,bg=white}
 \setbeamercolor{alerted text}{fg=DraftAmber}
 \setbeamercolor{example text}{fg=AccentSlate}
 \setbeamercolor{frametitle}{bg=PrimaryNavy,fg=white}
@@ -48,43 +52,63 @@
 \setbeamercolor{progress bar in head/foot}{fg=AccentSlate,bg=BorderGray}
 \setbeamercolor{progress bar in section page}{fg=AccentSlate,bg=BorderGray}
 \setbeamercolor{block title}{bg=PrimaryNavy!12,fg=PrimaryNavy}
-\setbeamercolor{block body}{bg=LightSurface,fg=PrimaryNavy!90!black}
+\setbeamercolor{block body}{bg=LightSurface,fg=PrimaryNavy!92!black}
 \setbeamercolor{block title alerted}{bg=DraftAmberBg,fg=DraftAmber}
-\setbeamercolor{block body alerted}{bg=DraftAmberBg!45,fg=PrimaryNavy!90!black}
+\setbeamercolor{block body alerted}{bg=DraftAmberBg!45,fg=PrimaryNavy!92!black}
 \setbeamercolor{block title example}{bg=NoteBlueBg,fg=PrimaryNavy}
-\setbeamercolor{block body example}{bg=NoteBlueBg!40,fg=PrimaryNavy!90!black}
+\setbeamercolor{block body example}{bg=NoteBlueBg!40,fg=PrimaryNavy!92!black}
 
-% Clean typography and spacing
+% Clean typography and synchronized block title sizes
 \setbeamertemplate{navigation symbols}{}
-\setbeamerfont{frametitle}{size=\large,series=\bfseries}
-\setbeamerfont{subtitle}{size=\normalsize}
-\setbeamerfont{block title}{size=\small,series=\bfseries}
-\setbeamerfont{footnote}{size=\scriptsize}
+\setbeamersize{text margin left=5.5mm, text margin right=5.5mm}
+\setbeamerfont{frametitle}{size=\normalsize,series=\bfseries}
+\setbeamerfont{subtitle}{size=\small}
+\setbeamerfont{block title}{size=\footnotesize,series=\bfseries}
+\setbeamerfont{block title alerted}{size=\footnotesize,series=\bfseries}
+\setbeamerfont{block title example}{size=\footnotesize,series=\bfseries}
+\setbeamerfont{block body}{size=\footnotesize}
+\setbeamerfont{block body alerted}{size=\footnotesize}
+\setbeamerfont{block body example}{size=\footnotesize}
+\setbeamerfont{footnote}{size=\tiny}
 
-% Mathematics, tables, figures, and diagrams
+% Mathematics, tables, units, figures, and charts
 \usepackage{amsmath,amssymb,mathtools,bm}
-\usepackage{booktabs,tabularx,array}
+\usepackage{booktabs,tabularx,array,multirow}
 \usepackage{siunitx}
-\sisetup{detect-all,per-mode=symbol}
+\sisetup{
+  detect-all,
+  per-mode=symbol,
+  group-separator={.},
+  group-digits=integer,
+  uncertainty-mode=separate,
+  group-minimum-digits=4,
+  table-number-alignment=center
+}
 \usepackage{graphicx}
 \graphicspath{{assets/figures/}{assets/diagrams/}{assets/logos/}}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
 
 % Bibliography synchronized with src/bibliography/references.bib
 \usepackage[
   backend=biber,
   style=ieee,
-  sorting=nyt,
+  sorting=none,
   language=english,
   autolang=none,
-  maxbibnames=4,
+  maxbibnames=3,
   doi=false,
   url=false,
+  eprint=false,
   isbn=false
 ]{biblatex}
 \DeclareLanguageMapping{vietnamese}{english}
 \addbibresource{src/bibliography/references.bib}
+\DeclareDelimFormat[textcite]{finalnamedelim}{\addspace và\space}
+\renewcommand*{\bibfont}{\tiny}
+\setlength{\bibitemsep}{1.5pt}
 
 % Reuse canonical macros from src/macros.tex while preserving Beamer's \note
 \let\beamernote\note
@@ -93,15 +117,47 @@
 \let\collabnote\note
 \let\note\beamernote
 
-% Subtle pacing badge helper placed inside frametitle or subtitle
+% Subtle pacing badge helper placed inside frametitle
 \newcommand{\timebadge}[1]{%
   \hfill{\scriptsize\normalfont\color{LightSurface!85}[#1]}%
 }
 
-% Highlighted takeaway strip at the bottom of a slide
+% Highlighted takeaway strip at the bottom of a slide (leaves room for slide number)
 \newcommand{\takeaway}[1]{%
   \vfill
-  \begin{beamercolorbox}[sep=4pt,rounded=true,wd=\textwidth]{block body example}
-    \footnotesize\textbf{\color{PrimaryNavy}Thông điệp chính:} #1
-  \end{beamercolorbox}
+  \noindent\begin{beamercolorbox}[sep=2.8pt,rounded=true,wd=0.935\textwidth]{block body example}
+    \scriptsize\textbf{\color{PrimaryNavy}Nhận định:} #1
+  \end{beamercolorbox}%
+}
+
+% Tight framed figure card constrained by height (zero extra center glue)
+\newcommand{\figcardh}[3][3.6cm]{%
+  {\centering
+    \setlength{\fboxsep}{2pt}%
+    \fcolorbox{BorderGray}{white}{%
+      \includegraphics[height=#1,width=0.97\linewidth,keepaspectratio]{#2}%
+    }\par\vspace{1.5pt}%
+    {\tiny\color{MutedGray}#3\par}%
+  }\vspace{2pt}%
+}
+
+% Compact KPI stat card with ragged-right body text
+\newcommand{\statcard}[4][PrimaryNavy]{%
+  \begin{tikzpicture}
+    \node[
+      rectangle, rounded corners=3pt, draw=BorderGray, fill=LightSurface,
+      line width=0.6pt, text width=0.90\linewidth, inner sep=3.8pt, align=left
+    ] (card) {%
+      \raggedright
+      {\normalsize\bfseries\color{#1}#2}\\[0.5pt]
+      {\scriptsize\bfseries\color{PrimaryNavy}#3}\\[0.5pt]
+      {\tiny\color{MutedGray}#4}%
+    };
+    \fill[#1] (card.north west) rectangle ([xshift=2.2pt]card.south west);
+  \end{tikzpicture}%
+}
+
+% Pure-LaTeX compact pill tag (safe inside TikZ nodes, no style inheritance)
+\newcommand{\pill}[2][AccentSlate]{%
+  {\setlength{\fboxsep}{1.4pt}\fcolorbox{#1!60}{#1!14}{\tiny\bfseries\color{#1}#2}}%
 }

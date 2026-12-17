@@ -1,42 +1,46 @@
 \documentclass[aspectratio=169,10pt]{beamer}
 
-% Nạp cấu hình Beamer, tiếng Việt, màu sắc và macro dùng chung với src/
+% Nạp cấu hình Beamer, tiếng Việt, đồ họa và macro dùng chung với src/
 \input{presentation/preamble}
 
-% Bật/tắt các đánh dấu \todo trước buổi thuyết trình chính thức
-\draftmodetrue
+% Tắt đánh dấu nháp cho bản thuyết trình hoàn chỉnh
+\draftmodefalse
 
-% Thông tin bài thuyết trình (40 phút)
-\title{Trích xuất khái niệm tự động và ước lượng độ quan trọng khái niệm}
-\subtitle{Nền tảng lý thuyết, giải pháp chuẩn, phát triển (2023--nay) và thách thức mở}
-\author{Tác giả Một \and Tác giả Hai}
+% Thông tin bài thuyết trình (30 phút)
+\title{Trích xuất khái niệm tự động và ước lượng độ quan trọng khái niệm trong nhận dạng mẫu}
+\subtitle{Bài tiểu luận môn Phân tích và nhận dạng mẫu --- Tổng quan lý thuyết, giải pháp chuẩn và hướng phát triển}
+\author{Nguyễn Minh Quy \and Nguyễn Tuấn Hưng \and Hoàng Phi Hùng}
 \institute{Khoa Công nghệ Thông tin}
 \date{\today}
 
 \begin{document}
 
-% --- Mở đầu & Kế hoạch 40 phút (~2 phút) ---
+% --- Mở đầu & Lộ trình 30 phút (~1.5 phút | 2 slides) ---
 \input{presentation/slides/00_intro_agenda}
 
-% --- Phần 1: Giới thiệu (~4 phút) ---
+% --- Phần 1: Giới thiệu (~4.0 phút | 3 slides) ---
 \input{presentation/slides/01_introduction}
 
-% --- Phần 2: Tổng quan tài liệu & Phân loại (~4 phút) ---
-\input{presentation/slides/02_background}
+% --- Phần 2: Kiến thức nền tảng (~4.0 phút | 3 slides) ---
+\input{presentation/slides/02_foundations}
 
-% --- Phần 3: Kiến thức nền tảng (~7 phút) ---
-\input{presentation/slides/03_basic_knowledge}
+% --- Phần 3: Lược đồ nghiên cứu liên quan: Trước - Hiện tại (Contrib) - Sau (~4.5 phút | 4 slides) ---
+\input{presentation/slides/03_related_work}
 
-% --- Phần 4: Ước lượng độ quan trọng & Đảm bảo lý thuyết (~7 phút) ---
-\input{presentation/slides/04_importance}
+% --- Phần 4: Bài toán trích xuất khái niệm (~4.5 phút | 3 slides) ---
+\input{presentation/slides/04_concept_extraction}
 
-% --- Phần 5: Giải pháp chuẩn & Đánh giá thực nghiệm (~6 phút) ---
-\input{presentation/slides/05_benchmark}
+% --- Phần 5: Bài toán tính mức độ đóng góp của khái niệm (~5.5 phút | 4 slides) ---
+\input{presentation/slides/05_concept_importance}
 
-% --- Phần 6: Phát triển nghiên cứu (2023--nay) & Thách thức mở (~7 phút) ---
-\input{presentation/slides/06_dev_challenges}
+% --- Phần 6: Thách thức và cơ hội (~4.0 phút | 3 slides) ---
+\input{presentation/slides/06_challenges_opportunities}
 
-% --- Phần 7: Kết luận, Lộ trình & Hỏi đáp (~3 phút) ---
+% --- Phần 7: Kết luận (~2.0 phút | 2 slides) ---
 \input{presentation/slides/07_conclusion}
+
+% --- Phụ lục: Bảng thực nghiệm, Ví dụ từ FEL & bài báo nền tảng, Bản đồ khảo sát ---
+\appendix
+\input{presentation/slides/08_appendix}
 
 \end{document}

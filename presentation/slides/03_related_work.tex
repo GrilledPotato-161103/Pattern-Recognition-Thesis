@@ -1,0 +1,173 @@
+% ==============================================================================
+% Phần 3: Lược đồ nghiên cứu liên quan: Trước - Hiện tại (Contrib) - Sau
+% (~4.5 phút | 4 slides)
+% ==============================================================================
+
+\section{Lược đồ nghiên cứu liên quan}
+
+\begin{frame}{Lược đồ tiến hóa: Trước 2023 --- Hiện tại (Đóng góp) --- Sau 2023\timebadge{1.2 phút}}
+  \vspace{-0.2em}
+  \begin{center}
+    \begin{tikzpicture}[
+      colhdr/.style={
+        rectangle, rounded corners=3pt, text=white, font=\scriptsize\bfseries,
+        minimum height=0.62cm, align=center
+      },
+      card/.style={
+        rectangle, rounded corners=3pt, draw=BorderGray, fill=LightSurface,
+        thick, align=left, inner sep=4pt, font=\tiny
+      },
+      arr/.style={-{Latex[length=2.8mm]}, ultra thick, draw=AccentSlate}
+    ]
+      % Column 1: Before 2023
+      \node[colhdr, fill=MutedGray, text width=4.4cm] (h1) at (0,0) {TRƯỚC 2023 (2017--2023)\\Phát triển rời rạc theo trực giác};
+      \node[card, text width=4.4cm, below=2mm of h1] (b1a) {
+        \textbf{\color{PrimaryNavy}Post-hoc có giám sát:}\\
+        NetDissect ('17), Net2Vec, TCAV, IBD, RCV ('18), CaCE ('19), CAR ('22)
+      };
+      \node[card, text width=4.4cm, below=1.8mm of b1a] (b1b) {
+        \textbf{\color{PrimaryNavy}Post-hoc không giám sát:}\\
+        DFF ('18), ACE ('19), ConceptSHAP ('20), ICE, PACE ('21), CRAFT, CDISCO, MCD ('23)
+      };
+      \node[card, text width=4.4cm, below=1.8mm of b1b] (b1c) {
+        \textbf{\color{PrimaryNavy}Mô hình Ante-hoc:}\\
+        SENN ('18), ProtoPNet ('19), CBM, CW ('20), CEM ('22), PCBM, LF-CBM ('23)
+      };
+      \node[card, draw=DangerRed!60, fill=DangerRedBg!35, text width=4.4cm, below=1.8mm of b1c] (b1d) {
+        \textbf{\color{DangerRed}Giới hạn chung:} Ghép cứng trích xuất--chấm điểm; thiếu thước đo \& lý thuyết chung.
+      };
+
+      % Column 2: Present (Contrib - Fel et al. 2023 + Thesis synthesis)
+      \node[colhdr, fill=PrimaryNavy, text width=4.55cm] (h2) at (5.05,0) {HIỆN TẠI --- TRỤC ĐÓNG GÓP\\Khung thống nhất~\cite{fel2023holistic} \& Báo cáo};
+      \node[card, draw=PrimaryNavy, fill=NoteBlueBg!38, text width=4.55cm, below=2mm of h2] (b2a) {
+        \textbf{\color{PrimaryNavy}1. Thống nhất bài toán GĐ 1:}\\
+        Hợp nhất K-Means, PCA, NMF, SAE thành bài toán \textbf{Học từ điển} $\mat{A} \approx \mat{U}\mat{V}\T$.
+      };
+      \node[card, draw=PrimaryNavy, fill=NoteBlueBg!38, text width=4.55cm, below=1.8mm of b2a] (b2b) {
+        \textbf{\color{PrimaryNavy}2. Chuẩn hóa lý thuyết GĐ 2:}\\
+        Gán đóng góp không gian khái niệm; \textbf{Định lý tối ưu} tầng kề cuối \& cận phi tuyến trơn.
+      };
+      \node[card, draw=PrimaryNavy, fill=NoteBlueBg!38, text width=4.55cm, below=1.8mm of b2b] (b2c) {
+        \textbf{\color{PrimaryNavy}3. Chuẩn thực nghiệm \& Chiến lược:}\\
+        5 tiêu chí trích xuất + 3 thước đo trung thực + 5 yêu cầu benchmark; $P_c(j), R_c(j)$ \& UMAP\@.
+      };
+
+      % Column 3: After 2023
+      \node[colhdr, fill=AccentSlate, text width=4.45cm] (h3) at (10.1,0) {SAU 2023 (2023--2026)\\Mở rộng quy mô \& Can thiệp};
+      \node[card, draw=AccentSlate!70, fill=LightSurface, text width=4.45cm, below=2mm of h3] (b3a) {
+        \textbf{\color{AccentSlate}SAE quá hoàn chỉnh ($k \gg p$):}\\
+        Gated, TopK (16M), JumpReLU, Matryoshka, Archetypal SAE~\cite{fel2025archetypal}
+      };
+      \node[card, draw=AccentSlate!70, fill=LightSurface, text width=4.45cm, below=1.8mm of b3a] (b3b) {
+        \textbf{\color{AccentSlate}ViT, Đa phương thức \& Gán tên:}\\
+        USAE, CLIP-Dissect, SpLiCE, ConceptAttention, MonoSemanticity
+      };
+      \node[card, draw=AccentSlate!70, fill=LightSurface, text width=4.45cm, below=1.8mm of b3b] (b3c) {
+        \textbf{\color{AccentSlate}Xuyên tầng, Nhân quả \& Ứng dụng:}\\
+        VCC, Feature Circuits, LEACE, AxBench; CytoSAE, Mammo-SAE, CW-Net
+      };
+      \node[card, draw=DraftAmber!80, fill=DraftAmberBg!40, text width=4.45cm, below=1.8mm of b3c] (b3d) {
+        \textbf{\color{DraftAmber}Phản biện mới:} Bất ổn hạt giống, feature absorption, steering yếu \& khoảng cách con người.
+      };
+
+      % Connectors
+      \draw[arr] ([xshift=1pt]h1.east) -- ([xshift=-1pt]h2.west);
+      \draw[arr] ([xshift=1pt]h2.east) -- ([xshift=-1pt]h3.west);
+    \end{tikzpicture}
+  \end{center}
+  \takeaway{Khung năm 2023 đóng vai trò bản lề: tách bạch trích xuất và độ quan trọng, đồng thời mở rộng sang làn sóng SAE 2023--2026.}
+\end{frame}
+
+\begin{frame}{Giai đoạn TRƯỚC 2023 (Post-hoc): Từ nơ-ron đơn lẻ đến hướng \& NMF\timebadge{1.1 phút}}
+  \vspace{-0.2em}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \figcardh[2.15cm]{bau2017_network_dissection_vi.png}{\textbf{Network Dissection}~\cite{bau2017network}: khớp nơ-ron đơn lẻ với 1.197 nhãn Broden ($\mathrm{IoU}>0{,}04$).}
+      \vspace{-0.5em}
+      \figcardh[2.35cm]{kim2018_tcav_pipeline_vi.png}{\textbf{TCAV}~\cite{kim2018interpretability}: chuyển sang hướng tuyến tính (CAV) \& đạo hàm có hướng $S_{C,k,l}$.}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \figcardh[2.75cm]{zhang2021_ice_nmf_vi.png}{\textbf{ICE}~\cite{zhang2021invertible}: trích xuất không giám sát bằng NMF khả nghịch trên bản đồ đặc trưng trung gian.}
+      \vspace{-0.4em}
+      \begin{alertblock}{Hạn chế cốt lõi giai đoạn tiền 2023}
+        \scriptsize
+        -- \textbf{Có giám sát:} bị bó trong danh sách nhãn; CAV nhạy tập thăm dò (cosine trung bình chỉ \num{0.08} giữa ADE20K và Pascal~\cite{ramaswamy2023overlooked}).\\
+        -- \textbf{Không giám sát (ACE, ICE, CRAFT):} mỗi phương pháp ghép cố định 1 bộ trích xuất với 1 thước đo --- khó quy kết nguồn sai khác.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Giai đoạn TRƯỚC 2023 (Ante-hoc): CBM, ProtoPNet \& Rủi ro thực nghiệm\timebadge{1.1 phút}}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.39\textwidth}
+      \figcardh[3.35cm]{concept_leakage_cbm_vi.png}{\textbf{Concept leakage trong CBM}~\cite{mahinpei2021promises}: nút thắt mềm vẫn rò rỉ thông tin phân lớp ngoài định nghĩa khái niệm.}
+      \vspace{0.05em}
+      {\scriptsize\color{DangerRed}\textbf{CUB~\cite{havasi2022addressing}:} độ chính xác toàn bộ khái niệm chỉ \qty{0.1}{\percent}, nhưng vẫn đoán đúng lớp \qty{82.1}{\percent}!}
+    \end{column}
+    \begin{column}{0.59\textwidth}
+      \figcardh[2.05cm]{hoffmann2021_protopnet_gap_vi.png}{\textbf{Khoảng cách nhận thức trên ProtoPNet}~\cite{hoffmann2021this}: nhiễu đối kháng làm dịch vùng nguyên mẫu dù điểm tương đồng vẫn tăng.}
+      \vspace{0.05em}
+      \begin{block}{Đối chiếu Ante-hoc vs.\ Post-hoc (nhánh trọng tâm báo cáo)}
+        \scriptsize
+        \setlength{\tabcolsep}{3pt}
+        \begin{tabularx}{\linewidth}{@{}p{1.35cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+          \toprule
+          \textbf{Tiêu chí} & \textbf{Ante-hoc (CBM/ProtoPNet)} & \textbf{Post-hoc không giám sát} \\
+          \midrule
+          Mô hình gốc & Phải sửa/huấn luyện lại & Giữ nguyên độ chính xác \\
+          Nhãn khái niệm & Cần (CBM\@: 112 nhãn CUB) & Không cần \\
+          Rủi ro chính & Concept leakage, sai nhận thức & Khái niệm không được dùng \\
+          \bottomrule
+        \end{tabularx}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \takeaway{Với mô hình đã triển khai hoặc mô hình nền tiền huấn luyện, trích xuất post-hoc không giám sát là lựa chọn khả thi nhất.}
+\end{frame}
+
+\begin{frame}{Giai đoạn SAU 2023: Bùng nổ SAE quá hoàn chỉnh \& Không gian CLIP\timebadge{1.1 phút}}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{center}
+        \begin{tikzpicture}
+          \begin{semilogyaxis}[
+            width=\linewidth,
+            height=4.3cm,
+            xlabel={\scriptsize Năm công bố (OpenAlex)},
+            ylabel={\scriptsize Số công trình (log)},
+            xmin=2017.7, xmax=2026.5,
+            ymin=2.5, ymax=1500,
+            xtick={2018,2020,2022,2023,2024,2025,2026},
+            xticklabels={18,20,22,23,24,25,26*},
+            ytick={10,100,1000},
+            yticklabels={10,100,1000},
+            ymajorgrids=true,
+            grid style={BorderGray, very thin},
+            tick label style={font=\tiny},
+            legend style={font=\tiny, at={(0.03,0.97)}, anchor=north west, draw=BorderGray, inner sep=2pt},
+            legend cell align=left
+          ]
+            \addplot[AccentSlate, very thick, mark=*, mark size=1.8pt]
+              coordinates {(2018,4) (2019,6) (2020,6) (2021,7) (2022,6) (2023,10) (2024,47) (2025,260) (2026,824)};
+            \addlegendentry{SAE \& diễn giải}
+            \addplot[DraftAmber, thick, dashed, mark=square*, mark size=1.8pt, mark options={solid}]
+              coordinates {(2018,12) (2019,12) (2020,15) (2021,32) (2022,36) (2023,46) (2024,57) (2025,63) (2026,73)};
+            \addlegendentry{Trích xuất khái niệm}
+            \node[font=\tiny\bfseries, color=AccentSlate, anchor=south east] at (axis cs:2025,280) {260 ($\times$26)};
+            \node[font=\tiny\bfseries, color=AccentSlate, anchor=south east] at (axis cs:2026,880) {824};
+            \node[font=\tiny, color=DraftAmber, anchor=north] at (axis cs:2025,52) {63};
+          \end{semilogyaxis}
+        \end{tikzpicture}
+      \end{center}
+      \vspace{-0.5em}
+      {\scriptsize\color{PrimaryNavy}\textbf{Biến thể SAE nổi bật:} Gated~\cite{rajamanoharan2024improving}, TopK~\cite{gao2025scaling}, JumpReLU~\cite{rajamanoharan2024jumping}, Matryoshka~\cite{bussmann2025learning}, Archetypal~\cite{fel2025archetypal}.}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \figcardh[2.05cm]{oikarinen2023_clip_dissect_vi.png}{\textbf{CLIP-Dissect}~\cite{oikarinen2023clipdissect}: gán nhãn 5 tầng ResNet-50 trong 4 phút (nhanh $>10\times$).}
+      \vspace{0.05em}
+      \figcardh[1.95cm]{bhalla2024_splice_vi.png}{\textbf{SpLiCE}~\cite{bhalla2024interpreting}: phân rã thưa trực tiếp trên từ điển văn bản CLIP đã biết tên.}
+    \end{column}
+  \end{columns}
+  \takeaway{Giai đoạn 2023--2026 dịch chuyển mạnh sang từ điển quá hoàn chỉnh cho ViT/LLM, gán tên qua CLIP và can thiệp nhân quả.}
+\end{frame}

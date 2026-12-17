@@ -1,26 +1,76 @@
 % ==============================================================================
-% Mở đầu & Kế hoạch trình bày 40 phút (~2 phút)
+% Mở đầu & Lộ trình thuyết trình 30 phút (~1.5 phút | 2 slides)
 % ==============================================================================
 
 \begin{frame}[plain]
   \titlepage
 \end{frame}
 
-\begin{frame}{Bố cục trình bày và phân bổ thời gian (40 phút)}
-  \footnotesize
-  \begin{tabularx}{\textwidth}{@{}c >{\raggedright\arraybackslash}X c c@{}}
-    \toprule
-    \textbf{Phần} & \textbf{Nội dung chính (tương ứng báo cáo)} & \textbf{Số slide} & \textbf{Thời lượng} \\
-    \midrule
-    0 & Mở đầu và tổng quan bài trình bày & 2 & 2 phút \\
-    1 & Giới thiệu và phát biểu bài toán hai giai đoạn (Chương 1) & 3 & 4 phút \\
-    2 & Tổng quan tài liệu và phân loại trước năm 2023 (Chương 2) & 3 & 4 phút \\
-    3 & Kiến thức nền tảng: Học từ điển và thước đo trích xuất (Chương 3) & 4 & 7 phút \\
-    4 & Ước lượng độ quan trọng và đảm bảo tối ưu lý thuyết (Chương 4) & 4 & 7 phút \\
-    5 & Giải pháp chuẩn, phân tích chiến lược và kiểm định lỗi (Chương 5) & 4 & 6 phút \\
-    6 & Phát triển nghiên cứu (2023--nay) và thách thức mở (Chương 6) & 5 & 7 phút \\
-    7 & Kết luận, lộ trình nghiên cứu và Hỏi đáp (Chương 7 + Q\&A) & 2 & 3 phút + Q\&A \\
-    \bottomrule
-  \end{tabularx}
-  \takeaway{Trọng tâm kỹ thuật tập trung vào nền tảng toán học (Phần 3--4), giải pháp chuẩn (Phần 5) và làn sóng nghiên cứu 2023--nay cùng các thách thức mở (Phần 6).}
+\begin{frame}{Lộ trình thuyết trình (30 phút) và 4 câu hỏi nghiên cứu\timebadge{1.5 phút}}
+  \vspace{-0.2em}
+  \begin{center}
+    \begin{tikzpicture}[
+      stepbox/.style={
+        rectangle, rounded corners=3.5pt, draw=PrimaryNavy!75, fill=LightSurface,
+        thick, minimum width=3.1cm, minimum height=1.25cm, align=center,
+        inner sep=3pt, font=\scriptsize
+      },
+      badge/.style={
+        rectangle, rounded corners=2pt, fill=PrimaryNavy, text=white,
+        font=\tiny\bfseries, inner xsep=3.5pt, inner ysep=1.2pt
+      },
+      arr/.style={-{Latex[length=2.2mm]}, thick, draw=AccentSlate}
+    ]
+      % Row 1: Parts 1 - 4
+      \node[stepbox] (p1) at (0,0) {\textbf{\color{PrimaryNavy}1. Giới thiệu}\\Shortcut \& bài toán 2 giai đoạn};
+      \node[badge] at (p1.north east) [anchor=north east, xshift=-2pt, yshift=-2pt] {4.0'};
+
+      \node[stepbox] (p2) at (3.65,0) {\textbf{\color{PrimaryNavy}2. Kiến thức nền tảng}\\$f=g\circ h$, hình học \& độ nhạy};
+      \node[badge] at (p2.north east) [anchor=north east, xshift=-2pt, yshift=-2pt] {4.0'};
+
+      \node[stepbox] (p3) at (7.3,0) {\textbf{\color{PrimaryNavy}3. Lược đồ liên quan}\\Trước -- Hiện tại -- Sau 2023};
+      \node[badge, fill=AccentSlate] at (p3.north east) [anchor=north east, xshift=-2pt, yshift=-2pt] {4.5'};
+
+      \node[stepbox] (p4) at (10.95,0) {\textbf{\color{PrimaryNavy}4. Trích xuất khái niệm}\\Học từ điển \& 5 tiêu chí};
+      \node[badge, fill=NoteBlue] at (p4.north east) [anchor=north east, xshift=-2pt, yshift=-2pt] {4.5'};
+
+      % Row 2: Parts 5 - 7 + Appendix
+      \node[stepbox, draw=DraftAmber!90, fill=DraftAmberBg!35] (p5) at (0,-1.8) {\textbf{\color{PrimaryNavy}5. Độ đóng góp khái niệm}\\Toán tử, định lý \& chiến lược};
+      \node[badge, fill=DraftAmber] at (p5.north east) [anchor=north east, xshift=-2pt, yshift=-2pt] {5.5'};
+
+      \node[stepbox] (p6) at (3.65,-1.8) {\textbf{\color{PrimaryNavy}6. Thách thức \& Cơ hội}\\Ứng dụng, bệnh lý \& OOD};
+      \node[badge, fill=DangerRed] at (p6.north east) [anchor=north east, xshift=-2pt, yshift=-2pt] {4.0'};
+
+      \node[stepbox, draw=SuccessGreen!80, fill=SuccessGreenBg!35] (p7) at (7.3,-1.8) {\textbf{\color{PrimaryNavy}7. Kết luận}\\Tổng kết \& 5 khuyến nghị};
+      \node[badge, fill=SuccessGreen] at (p7.north east) [anchor=north east, xshift=-2pt, yshift=-2pt] {2.0'};
+
+      \node[stepbox, dashed, draw=MutedGray, fill=white] (p8) at (10.95,-1.8) {\textbf{\color{MutedGray}Phụ lục (Q\&A)}\\Bảng thực nghiệm \& ví dụ FEL};
+      \node[badge, fill=MutedGray] at (p8.north east) [anchor=north east, xshift=-2pt, yshift=-2pt] {+8 sl};
+
+      % Arrows
+      \draw[arr] (p1) -- (p2);
+      \draw[arr] (p2) -- (p3);
+      \draw[arr] (p3) -- (p4);
+      \draw[arr] (p4.south) -- ++(0,-0.28) -| (p5.north);
+      \draw[arr] (p5) -- (p6);
+      \draw[arr] (p6) -- (p7);
+      \draw[arr, dashed, draw=MutedGray] (p7) -- (p8);
+    \end{tikzpicture}
+  \end{center}
+  \vspace{0.2em}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.24\textwidth}
+      \statcard[PrimaryNavy]{RQ1}{Khung thống nhất}{K-Means, PCA, NMF, SAE có chung bài toán tối ưu?}
+    \end{column}
+    \begin{column}{0.24\textwidth}
+      \statcard[DraftAmber]{RQ2}{Đảm bảo tin cậy}{Khi nào điểm độ quan trọng khái niệm là tối ưu?}
+    \end{column}
+    \begin{column}{0.24\textwidth}
+      \statcard[AccentSlate]{RQ3}{Bằng chứng chuẩn}{Thực nghiệm CNN/ViT ủng hộ lựa chọn nào?}
+    \end{column}
+    \begin{column}{0.24\textwidth}
+      \statcard[DangerRed]{RQ4}{Diễn tiến 2023--nay}{Cộng đồng mở rộng ra sao và thách thức gì còn mở?}
+    \end{column}
+  \end{columns}
+  \takeaway{Mở đầu 1.5 phút + 7 phần chính 28.5 phút = 30 phút; trọng tâm kỹ thuật nằm ở Phần 3--5.}
 \end{frame}

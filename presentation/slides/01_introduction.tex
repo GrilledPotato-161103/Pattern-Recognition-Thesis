@@ -1,73 +1,80 @@
 % ==============================================================================
-% Phần 1: Giới thiệu (~4 phút | 3 slides)
+% Phần 1: Giới thiệu (~4.0 phút | 3 slides)
 % ==============================================================================
 
-\section{Giới thiệu và đặt vấn đề}
+\section{Giới thiệu}
 
-\begin{frame}{Hạn chế của gán đóng góp mức đầu vào: \emph{Where} vs.\ \emph{What}\timebadge{~1.5 phút}}
+\begin{frame}{Động lực: Độ chính xác i.i.d.\ không ngăn được \emph{Shortcut} \enquote{Clever Hans}\timebadge{1.3 phút}}
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.48\textwidth}
-      \begin{block}{Gán đóng góp mức đầu vào (\emph{Saliency})}
-        \begin{itemize}
-          \item Chỉ ra \textbf{vị trí} (\emph{where}) các điểm ảnh hoặc đặc trưng tác động đến dự đoán.
-          \item Nhạy cảm với nhiễu, nhiều phương pháp không vượt qua kiểm định hợp lệ (\emph{sanity checks}).
-          \item Khó giúp chuyên gia dự đoán hành vi hoặc lý giải sai sót của mô hình.
-        \end{itemize}
+    \begin{column}{0.36\textwidth}
+      \statcard[DangerRed]{0.931 $\rightarrow$ 0.815}{Suy giảm AUC X-quang ngực}{Chẩn đoán viêm phổi ngoài bệnh viện~\cite{zech2018variable}}
+      \vspace{0.35em}
+      \statcard[DraftAmber]{\qty{99.95}{\percent}}{Nhận diện nguồn bệnh viện}{Khai thác dấu hiệu thiết bị chụp trên ảnh NIH~\cite{zech2018variable}}
+      \vspace{0.35em}
+      \statcard[PrimaryNavy]{Điều 13 \& 86}{Đạo luật EU AI Act}{Yêu cầu minh bạch \& quyền được giải thích~\cite{eu2024aiact}}
+    \end{column}
+    \begin{column}{0.62\textwidth}
+      \figcardh[3.55cm]{lapuschkin2019_clever_hans_vi.png}{Bản đồ LRP phát hiện bộ phân lớp PASCAL VOC dựa vào dòng chữ bản quyền; xóa chữ làm đổi nhãn dự đoán~\cite{lapuschkin2019unmasking}.}
+      \vspace{-0.1em}
+      \begin{block}{Định nghĩa \emph{Shortcut}~\cite{geirhos2020shortcut}}
+        Quy tắc quyết định đạt điểm cao trên dữ liệu i.i.d.\ nhờ tương quan giả (nền tuyết, viền ảnh, ký hiệu chụp) nhưng thất bại dưới dịch chuyển phân phối.
       \end{block}
     \end{column}
-    \begin{column}{0.48\textwidth}
-      \begin{exampleblock}{Giải thích mức khái niệm (\emph{Concept XAI})}
-        \begin{itemize}
-          \item Chỉ ra \textbf{nội dung ngữ nghĩa} (\emph{what}) mà mạng nơ-ron học được trong không gian ẩn~\cite{bishop2006pattern,lecun2015deep}.
-          \item Biểu diễn bằng các khái niệm bậc cao gần gũi tư duy con người.
-          \item Hỗ trợ kiểm toán thiên lệch, đường tắt và ca dự đoán sai.
-        \end{itemize}
+  \end{columns}
+  \takeaway{Kiểm định mô hình nhằm 4 mục tiêu: phát hiện shortcut, chẩn đoán lỗi thiểu số, hiệu chuẩn niềm tin và tuân thủ pháp lý.}
+\end{frame}
+
+\begin{frame}{Hạn chế của giải thích mức đầu vào (\emph{Saliency Map})\timebadge{1.3 phút}}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      \figcardh[3.15cm]{adebayo2018_sanity_check_vi.png}{Ngẫu nhiên hóa trọng số theo tầng: Guided Backprop \& Guided Grad-CAM vẫn giữ biên ảnh~\cite{adebayo2018sanity}.}
+      \vspace{-0.1em}
+      \begin{alertblock}{1. Độ tin cậy bất ổn}
+        \scriptsize
+        -- Kém nhạy với trọng số đã học ở một số biến thể~\cite{adebayo2018sanity}.\\
+        -- Nhiễu $\ell_\infty = 8$ giữ nhãn khiến dưới \qty{30}{\percent} top-1000 điểm ảnh còn lại~\cite{ghorbani2019interpretation}.
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \figcardh[3.15cm]{kim2022_hive_study_vi.png}{Thiết kế đánh giá người dùng trong HIVE\@: đo đồng thuận và phân biệt dự đoán đúng từ Grad-CAM~\cite{kim2022hive}.}
+      \vspace{-0.1em}
+      \begin{alertblock}{2. Lợi ích người dùng không đồng đều}
+        \scriptsize
+        -- Chấp nhận \qty{67.2}{\percent} dự đoán sai trên CUB với Grad-CAM~\cite{kim2022hive}.\\
+        -- Chỉ truyền đạt đúng khái niệm chi phối ở \qty{52}{\percent} ca (ngang ngẫu nhiên)~\cite{kim2018interpretability}.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+  \takeaway{Saliency map còn giới hạn ở phạm vi ảnh đơn lẻ --- khó phát hiện chiến lược hệ thống ở quy mô cả lớp.}
+\end{frame}
+
+\begin{frame}{Từ \enquote{Ở đâu} (\emph{Where}) đến \enquote{Cái gì} (\emph{What}) \& Bài toán hai giai đoạn\timebadge{1.4 phút}}
+  \vspace{-0.3em}
+  \figcardh[2.65cm]{fel2023craft_where_what.png}{Saliency map chỉ khoanh vùng chú ý (\emph{where}); phân rã khái niệm tách rõ nội dung ngữ nghĩa (\emph{what})~\cite{fel2023craft}.}
+  \vspace{-0.1em}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.52\textwidth}
+      \begin{block}{Phát biểu bài toán hai giai đoạn~\cite{fel2023holistic}}
+        \scriptsize
+        \textbf{GĐ 1 --- Trích xuất khái niệm tự động:} Từ kích hoạt tầng ẩn $\mat{A}$, tìm từ điển $\mat{V}$ và mã thưa $\mat{U}$ ($\mat{A} \approx \mat{U}\mat{V}\T$) tái tạo tốt và ổn định.\\
+        \textbf{GĐ 2 --- Ước lượng độ quan trọng:} Đo đóng góp $\vect{\varphi}(\vect{u})$ của từng khái niệm lên đầu ra cho từng mẫu và cả lớp.
+      \end{block}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{exampleblock}{So sánh trực diện: Đầu vào vs.\ Khái niệm}
+        \scriptsize
+        \setlength{\tabcolsep}{3.5pt}
+        \begin{tabularx}{\linewidth}{@{}p{1.2cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+          \toprule
+          \textbf{Trục} & \textbf{Đầu vào} & \textbf{Khái niệm} \\
+          \midrule
+          Đơn vị & Điểm/vùng ảnh & Hướng kích hoạt \\
+          Câu hỏi & Nhìn ở đâu? & Thấy gì \& dùng ra sao? \\
+          Phạm vi & Từng ảnh & Từng ảnh \& cả lớp \\
+          \bottomrule
+        \end{tabularx}
       \end{exampleblock}
     \end{column}
   \end{columns}
-  \takeaway{Giải thích hữu ích cho con người cần kết hợp cả vị trí không gian lẫn nội dung ngữ nghĩa ở mức khái niệm.}
-\end{frame}
-
-\begin{frame}{Bài toán hai giai đoạn cốt lõi của giải thích mức khái niệm\timebadge{~1.5 phút}}
-  \centering
-  \begin{tikzpicture}[
-    node distance=9mm,
-    box/.style={
-      rectangle, rounded corners=4pt, draw=PrimaryNavy, fill=LightSurface,
-      thick, minimum width=4.8cm, minimum height=2.2cm, align=left,
-      inner sep=8pt, font=\small
-    },
-    arrow/.style={-{Latex[length=3mm]}, very thick, draw=AccentSlate}
-  ]
-    \node[box] (s1) {
-      \textbf{\color{PrimaryNavy}Giai đoạn 1: Trích xuất khái niệm}\\
-      \footnotesize
-      -- Khám phá từ điển khái niệm $\mat{V}$\\
-      -- Biểu diễn tọa độ khái niệm $\mat{U}$\\
-      -- Yêu cầu: tái tạo, thưa, ổn định
-    };
-    \node[box, right=14mm of s1] (s2) {
-      \textbf{\color{PrimaryNavy}Giai đoạn 2: Ước lượng quan trọng}\\
-      \footnotesize
-      -- Chấm điểm đóng góp $\vect{\varphi}(\vect{u})$\\
-      -- Toàn cục (lớp) \& cục bộ (mẫu)\\
-      -- Yêu cầu: trung thực, có đảm bảo
-    };
-    \draw[arrow] (s1) -- node[above,font=\scriptsize\color{MutedGray}]{$\mat{A} \approx \mat{U}\mat{V}\T$} (s2);
-  \end{tikzpicture}
-
-  \vspace{1em}
-  \begin{alertblock}{Khoảng trống trước giai đoạn chuẩn hóa}
-    Các công trình trước đây chủ yếu phát triển dựa trên trực giác riêng lẻ: thiếu khung toán học chung, thiếu thước đo so sánh khách quan giữa các bộ trích xuất và thiếu chứng minh tính tối ưu cho điểm độ quan trọng.
-  \end{alertblock}
-\end{frame}
-
-\begin{frame}{Mục tiêu báo cáo và bước ngoặt nghiên cứu từ năm 2023\timebadge{~1 phút}}
-  \begin{itemize}
-    \item \textbf{Chuẩn hóa bài toán:} Đặt trích xuất khái niệm vào khung \emph{học từ điển} (\emph{dictionary learning}) và ước lượng độ quan trọng vào khung \emph{gán đóng góp trong không gian khái niệm}.
-    \item \textbf{Thiết lập tiêu chuẩn đánh giá:} Hệ thống hóa 5 tiêu chí chất lượng trích xuất và 3 thước đo độ trung thực (\emph{faithfulness}) cùng điều kiện tối ưu lý thuyết.
-    \item \textbf{Khảo sát làn sóng 2023--nay:} Tổng hợp cách cộng đồng mở rộng bài toán sang từ điển quá hoàn chỉnh (SAE), ViT, mô hình đa phương thức và can thiệp nhân quả.
-    \item \textbf{Định vị thách thức mở:} Làm rõ các bài toán chưa có lời giải triệt để làm nền tảng cho hướng nghiên cứu tiếp theo.
-  \end{itemize}
-  \takeaway{Báo cáo đóng vai trò bản đồ lý thuyết, chuẩn thực nghiệm và định hướng khảo sát chung cho toàn nhóm.}
+  \takeaway{GĐ 1 cho biết biểu diễn \emph{chứa gì}, GĐ 2 cho biết mô hình \emph{dùng gì} --- không thể tách rời hay bỏ qua GĐ 2.}
 \end{frame}
